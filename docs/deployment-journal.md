@@ -28,3 +28,33 @@
 - Free Tier: $100 credits at sign-up, up to $100 more, plus always-free allowances.
 - Budgets without automatic actions are free.
 **Interview talking point:** "Before creating any resources, I secured the account with MFA and set a zero-spend budget alert, and I chose to build hosting by hand rather than use Amplify so I'd understand each layer."
+
+## 2026-12-18: First deploy, live on AWS with HTTPS
+
+**What I did:**
+- Created a React + TypeScript app with Vite in a `web/` folder (monorepo layout: `web/`, later `backend/` and `infra/`).
+- Ran `npm run build` and `npm run lint`, and added a root `.gitignore` that blocks `.env` files.
+- Created a private S3 bucket (Block Public Access on) and uploaded the `dist/` build.
+- Created a CloudFront distribution with the S3 bucket as its origin, using Origin Access Control (OAC).
+- Set the default root object to `index.html`. The site is live at https://d3uoxoi2382hv1.cloudfront.net/
+
+**Why:**
+- Deploy early: real teams put a "walking skeleton" online first, so every later feature ships through a working pipeline.
+- A private bucket plus OAC means only my CloudFront distribution can read the files (least privilege).
+- CloudFront gives HTTPS (required for PWAs) and fast loading worldwide from edge locations.
+
+**Decisions and trade-offs:**
+- Chose pay-as-you-go CloudFront: the always-free tier (1 TB, 10M requests a month) covers us, and flat-rate plans aren't available on Free Tier accounts.
+- Didn't enable WAF: it costs money monthly and isn't needed yet.
+- Using the free cloudfront.net address for now; a custom domain can be added later.
+
+**How I verified it:**
+- The S3 object URL returns AccessDenied (the bucket is private).
+- The CloudFront URL loads over HTTPS on my laptop and iPhone; http:// redirects to https://.
+
+**What I learned:**
+- The `dist/` folder from `npm run build` is what gets deployed, not the source code.
+- Never commit `node_modules`; always commit `package-lock.json`.
+- Modern browsers no longer show a padlock for HTTPS; they only warn when a site isn't secure.
+
+**Interview talking point:** "I host the frontend in a private S3 bucket behind CloudFront with Origin Access Control, so the bucket is never publicly reachable, and CloudFront handles HTTPS and global caching."
