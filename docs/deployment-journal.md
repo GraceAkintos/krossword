@@ -58,3 +58,35 @@
 - Modern browsers no longer show a padlock for HTTPS; they only warn when a site isn't secure.
 
 **Interview talking point:** "I host the frontend in a private S3 bucket behind CloudFront with Origin Access Control, so the bucket is never publicly reachable, and CloudFront handles HTTPS and global caching."
+
+## 2026-12-23: CI/CD, automatic deploys with GitHub Actions
+
+**What I did:**
+- Created a least-privilege IAM policy (`krossword-deploy-web`): it can only list/write my site bucket and invalidate my one CloudFront distribution.
+- Created an IAM user (`krossword-github-deploy`) with no console access and only that policy, and stored its access key in GitHub Secrets.
+- Stored non-secret config (Region, bucket, distribution ID) as GitHub repository Variables.
+- Wrote `.github/workflows/deploy-web.yml`: on push to `main` (only when `web/` changes) it runs `npm ci`, lint, build, `aws s3 sync --delete`, then a CloudFront invalidation.
+
+**Why:**
+- Manual uploads are slow and error-prone; with CI/CD every change ships the same way.
+- Lint and build act as a quality gate: if either fails, nothing gets deployed.
+- One narrowly scoped identity per pipeline limits the damage if a key leaks.
+
+**Decisions and trade-offs:**
+- Used an IAM user access key instead of OIDC: my account type needs "advanced features" for OIDC identity providers, and activating them is one-way. Plan: migrate to OIDC (no stored keys) later.
+- Pushing straight to `main` for now; branch protection with pull requests comes later.
+
+**Problems I hit:**
+- Put the distribution ID where the account ID belonged in the policy ARN. Fixed by copying the full ARN from the CloudFront distribution's General tab.
+- Ran `npm` from the repo root and got ENOENT; `package.json` lives in `web/`.
+
+**How I verified it:**
+- First run all green; secrets showed as `***` in the logs.
+- Changed the title and heading to "Krossword!", pushed, and saw it live on laptop and iPhone within ~2 minutes.
+
+**What I learned:**
+- An ARN contains both the account ID (who owns it) and the resource ID (which one).
+- `npm ci` installs exactly what's in the lockfile, which keeps CI builds repeatable.
+- Invalidating `/*` counts as one path (1,000 free paths per month).
+
+**Interview talking point:** "Every push to main is linted, built and deployed to S3/CloudFront by GitHub Actions, using a least-privilege IAM identity scoped to one bucket and one distribution. My next step is replacing the stored key with OIDC."

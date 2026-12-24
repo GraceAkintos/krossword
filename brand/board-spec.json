@@ -1,0 +1,38 @@
+{
+  "brand": "Krossworld!",
+  "tagline": "Words that grow worlds",
+  "brief": "A cozy multiplayer crossword adventure set in a vibrant solarpunk world. The icon is a compact block of crossword tiles forming K!, with warm ivory tiles, forest-green lettering, a sage background and a small sprouting leaf: professional indie-game branding, playful without looking childish.",
+  "adjectives": ["curious", "adventurous", "community", "friendly competition"],
+  "criteria": "Success: reads as a crossword game at a glance, K! recognisable at small sizes, works in one colour, feels cozy and solarpunk without looking childish.",
+  "industry": "consumer-app",
+  "mockups": ["app-icon", "website", "social", "favicon-tab", "sticker", "tshirt"],
+  "nav": ["Play", "Worlds", "Leaderboard"],
+  "brand_color": "#24413B",
+  "tile_color": "#A8C8A0",
+  "greyscale": false,
+  "final": true,
+  "designer": "Krossworld!",
+  "concepts": [
+    {
+      "name": "Sprouting Tiles",
+      "symbol": "krossworld-symbol.svg",
+      "lockup": "krossworld-horizontal.svg",
+      "stacked": "krossworld-title.svg",
+      "avatar": "krossworld-favicon-small.svg",
+      "symbol_on_tile": "krossworld-symbol.svg",
+      "avatar_tile": "krossworld-favicon-small.svg",
+      "stacked_on_tile": "krossworld-title.svg",
+      "symbol_on_dark": "krossworld-symbol-reversed.svg",
+      "lockup_on_dark": "krossworld-horizontal-reversed.svg",
+      "stacked_on_dark": "krossworld-title.svg",
+      "idea": "K and ! on crossword tiles, a black square, and a seedling growing from the empty cell: a word game that grows a world.",
+      "rationale": [
+        "Tiles, black square and letters-in-cells say crossword before anything else",
+        "The seedling in the empty cell carries the solarpunk world and the idea of growth",
+        "The KROSS!/WORLD crossing grid is the hero title; a two-tile K! cut keeps favicons crisp"
+      ]
+    }
+  ],
+  "recommendation": "Sprouting Tiles: the 2x2 K! tile block on sage, with the KROSS!/WORLD crossing grid as the title.",
+  "next_steps": ["Review the kit", "Add the web icons to the PWA", "Trademark search before launch"]
+}
