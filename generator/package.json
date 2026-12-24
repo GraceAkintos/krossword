@@ -1,0 +1,22 @@
+{
+  "name": "krossworld-generator",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Offline tool that turns WordNet into Krossworld! arrow-word puzzles",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "import-wordnet": "node src/import-wordnet.ts",
+    "generate": "node src/generate.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "fflate": "^0.8.4",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

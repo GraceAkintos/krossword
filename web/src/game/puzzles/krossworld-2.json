@@ -1,0 +1,321 @@
+{
+  "id": "krossworld-2",
+  "width": 8,
+  "height": 10,
+  "clueCells": [
+    {
+      "row": 0,
+      "col": 0,
+      "clues": []
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "clues": [
+        {
+          "text": "Assortment",
+          "hint": "A collection containing a variety of sorts of things.",
+          "answer": "POTPOURRI",
+          "direction": "down"
+        }
+      ]
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "clues": []
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "clues": [
+        {
+          "text": "Picture",
+          "hint": "(computer science) a graphic symbol (usually a simple picture) that denotes a program or a command or a data file or a concept in a graphical user interface.",
+          "answer": "ICON",
+          "direction": "down"
+        }
+      ]
+    },
+    {
+      "row": 0,
+      "col": 4,
+      "clues": [
+        {
+          "text": "A negative",
+          "hint": "(quantifier) used with either mass nouns or plural count nouns for indicating a complete or almost complete lack or zero quantity of.",
+          "answer": "NO",
+          "direction": "down"
+        }
+      ]
+    },
+    {
+      "row": 0,
+      "col": 5,
+      "clues": [
+        {
+          "text": "Ticket",
+          "hint": "A label written or printed on paper, cardboard, or plastic that is attached to something to indicate its owner, nature, price, etc..",
+          "answer": "TAG",
+          "direction": "down"
+        }
+      ]
+    },
+    {
+      "row": 0,
+      "col": 6,
+      "clues": [
+        {
+          "text": "Being",
+          "answer": "EXISTENCE",
+          "direction": "down"
+        }
+      ]
+    },
+    {
+      "row": 0,
+      "col": 7,
+      "clues": []
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "clues": [
+        {
+          "text": "Arrow",
+          "hint": "A mark to indicate a direction or relation.",
+          "answer": "POINTER",
+          "direction": "across"
+        }
+      ]
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "clues": []
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "clues": [
+        {
+          "text": "Wheedle",
+          "hint": "A transmission line for high-frequency signals.",
+          "answer": "COAX",
+          "direction": "across"
+        },
+        {
+          "text": "Profits",
+          "hint": "A victory (as in a race or other competition).",
+          "answer": "WIN",
+          "direction": "down"
+        }
+      ]
+    },
+    {
+      "row": 2,
+      "col": 7,
+      "clues": [
+        {
+          "text": "Spell",
+          "hint": "Functioning correctly and ready for action.",
+          "answer": "GO",
+          "direction": "down"
+        }
+      ]
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "clues": [
+        {
+          "text": "Deuce",
+          "hint": "Being one more than one.",
+          "answer": "TWO",
+          "direction": "across"
+        }
+      ]
+    },
+    {
+      "row": 3,
+      "col": 4,
+      "clues": [
+        {
+          "text": "Spear",
+          "hint": "Long and light rowing boat; especially for racing.",
+          "answer": "GIG",
+          "direction": "across"
+        },
+        {
+          "text": "A beverage made…",
+          "answer": "TEA",
+          "direction": "down"
+        }
+      ]
+    },
+    {
+      "row": 4,
+      "col": 0,
+      "clues": [
+        {
+          "text": "A British…",
+          "hint": "A British imperial capacity measure (liquid or dry) equal to 4 gills or 568.26 cubic centimeters.",
+          "answer": "PINT",
+          "direction": "across"
+        }
+      ]
+    },
+    {
+      "row": 4,
+      "col": 5,
+      "clues": [
+        {
+          "text": "Sol",
+          "hint": "The syllable naming the fifth (dominant) note of any musical scale in solmization.",
+          "answer": "SO",
+          "direction": "across"
+        },
+        {
+          "text": "Lonely",
+          "hint": "Isolated from others.",
+          "answer": "ALONE",
+          "direction": "down"
+        }
+      ]
+    },
+    {
+      "row": 5,
+      "col": 0,
+      "clues": [
+        {
+          "text": "Along",
+          "hint": "In operation or operational.",
+          "answer": "ON",
+          "direction": "across"
+        }
+      ]
+    },
+    {
+      "row": 5,
+      "col": 3,
+      "clues": [
+        {
+          "text": "Feed",
+          "hint": "Take in solid food.",
+          "answer": "EAT",
+          "direction": "across"
+        },
+        {
+          "text": "The edge of a…",
+          "hint": "The edge of a piece of cloth; especially the finished edge that has been doubled under and stitched down.",
+          "answer": "HEM",
+          "direction": "down"
+        }
+      ]
+    },
+    {
+      "row": 5,
+      "col": 7,
+      "clues": [
+        {
+          "text": "Malodor",
+          "hint": "A distinctive odor that is offensively unpleasant.",
+          "answer": "REEK",
+          "direction": "down"
+        }
+      ]
+    },
+    {
+      "row": 6,
+      "col": 0,
+      "clues": []
+    },
+    {
+      "row": 6,
+      "col": 2,
+      "clues": [
+        {
+          "text": "Heller",
+          "answer": "HALER",
+          "direction": "across"
+        },
+        {
+          "text": "Distant but…",
+          "answer": "YON",
+          "direction": "down"
+        }
+      ]
+    },
+    {
+      "row": 7,
+      "col": 0,
+      "clues": [
+        {
+          "text": "The seed of the…",
+          "hint": "The seed of the cereal grass.",
+          "answer": "RYE",
+          "direction": "across"
+        }
+      ]
+    },
+    {
+      "row": 7,
+      "col": 4,
+      "clues": [
+        {
+          "text": "Ane",
+          "hint": "Used of a single unit or thing; not two or more.",
+          "answer": "ONE",
+          "direction": "across"
+        },
+        {
+          "text": "The period…",
+          "hint": "The period between midnight and noon.",
+          "answer": "AM",
+          "direction": "down"
+        }
+      ]
+    },
+    {
+      "row": 8,
+      "col": 0,
+      "clues": [
+        {
+          "text": "Woo",
+          "hint": "A relationship between two lovers.",
+          "answer": "ROMANCE",
+          "direction": "across"
+        }
+      ]
+    },
+    {
+      "row": 9,
+      "col": 0,
+      "clues": [
+        {
+          "text": "Inch",
+          "hint": "Holding office.",
+          "answer": "IN",
+          "direction": "across"
+        }
+      ]
+    },
+    {
+      "row": 9,
+      "col": 3,
+      "clues": [
+        {
+          "text": "Mild",
+          "hint": "Humble in spirit or manner; suggesting retiring mildness or even cowed submissiveness.",
+          "answer": "MEEK",
+          "direction": "across"
+        }
+      ]
+    }
+  ],
+  "decoys": [
+    "S",
+    "T",
+    "K"
+  ]
+}

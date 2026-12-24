@@ -1,0 +1,5 @@
+node_modules
+# The downloaded WordNet release (re-created by npm run import-wordnet)
+data/raw
+# Generated puzzles waiting to be reviewed
+out

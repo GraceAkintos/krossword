@@ -1,0 +1,49 @@
+// Turns a filled pattern into the game's Puzzle format, and checks it with the game's own buildGrid.
+import { buildGrid } from '../../web/src/game/grid.ts'
+import type { Clue, Puzzle } from '../../web/src/game/types.ts'
+import { placeholderClue, placeholderHint } from './clues.ts'
+import type { Pattern, Slot } from './pattern.ts'
+import type { Random } from './random.ts'
+import type { WordEntry } from './wordnet.ts'
+
+// Decoy letters are drawn from this string, so common letters come up more often
+const DECOY_LETTERS = 'EEEEAAAOOOIIINNNSSSRRRTTTLLDDHUCMPGBYFWK'
+export const DECOYS_PER_PUZZLE = 3
+
+export function buildPuzzle(
+  id: string,
+  pattern: Pattern,
+  slots: readonly Slot[],
+  answers: readonly string[],
+  entries: ReadonlyMap<string, WordEntry>,
+  random: Random,
+): Puzzle {
+  const cluesBySquare = new Map<string, Clue[]>()
+  slots.forEach((slot, i) => {
+    const entry = entries.get(answers[i])
+    if (!entry) throw new Error(`No WordNet entry for ${answers[i]}`)
+
+    const text = placeholderClue(entry)
+    if (!text) throw new Error(`No usable clue for ${answers[i]}`)
+
+    const key = `${slot.clueRow},${slot.clueCol}`
+    const clues = cluesBySquare.get(key) ?? []
+    clues.push({ text, hint: placeholderHint(entry), answer: answers[i], direction: slot.direction })
+    cluesBySquare.set(key, clues)
+  })
+
+  const clueCells = pattern.flatMap((cells, row) =>
+    cells.flatMap((isLetter, col) =>
+      isLetter ? [] : [{ row, col, clues: cluesBySquare.get(`${row},${col}`) ?? [] }],
+    ),
+  )
+
+  const decoys = Array.from(
+    { length: DECOYS_PER_PUZZLE },
+    () => DECOY_LETTERS[Math.floor(random() * DECOY_LETTERS.length)],
+  )
+
+  const puzzle: Puzzle = { id, width: pattern[0].length, height: pattern.length, clueCells, decoys }
+  buildGrid(puzzle) // throws if the puzzle breaks any rule the game relies on
+  return puzzle
+}
