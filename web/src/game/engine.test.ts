@@ -1,12 +1,17 @@
 import { describe, expect, it } from 'vitest'
 import {
   createGame,
+  forfeit,
+  getResult,
   hasPendingTiles,
   isFinished,
   passTurn,
   placeTile,
+  recallTiles,
   returnTile,
   submitTurn,
+  swapRack,
+  SWAPS_PER_GAME,
   type GameState,
 } from './engine'
 import { samplePuzzle } from './samplePuzzle'
@@ -140,6 +145,103 @@ describe('passTurn', () => {
     expect(passed.board[1][1]?.pending).toBeNull()
     expect(passed.players[0].rack).toHaveLength(5)
     expect(passed.current).toBe(1)
+  })
+})
+
+describe('recallTiles', () => {
+  it('brings placed tiles back without ending the turn', () => {
+    let game = withRack(newGame(), 'HAXYZ')
+    game = placeTile(game, 1, 1, tileId(game, 'H'))
+    game = placeTile(game, 1, 2, tileId(game, 'A'))
+
+    const recalled = recallTiles(game)
+
+    expect(hasPendingTiles(recalled)).toBe(false)
+    expect(recalled.players[0].rack).toHaveLength(5)
+    expect(recalled.current).toBe(0)
+  })
+})
+
+describe('swapRack', () => {
+  it('deals a fresh rack, uses one swap and keeps the turn', () => {
+    const game = newGame()
+
+    const swapped = swapRack(game)
+
+    expect(swapped.players[0].rack).toHaveLength(5)
+    expect(swapped.players[0].swapsLeft).toBe(SWAPS_PER_GAME - 1)
+    expect(swapped.current).toBe(0)
+    const allLetters = (state: GameState) =>
+      [...state.bag, ...state.players.flatMap((p) => p.rack)].map((t) => t.letter).sort()
+    expect(allLetters(swapped)).toEqual(allLetters(game))
+  })
+
+  it('is repeatable for the same seed', () => {
+    expect(swapRack(newGame())).toEqual(swapRack(newGame()))
+  })
+
+  it('is not allowed with tiles on the board', () => {
+    let game = withRack(newGame(), 'HXYZW')
+    game = placeTile(game, 1, 1, tileId(game, 'H'))
+
+    expect(() => swapRack(game)).toThrow(/Recall/)
+  })
+
+  it('is limited per game', () => {
+    let game = newGame()
+    for (let i = 0; i < SWAPS_PER_GAME; i++) {
+      game = swapRack(game)
+    }
+
+    expect(game.players[0].swapsLeft).toBe(0)
+    expect(() => swapRack(game)).toThrow(/No swaps left/)
+  })
+
+  it('is not allowed when the bag is empty', () => {
+    const game = structuredClone(newGame())
+    game.bag = []
+
+    expect(() => swapRack(game)).toThrow(/bag is empty/)
+  })
+})
+
+describe('forfeit', () => {
+  it('ends the game and the other player wins', () => {
+    const game = forfeit(newGame(), 'opponent')
+
+    expect(isFinished(game)).toBe(true)
+    expect(getResult(game)).toEqual({ reason: 'forfeit', winner: 'you' })
+  })
+
+  it('stops any further moves', () => {
+    const game = forfeit(withRack(newGame(), 'HXYZW'), 'you')
+
+    expect(() => placeTile(game, 1, 1, 100)).toThrow(/game is over/)
+    expect(() => passTurn(game)).toThrow(/game is over/)
+  })
+})
+
+describe('getResult', () => {
+  function fullBoard(scores: [number, number]): GameState {
+    const game = structuredClone(newGame())
+    for (const cell of game.board.flat()) {
+      if (cell) cell.filledBy = 'you'
+    }
+    game.players[0].score = scores[0]
+    game.players[1].score = scores[1]
+    return game
+  }
+
+  it('is null while the game is going', () => {
+    expect(getResult(newGame())).toBeNull()
+  })
+
+  it('names the higher score as the winner when the grid is full', () => {
+    expect(getResult(fullBoard([8, 12]))).toEqual({ reason: 'complete', winner: 'opponent' })
+  })
+
+  it('is a draw when scores are equal', () => {
+    expect(getResult(fullBoard([10, 10]))).toEqual({ reason: 'complete', winner: null })
   })
 })
 

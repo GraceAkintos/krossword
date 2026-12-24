@@ -19,6 +19,7 @@ export interface Player {
   id: string
   score: number
   rack: Tile[]
+  swapsLeft: number
 }
 
 export interface Word {
@@ -33,7 +34,17 @@ export interface GameState {
   players: Player[]
   current: number
   rackSize: number
+  seed: number
+  forfeitedBy: string | null
 }
+
+export interface GameResult {
+  reason: 'complete' | 'forfeit'
+  // null = a draw
+  winner: string | null
+}
+
+export const SWAPS_PER_GAME = 3
 
 export interface TurnResult {
   correct: number
@@ -58,16 +69,29 @@ export function createGame(
     ...board.flat().flatMap((cell) => (cell ? [cell.solution] : [])),
     ...puzzle.decoys,
   ]
-  const bag = shuffle(
-    letters.map((letter, id) => ({ id, letter })),
+  const state: GameState = {
+    board,
+    words: findWords(puzzle),
+    bag: letters.map((letter, id) => ({ id, letter })),
+    players: [],
+    current: 0,
+    rackSize,
     seed,
-  )
-  const players = playerIds.map((id) => ({ id, score: 0, rack: bag.splice(0, rackSize) }))
+    forfeitedBy: null,
+  }
+  shuffleBag(state)
+  state.players = playerIds.map((id) => ({
+    id,
+    score: 0,
+    rack: state.bag.splice(0, rackSize),
+    swapsLeft: SWAPS_PER_GAME,
+  }))
 
-  return { board, words: findWords(puzzle), bag, players, current: 0, rackSize }
+  return state
 }
 
 export function placeTile(state: GameState, row: number, col: number, tileId: number): GameState {
+  assertPlaying(state)
   const next = structuredClone(state)
   const cell = next.board[row]?.[col]
   if (!cell) {
@@ -88,6 +112,7 @@ export function placeTile(state: GameState, row: number, col: number, tileId: nu
 }
 
 export function returnTile(state: GameState, row: number, col: number): GameState {
+  assertPlaying(state)
   const next = structuredClone(state)
   const cell = next.board[row]?.[col]
   if (!cell?.pending) {
@@ -104,6 +129,7 @@ export function hasPendingTiles(state: GameState): boolean {
 }
 
 export function submitTurn(state: GameState): { state: GameState; result: TurnResult } {
+  assertPlaying(state)
   if (!hasPendingTiles(state)) {
     throw new Error('Place at least one tile before submitting')
   }
@@ -147,7 +173,9 @@ export function submitTurn(state: GameState): { state: GameState; result: TurnRe
   return { state: next, result: { correct, wrong, completedWords, points } }
 }
 
-export function passTurn(state: GameState): GameState {
+// Brings every pending tile back to the current player's rack. The turn continues.
+export function recallTiles(state: GameState): GameState {
+  assertPlaying(state)
   const next = structuredClone(state)
   const rack = next.players[next.current].rack
 
@@ -157,13 +185,76 @@ export function passTurn(state: GameState): GameState {
       cell.pending = null
     }
   }
+  return next
+}
 
+// Puts the whole rack back in the bag, shuffles, and deals a fresh rack. The turn continues.
+export function swapRack(state: GameState): GameState {
+  assertPlaying(state)
+  const player = state.players[state.current]
+  if (hasPendingTiles(state)) {
+    throw new Error('Recall your placed tiles before swapping')
+  }
+  if (player.swapsLeft <= 0) {
+    throw new Error('No swaps left')
+  }
+  if (state.bag.length === 0) {
+    throw new Error('The bag is empty')
+  }
+
+  const next = structuredClone(state)
+  const nextPlayer = next.players[next.current]
+  next.bag.push(...nextPlayer.rack.splice(0))
+  shuffleBag(next)
+  nextPlayer.rack = next.bag.splice(0, next.rackSize)
+  nextPlayer.swapsLeft--
+  return next
+}
+
+export function passTurn(state: GameState): GameState {
+  const next = recallTiles(state)
   next.current = (next.current + 1) % next.players.length
   return next
 }
 
-export function isFinished(state: GameState): boolean {
+// A player can give up at any time, even on the other player's turn.
+export function forfeit(state: GameState, playerId: string): GameState {
+  assertPlaying(state)
+  if (!state.players.some((p) => p.id === playerId)) {
+    throw new Error(`Unknown player ${playerId}`)
+  }
+  const next = recallTiles(state)
+  next.forfeitedBy = playerId
+  return next
+}
+
+export function isGridFull(state: GameState): boolean {
   return state.board.every((cells) => cells.every((cell) => cell === null || isFilled(cell)))
+}
+
+export function isFinished(state: GameState): boolean {
+  return state.forfeitedBy !== null || isGridFull(state)
+}
+
+// Who won and why, or null while the game is still going.
+export function getResult(state: GameState): GameResult | null {
+  if (state.forfeitedBy !== null) {
+    const winner = state.players.find((p) => p.id !== state.forfeitedBy)
+    return { reason: 'forfeit', winner: winner?.id ?? null }
+  }
+  if (!isGridFull(state)) {
+    return null
+  }
+
+  const best = Math.max(...state.players.map((p) => p.score))
+  const leaders = state.players.filter((p) => p.score === best)
+  return { reason: 'complete', winner: leaders.length === 1 ? leaders[0].id : null }
+}
+
+function assertPlaying(state: GameState): void {
+  if (isFinished(state)) {
+    throw new Error('The game is over')
+  }
 }
 
 function isFilled(cell: BoardCell): boolean {
@@ -188,16 +279,17 @@ function findWords(puzzle: Puzzle): Word[] {
   )
 }
 
-// Fisher–Yates shuffle with a seeded random number generator (mulberry32),
-// so the same seed always gives the same bag.
-function shuffle<T>(items: T[], seed: number): T[] {
-  const result = [...items]
-  const random = mulberry32(seed)
-  for (let i = result.length - 1; i > 0; i--) {
+// Fisher–Yates shuffle of the bag with a seeded random number generator (mulberry32),
+// so the same seed always gives the same order. The seed then moves on, so the next
+// shuffle (after a swap) is different but still repeatable.
+function shuffleBag(state: GameState): void {
+  const random = mulberry32(state.seed)
+  const bag = state.bag
+  for (let i = bag.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1))
-    ;[result[i], result[j]] = [result[j], result[i]]
+    ;[bag[i], bag[j]] = [bag[j], bag[i]]
   }
-  return result
+  state.seed = Math.floor(random() * 2 ** 32)
 }
 
 function mulberry32(seed: number): () => number {

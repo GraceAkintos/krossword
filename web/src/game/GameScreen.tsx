@@ -1,18 +1,23 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   createGame,
+  forfeit,
+  getResult,
   hasPendingTiles,
-  isFinished,
   passTurn,
   placeTile,
+  recallTiles,
   returnTile,
   submitTurn,
+  swapRack,
+  type GameResult,
   type GameState,
   type TurnResult,
 } from './engine'
 import { GridView } from './GridView'
 import { Rack } from './Rack'
 import { samplePuzzle } from './samplePuzzle'
+import { loadGame, saveGame } from './storage'
 import './GameScreen.css'
 
 // Until duels exist, both players share this device ("pass and play").
@@ -35,13 +40,21 @@ function describeTurn(name: string, result: TurnResult): string {
 }
 
 export function GameScreen() {
-  const [game, setGame] = useState(newGame)
+  // Resume a saved game after a reload; otherwise start a new one.
+  const [game, setGame] = useState(() => loadGame(samplePuzzle.id) ?? newGame())
   const [selectedTileId, setSelectedTileId] = useState<number | null>(null)
   const [dropTarget, setDropTarget] = useState<[number, number] | null>(null)
   const [message, setMessage] = useState<string | null>(null)
 
+  // Save after every change, so a reload never loses progress.
+  useEffect(() => {
+    saveGame(samplePuzzle.id, game)
+  }, [game])
+
   const player = game.players[game.current]
-  const finished = isFinished(game)
+  const result = getResult(game)
+  const finished = result !== null
+  const tilesPlaced = hasPendingTiles(game)
 
   // Puts a rack tile on a cell. If the cell already holds a pending tile, that one goes back to the rack.
   function placeOnCell(tileId: number, row: number, col: number) {
@@ -77,6 +90,26 @@ export function GameScreen() {
     setGame(state)
     setSelectedTileId(null)
     setMessage(describeTurn(NAMES[player.id], result))
+  }
+
+  // One button: recalls placed tiles if there are any, otherwise swaps the rack for new tiles.
+  function handleRecallOrSwap() {
+    setSelectedTileId(null)
+    if (tilesPlaced) {
+      setGame(recallTiles(game))
+      setMessage(null)
+    } else {
+      setGame(swapRack(game))
+      setMessage('New tiles!')
+    }
+  }
+
+  function handleForfeit() {
+    if (window.confirm(`Give up this game? ${NAMES[player.id]} will lose.`)) {
+      setGame(forfeit(game, player.id))
+      setSelectedTileId(null)
+      setMessage(null)
+    }
   }
 
   function handlePass() {
@@ -115,7 +148,7 @@ export function GameScreen() {
 
       {finished ? (
         <div className="game-over">
-          <p className="game-over-title">{winnerText(game)}</p>
+          <p className="game-over-title">{resultText(game, result)}</p>
           <button type="button" className="button button-primary" onClick={handleNewGame}>
             New game
           </button>
@@ -130,28 +163,45 @@ export function GameScreen() {
             onDragOverCell={setDropTarget}
           />
           <div className="actions">
+            <button
+              type="button"
+              className="button"
+              disabled={!tilesPlaced && (player.swapsLeft === 0 || game.bag.length === 0)}
+              onClick={handleRecallOrSwap}
+            >
+              {tilesPlaced ? 'Recall' : `New tiles (${player.swapsLeft})`}
+            </button>
             <button type="button" className="button" onClick={handlePass}>
               Pass
             </button>
             <button
               type="button"
               className="button button-primary"
-              disabled={!hasPendingTiles(game)}
+              disabled={!tilesPlaced}
               onClick={handleSubmit}
             >
               Submit
             </button>
           </div>
+          <button type="button" className="link-button" onClick={handleForfeit}>
+            Give up
+          </button>
         </>
       )}
     </section>
   )
 }
 
-function winnerText(game: GameState): string {
+function resultText(game: GameState, result: GameResult): string {
   const [a, b] = game.players
-  if (a.score === b.score) return `It's a draw, ${a.score}–${b.score}!`
-  const winner = a.score > b.score ? a : b
+  if (result.winner === null) {
+    return `It's a draw, ${a.score}–${b.score}!`
+  }
+
+  const winner = a.id === result.winner ? a : b
   const loser = winner === a ? b : a
+  if (result.reason === 'forfeit') {
+    return `${NAMES[loser.id]} gave up. ${NAMES[winner.id]} won!`
+  }
   return `${NAMES[winner.id]} won ${winner.score}–${loser.score}!`
 }
