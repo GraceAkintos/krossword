@@ -1,5 +1,5 @@
 import { useRef, useState, type PointerEvent } from 'react'
-import type { Tile } from './engine'
+import { JOKER, type Tile } from './engine'
 import './Rack.css'
 
 type CellPosition = [row: number, col: number]
@@ -93,8 +93,10 @@ export function Rack({ tiles, selectedTileId, onTileTap, onTileDrop, onDragOverC
   return (
     <div className="rack" aria-label="Your tiles">
       {tiles.map((tile) => {
+        const isJoker = tile.letter === JOKER
         const classes = [
           'tile',
+          isJoker && 'tile-joker',
           tile.id === selectedTileId && 'is-selected',
           drag?.dragging && drag.tile.id === tile.id && 'is-dragging',
         ]
@@ -106,6 +108,7 @@ export function Rack({ tiles, selectedTileId, onTileTap, onTileDrop, onDragOverC
             key={tile.id}
             type="button"
             className={classes}
+            aria-label={isJoker ? 'Joker' : tile.letter}
             aria-pressed={tile.id === selectedTileId}
             onPointerDown={(event) => handlePointerDown(event, tile)}
             onPointerMove={handlePointerMove}
@@ -113,14 +116,18 @@ export function Rack({ tiles, selectedTileId, onTileTap, onTileDrop, onDragOverC
             onPointerCancel={handlePointerCancel}
             onClick={() => handleClick(tile)}
           >
-            {tile.letter}
+            {isJoker ? '★' : tile.letter}
           </button>
         )
       })}
 
       {drag?.dragging && (
-        <div className="tile tile-ghost" style={{ left: drag.x, top: drag.y }} aria-hidden="true">
-          {drag.tile.letter}
+        <div
+          className={drag.tile.letter === JOKER ? 'tile tile-ghost tile-joker' : 'tile tile-ghost'}
+          style={{ left: drag.x, top: drag.y }}
+          aria-hidden="true"
+        >
+          {drag.tile.letter === JOKER ? '★' : drag.tile.letter}
         </div>
       )}
     </div>

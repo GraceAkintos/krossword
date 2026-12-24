@@ -28,6 +28,11 @@
   box-shadow: 0 2px 0 var(--ivory-edge);
 }
 
+.tile-joker {
+  background: var(--sun);
+  box-shadow: 0 5px 0 #c99a3c;
+}
+
 .tile.is-selected {
   transform: translateY(-6px);
   box-shadow:

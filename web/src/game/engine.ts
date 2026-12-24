@@ -3,8 +3,14 @@ import type { Puzzle } from './types'
 
 export interface Tile {
   id: number
+  // A capital letter A-Z, or JOKER
   letter: string
 }
+
+// The joker (wildcard) tile always counts as the correct letter.
+export const JOKER = '*'
+export const JOKERS_PER_GAME = 1
+export const HINTS_PER_GAME = 1
 
 export interface LetterCell {
   solution: string
@@ -20,6 +26,7 @@ export interface Player {
   score: number
   rack: Tile[]
   swapsLeft: number
+  hintsLeft: number
 }
 
 export interface Word {
@@ -46,6 +53,12 @@ export interface GameResult {
 
 export const SWAPS_PER_GAME = 3
 
+export interface Hint {
+  tileId: number
+  row: number
+  col: number
+}
+
 export interface TurnResult {
   correct: number
   wrong: number
@@ -68,6 +81,7 @@ export function createGame(
   const letters = [
     ...board.flat().flatMap((cell) => (cell ? [cell.solution] : [])),
     ...puzzle.decoys,
+    ...Array.from({ length: JOKERS_PER_GAME }, () => JOKER),
   ]
   const state: GameState = {
     board,
@@ -85,6 +99,7 @@ export function createGame(
     score: 0,
     rack: state.bag.splice(0, rackSize),
     swapsLeft: SWAPS_PER_GAME,
+    hintsLeft: HINTS_PER_GAME,
   }))
 
   return state
@@ -144,7 +159,7 @@ export function submitTurn(state: GameState): { state: GameState; result: TurnRe
     cells.forEach((cell, col) => {
       if (!cell?.pending) return
 
-      if (cell.pending.letter === cell.solution) {
+      if (cell.pending.letter === cell.solution || cell.pending.letter === JOKER) {
         cell.filledBy = player.id
         placedNow.add(`${row},${col}`)
         correct++
@@ -209,6 +224,30 @@ export function swapRack(state: GameState): GameState {
   nextPlayer.rack = next.bag.splice(0, next.rackSize)
   nextPlayer.swapsLeft--
   return next
+}
+
+// Finds a square where one of the current player's tiles fits, and uses up a hint.
+// Returns hint: null (and uses nothing) when none of their tiles fit any empty square.
+export function takeHint(state: GameState): { state: GameState; hint: Hint | null } {
+  assertPlaying(state)
+  const player = state.players[state.current]
+  if (player.hintsLeft <= 0) {
+    throw new Error('No hints left')
+  }
+
+  for (const [row, cells] of state.board.entries()) {
+    for (const [col, cell] of cells.entries()) {
+      if (!cell || cell.filledBy !== null || cell.pending !== null) continue
+
+      const tile = player.rack.find((t) => t.letter === cell.solution)
+      if (tile) {
+        const next = structuredClone(state)
+        next.players[next.current].hintsLeft--
+        return { state: next, hint: { tileId: tile.id, row, col } }
+      }
+    }
+  }
+  return { state, hint: null }
 }
 
 export function passTurn(state: GameState): GameState {

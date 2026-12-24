@@ -3,7 +3,7 @@ import type { GameState } from './engine'
 const STORAGE_KEY = 'krossworld:game'
 
 // Bump this whenever GameState changes shape, so old saves are ignored instead of crashing the game.
-const SAVE_VERSION = 1
+const SAVE_VERSION = 2
 
 interface SavedGame {
   version: number

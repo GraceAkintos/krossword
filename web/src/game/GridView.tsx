@@ -1,5 +1,5 @@
 import { useMemo, type CSSProperties } from 'react'
-import type { BoardCell } from './engine'
+import { JOKER, type BoardCell } from './engine'
 import { buildGrid } from './grid'
 import type { Clue, Puzzle } from './types'
 import './GridView.css'
@@ -65,7 +65,8 @@ interface LetterCellViewProps {
 function LetterCellView({ cell, row, col, highlighted, onTap }: LetterCellViewProps) {
   const label = `Row ${row + 1}, column ${col + 1}`
   const filled = cell?.filledBy != null
-  const letter = cell?.pending?.letter ?? (filled ? cell?.solution : '')
+  const pendingLetter = cell?.pending?.letter === JOKER ? '★' : cell?.pending?.letter
+  const letter = pendingLetter ?? (filled ? cell?.solution : '')
   const classes = [
     'cell',
     'cell-letter',

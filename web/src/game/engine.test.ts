@@ -4,6 +4,8 @@ import {
   forfeit,
   getResult,
   hasPendingTiles,
+  HINTS_PER_GAME,
+  JOKER,
   isFinished,
   passTurn,
   placeTile,
@@ -12,12 +14,13 @@ import {
   submitTurn,
   swapRack,
   SWAPS_PER_GAME,
+  takeHint,
   type GameState,
 } from './engine'
 import { samplePuzzle } from './samplePuzzle'
 
 // Sample puzzle letters:   row 1: H A T   row 2: O R E   row 3: T E N
-// plus decoys S and L = 11 tiles in the bag.
+// plus decoys S and L and one joker (*) = 12 tiles in the bag.
 
 function newGame(): GameState {
   return createGame(samplePuzzle, ['you', 'opponent'], 42)
@@ -42,16 +45,16 @@ describe('createGame', () => {
 
     expect(game.players[0].rack).toHaveLength(5)
     expect(game.players[1].rack).toHaveLength(5)
-    expect(game.bag).toHaveLength(1)
+    expect(game.bag).toHaveLength(2)
   })
 
-  it('puts every needed letter plus the decoys into play', () => {
+  it('puts every needed letter, the decoys and a joker into play', () => {
     const game = newGame()
     const letters = [...game.bag, ...game.players.flatMap((p) => p.rack)]
       .map((tile) => tile.letter)
       .sort()
 
-    expect(letters).toEqual([...'HATORETENSL'].sort())
+    expect(letters).toEqual([...'HATORETENSL', JOKER].sort())
   })
 
   it('deals the same tiles for the same seed', () => {
@@ -124,7 +127,7 @@ describe('submitTurn', () => {
     const { state } = submitTurn(game)
 
     expect(state.players[0].rack).toHaveLength(5)
-    expect(state.bag).toHaveLength(0)
+    expect(state.bag).toHaveLength(1)
   })
 
   it('rejects submitting with no tiles placed', () => {
@@ -132,6 +135,55 @@ describe('submitTurn', () => {
 
     expect(hasPendingTiles(game)).toBe(false)
     expect(() => submitTurn(game)).toThrow(/at least one tile/)
+  })
+})
+
+describe('joker', () => {
+  it('always counts as the correct letter and scores like a normal tile', () => {
+    let game = withRack(newGame(), `HA${JOKER}XY`)
+    game = placeTile(game, 1, 1, tileId(game, 'H'))
+    game = placeTile(game, 1, 2, tileId(game, 'A'))
+    game = placeTile(game, 1, 3, tileId(game, JOKER))
+
+    const { state, result } = submitTurn(game)
+
+    expect(result).toEqual({ correct: 3, wrong: 0, completedWords: ['HAT'], points: 3 + 3 })
+    expect(state.board[1][3]?.filledBy).toBe('you')
+  })
+})
+
+describe('takeHint', () => {
+  it('points to a square where one of your tiles fits and uses up the hint', () => {
+    const game = withRack(newGame(), 'XYNZW')
+
+    const { state, hint } = takeHint(game)
+
+    expect(hint).toEqual({ tileId: tileId(game, 'N'), row: 3, col: 3 })
+    expect(state.players[0].hintsLeft).toBe(HINTS_PER_GAME - 1)
+    expect(state.current).toBe(0)
+  })
+
+  it('skips squares that are filled or have a tile on them', () => {
+    let game = withRack(newGame(), 'HHXYZ')
+    game = placeTile(game, 1, 1, tileId(game, 'H'))
+
+    expect(takeHint(game).hint).toBeNull()
+  })
+
+  it('uses nothing when none of your tiles fit', () => {
+    const game = withRack(newGame(), `XYZW${JOKER}`)
+
+    const { state, hint } = takeHint(game)
+
+    expect(hint).toBeNull()
+    expect(state.players[0].hintsLeft).toBe(HINTS_PER_GAME)
+  })
+
+  it('is limited per game', () => {
+    const game = structuredClone(withRack(newGame(), 'HXYZW'))
+    game.players[0].hintsLeft = 0
+
+    expect(() => takeHint(game)).toThrow(/No hints left/)
   })
 })
 

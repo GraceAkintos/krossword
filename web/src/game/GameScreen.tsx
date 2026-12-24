@@ -10,6 +10,7 @@ import {
   returnTile,
   submitTurn,
   swapRack,
+  takeHint,
   type GameResult,
   type GameState,
   type TurnResult,
@@ -44,6 +45,7 @@ export function GameScreen() {
   const [game, setGame] = useState(() => loadGame(samplePuzzle.id) ?? newGame())
   const [selectedTileId, setSelectedTileId] = useState<number | null>(null)
   const [dropTarget, setDropTarget] = useState<[number, number] | null>(null)
+  const [hintCell, setHintCell] = useState<[number, number] | null>(null)
   const [message, setMessage] = useState<string | null>(null)
 
   // Save after every change, so a reload never loses progress.
@@ -56,6 +58,11 @@ export function GameScreen() {
   const finished = result !== null
   const tilesPlaced = hasPendingTiles(game)
 
+  function clearSelection() {
+    setSelectedTileId(null)
+    setHintCell(null)
+  }
+
   // Puts a rack tile on a cell. If the cell already holds a pending tile, that one goes back to the rack.
   function placeOnCell(tileId: number, row: number, col: number) {
     const cell = game.board[row][col]
@@ -63,7 +70,7 @@ export function GameScreen() {
 
     const cleared = cell.pending ? returnTile(game, row, col) : game
     setGame(placeTile(cleared, row, col, tileId))
-    setSelectedTileId(null)
+    clearSelection()
     setMessage(null)
   }
 
@@ -88,13 +95,13 @@ export function GameScreen() {
   function handleSubmit() {
     const { state, result } = submitTurn(game)
     setGame(state)
-    setSelectedTileId(null)
+    clearSelection()
     setMessage(describeTurn(NAMES[player.id], result))
   }
 
   // One button: recalls placed tiles if there are any, otherwise swaps the rack for new tiles.
   function handleRecallOrSwap() {
-    setSelectedTileId(null)
+    clearSelection()
     if (tilesPlaced) {
       setGame(recallTiles(game))
       setMessage(null)
@@ -104,23 +111,35 @@ export function GameScreen() {
     }
   }
 
+  function handleHint() {
+    const { state, hint } = takeHint(game)
+    if (!hint) {
+      setMessage('None of your tiles fit right now. Try New tiles.')
+      return
+    }
+    setGame(state)
+    setSelectedTileId(hint.tileId)
+    setHintCell([hint.row, hint.col])
+    setMessage('Hint: your selected tile goes in the highlighted square')
+  }
+
   function handleForfeit() {
     if (window.confirm(`Give up this game? ${NAMES[player.id]} will lose.`)) {
       setGame(forfeit(game, player.id))
-      setSelectedTileId(null)
+      clearSelection()
       setMessage(null)
     }
   }
 
   function handlePass() {
     setGame(passTurn(game))
-    setSelectedTileId(null)
+    clearSelection()
     setMessage(`${NAMES[player.id]} passed`)
   }
 
   function handleNewGame() {
     setGame(newGame())
-    setSelectedTileId(null)
+    clearSelection()
     setMessage(null)
   }
 
@@ -138,7 +157,7 @@ export function GameScreen() {
       <GridView
         puzzle={samplePuzzle}
         board={game.board}
-        highlighted={dropTarget}
+        highlighted={dropTarget ?? hintCell}
         onCellTap={handleCellTap}
       />
 
@@ -170,6 +189,14 @@ export function GameScreen() {
               onClick={handleRecallOrSwap}
             >
               {tilesPlaced ? 'Recall' : `New tiles (${player.swapsLeft})`}
+            </button>
+            <button
+              type="button"
+              className="button"
+              disabled={player.hintsLeft === 0}
+              onClick={handleHint}
+            >
+              Hint ({player.hintsLeft})
             </button>
             <button type="button" className="button" onClick={handlePass}>
               Pass
