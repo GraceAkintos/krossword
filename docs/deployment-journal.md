@@ -90,3 +90,29 @@
 - Invalidating `/*` counts as one path (1,000 free paths per month).
 
 **Interview talking point:** "Every push to main is linted, built and deployed to S3/CloudFront by GitHub Actions, using a least-privilege IAM identity scoped to one bucket and one distribution. My next step is replacing the stored key with OIDC."
+
+## 2026-12-24: Installable PWA with offline support
+
+**What I did:**
+- Added `vite-plugin-pwa`, which generates the web app manifest and a Workbox service worker during the build.
+- Added my Sprouting Tiles brand kit to `brand/`, and its icons (192, 512, maskable, apple-touch, favicons) to `web/public/`.
+- Added iPhone and theme tags to `index.html`. Renamed the app to Krossworld!
+
+**Why:**
+- A PWA installs from the browser with no app store, works offline and loads fast from the cache, which suits a mobile-first game.
+- `autoUpdate` means installed apps pick up each new deploy instead of getting stuck on an old version.
+
+**Decisions and trade-offs:**
+- Used a plugin built on Workbox instead of writing a service worker by hand, because hand-written caching logic is easy to get wrong.
+- Used the hand-designed maskable icon from my brand kit instead of auto-generated padding.
+
+**How I verified it:**
+- `dist/` contains `sw.js` and `manifest.webmanifest`, and the CI deploy went green.
+- Added to my iPhone home screen: it shows my icon, opens full screen, and loads in Airplane Mode.
+
+**What I learned:**
+- A PWA needs HTTPS, a manifest and a service worker.
+- iOS reads the home-screen icon from `<link rel="apple-touch-icon">`, not from the manifest.
+- Maskable icons keep the artwork inside a safe zone so Android can crop them to any shape.
+
+**Interview talking point:** "The app is a PWA: a Workbox service worker precaches the build for offline play and updates automatically, and every push deploys through GitHub Actions to S3/CloudFront."
