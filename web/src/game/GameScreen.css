@@ -1,0 +1,90 @@
+.game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.scores {
+  display: flex;
+  gap: 12px;
+}
+
+.score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 96px;
+  padding: 6px 14px;
+  border: 3px solid transparent;
+  border-radius: 12px;
+  background: var(--ivory);
+  opacity: 0.7;
+}
+
+.score.is-turn {
+  border-color: var(--sun);
+  opacity: 1;
+}
+
+.score-points {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.score-name {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.message {
+  min-height: 1.4em;
+  margin: 0;
+  font-weight: 600;
+  text-align: center;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+.button {
+  min-width: 120px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  background: var(--ivory);
+  box-shadow: 0 4px 0 var(--ivory-edge);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--pine);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.button-primary {
+  background: var(--pine);
+  box-shadow: 0 4px 0 #162a26;
+  color: var(--ivory);
+}
+
+.button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.game-over {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.game-over-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+}

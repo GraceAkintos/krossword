@@ -1,0 +1,58 @@
+.rack {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.tile {
+  width: min(16vw, 64px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: var(--ivory);
+  box-shadow: 0 5px 0 var(--ivory-edge);
+  font: inherit;
+  font-size: min(9vw, 34px);
+  font-weight: 800;
+  color: var(--pine);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.tile:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--ivory-edge);
+}
+
+.tile.is-selected {
+  transform: translateY(-6px);
+  box-shadow:
+    0 5px 0 var(--ivory-edge),
+    0 0 0 3px var(--sun);
+}
+
+.tile.is-dragging {
+  opacity: 0.35;
+}
+
+.tile-ghost {
+  position: fixed;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -70%) scale(1.15);
+  box-shadow:
+    0 5px 0 var(--ivory-edge),
+    0 12px 24px rgb(0 0 0 / 25%);
+  pointer-events: none;
+}
+
+.rack-empty {
+  margin: 0;
+  font-weight: 600;
+}
