@@ -232,11 +232,23 @@ describe('swapRack', () => {
     expect(swapRack(newGame())).toEqual(swapRack(newGame()))
   })
 
-  it('is not allowed with tiles on the board', () => {
+  it('swaps only the tiles left in the rack and leaves placed tiles on the board', () => {
     let game = withRack(newGame(), 'HXYZW')
     game = placeTile(game, 1, 1, tileId(game, 'H'))
 
-    expect(() => swapRack(game)).toThrow(/Recall/)
+    const swapped = swapRack(game)
+
+    expect(swapped.board[1][1]?.pending?.letter).toBe('H')
+    expect(swapped.players[0].rack).toHaveLength(4)
+    expect(swapped.players[0].swapsLeft).toBe(SWAPS_PER_GAME - 1)
+    expect(swapped.bag.length + swapped.players[0].rack.length).toBe(game.bag.length + 4)
+  })
+
+  it('is not allowed with an empty rack', () => {
+    const game = structuredClone(newGame())
+    game.players[0].rack = []
+
+    expect(() => swapRack(game)).toThrow(/No tiles in the rack/)
   })
 
   it('is limited per game', () => {

@@ -6,7 +6,6 @@ import {
   hasPendingTiles,
   passTurn,
   placeTile,
-  recallTiles,
   returnTile,
   submitTurn,
   swapRack,
@@ -17,16 +16,18 @@ import {
 } from './engine'
 import { GridView } from './GridView'
 import { Rack } from './Rack'
-import { samplePuzzle } from './samplePuzzle'
+import { levels } from './puzzles'
 import { loadGame, saveGame } from './storage'
 import './GameScreen.css'
+
+const puzzle = levels[0]
 
 // Until duels exist, both players share this device ("pass and play").
 const PLAYER_IDS = ['you', 'opponent']
 const NAMES: Record<string, string> = { you: 'You', opponent: 'Opponent' }
 
 function newGame(): GameState {
-  return createGame(samplePuzzle, PLAYER_IDS, Math.floor(Math.random() * 2 ** 31))
+  return createGame(puzzle, PLAYER_IDS, Math.floor(Math.random() * 2 ** 31))
 }
 
 function describeTurn(name: string, result: TurnResult): string {
@@ -42,7 +43,7 @@ function describeTurn(name: string, result: TurnResult): string {
 
 export function GameScreen() {
   // Resume a saved game after a reload; otherwise start a new one.
-  const [game, setGame] = useState(() => loadGame(samplePuzzle.id) ?? newGame())
+  const [game, setGame] = useState(() => loadGame(puzzle.id) ?? newGame())
   const [selectedTileId, setSelectedTileId] = useState<number | null>(null)
   const [dropTarget, setDropTarget] = useState<[number, number] | null>(null)
   const [hintCell, setHintCell] = useState<[number, number] | null>(null)
@@ -50,7 +51,7 @@ export function GameScreen() {
 
   // Save after every change, so a reload never loses progress.
   useEffect(() => {
-    saveGame(samplePuzzle.id, game)
+    saveGame(puzzle.id, game)
   }, [game])
 
   const player = game.players[game.current]
@@ -99,16 +100,11 @@ export function GameScreen() {
     setMessage(describeTurn(NAMES[player.id], result))
   }
 
-  // One button: recalls placed tiles if there are any, otherwise swaps the rack for new tiles.
-  function handleRecallOrSwap() {
+  // Swaps the tiles still in the rack; tiles already on the board stay where they are.
+  function handleSwap() {
     clearSelection()
-    if (tilesPlaced) {
-      setGame(recallTiles(game))
-      setMessage(null)
-    } else {
-      setGame(swapRack(game))
-      setMessage('New tiles!')
-    }
+    setGame(swapRack(game))
+    setMessage('New tiles!')
   }
 
   function handleHint() {
@@ -155,7 +151,7 @@ export function GameScreen() {
       </div>
 
       <GridView
-        puzzle={samplePuzzle}
+        puzzle={puzzle}
         board={game.board}
         highlighted={dropTarget ?? hintCell}
         onCellTap={handleCellTap}
@@ -185,10 +181,10 @@ export function GameScreen() {
             <button
               type="button"
               className="button"
-              disabled={!tilesPlaced && (player.swapsLeft === 0 || game.bag.length === 0)}
-              onClick={handleRecallOrSwap}
+              disabled={player.swapsLeft === 0 || game.bag.length === 0 || player.rack.length === 0}
+              onClick={handleSwap}
             >
-              {tilesPlaced ? 'Recall' : `New tiles (${player.swapsLeft})`}
+              New tiles ({player.swapsLeft})
             </button>
             <button
               type="button"

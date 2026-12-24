@@ -203,12 +203,14 @@ export function recallTiles(state: GameState): GameState {
   return next
 }
 
-// Puts the whole rack back in the bag, shuffles, and deals a fresh rack. The turn continues.
+// Swaps the tiles still in the rack for new ones from the bag: they go back in the bag, it's
+// shuffled, and the same number are drawn. Tiles already placed on the board stay there.
+// The turn continues.
 export function swapRack(state: GameState): GameState {
   assertPlaying(state)
   const player = state.players[state.current]
-  if (hasPendingTiles(state)) {
-    throw new Error('Recall your placed tiles before swapping')
+  if (player.rack.length === 0) {
+    throw new Error('No tiles in the rack to swap')
   }
   if (player.swapsLeft <= 0) {
     throw new Error('No swaps left')
@@ -219,9 +221,10 @@ export function swapRack(state: GameState): GameState {
 
   const next = structuredClone(state)
   const nextPlayer = next.players[next.current]
+  const count = nextPlayer.rack.length
   next.bag.push(...nextPlayer.rack.splice(0))
   shuffleBag(next)
-  nextPlayer.rack = next.bag.splice(0, next.rackSize)
+  nextPlayer.rack = next.bag.splice(0, count)
   nextPlayer.swapsLeft--
   return next
 }
