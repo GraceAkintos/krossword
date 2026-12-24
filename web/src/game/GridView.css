@@ -1,0 +1,61 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  gap: 3px;
+  width: min(100%, 480px);
+  padding: 3px;
+  background: var(--pine);
+  border-radius: 12px;
+  container-type: inline-size;
+}
+
+.cell {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.cell-letter {
+  background: var(--ivory);
+}
+
+.cell-clue {
+  display: flex;
+  flex-direction: column;
+  background: var(--sage);
+}
+
+.clue {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 6px;
+  text-align: center;
+  font-size: calc(100cqi / var(--cols) * 0.15);
+  line-height: 1.1;
+}
+
+.clue + .clue {
+  border-top: 1px solid var(--pine);
+}
+
+.clue-arrow {
+  position: absolute;
+  font-size: calc(100cqi / var(--cols) * 0.2);
+  line-height: 1;
+}
+
+.clue-across .clue-arrow {
+  top: 50%;
+  right: 1px;
+  transform: translateY(-50%);
+}
+
+.clue-down .clue-arrow {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
