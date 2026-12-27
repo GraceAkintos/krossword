@@ -4,12 +4,13 @@ import {
   forfeit,
   getResult,
   hasPendingTiles,
+  isHintRevealed,
   passTurn,
   placeTile,
   returnTile,
+  revealHint,
   submitTurn,
   swapRack,
-  takeHint,
   type GameResult,
   type GameState,
   type TurnResult,
@@ -18,9 +19,18 @@ import { GridView } from './GridView'
 import { Rack } from './Rack'
 import { levels } from './puzzles'
 import { loadGame, saveGame } from './storage'
+import type { Clue } from './types'
+import { HINTS_PER_WIN, loadHints, saveHints } from './wallet'
 import './GameScreen.css'
 
 const puzzle = levels[0]
+
+// Every clue in the puzzle by its key, e.g. "0,2,down"
+const cluesByKey = new Map<string, Clue>(
+  puzzle.clueCells.flatMap((cell) =>
+    cell.clues.map((clue): [string, Clue] => [`${cell.row},${cell.col},${clue.direction}`, clue]),
+  ),
+)
 
 // Until duels exist, both players share this device ("pass and play").
 const PLAYER_IDS = ['you', 'opponent']
@@ -46,7 +56,8 @@ export function GameScreen() {
   const [game, setGame] = useState(() => loadGame(puzzle.id) ?? newGame())
   const [selectedTileId, setSelectedTileId] = useState<number | null>(null)
   const [dropTarget, setDropTarget] = useState<[number, number] | null>(null)
-  const [hintCell, setHintCell] = useState<[number, number] | null>(null)
+  const [selectedClue, setSelectedClue] = useState<string | null>(null)
+  const [hints, setHints] = useState(() => loadHints())
   const [message, setMessage] = useState<string | null>(null)
 
   // Save after every change, so a reload never loses progress.
@@ -54,14 +65,23 @@ export function GameScreen() {
     saveGame(puzzle.id, game)
   }, [game])
 
+  useEffect(() => {
+    saveHints(hints)
+  }, [hints])
+
   const player = game.players[game.current]
   const result = getResult(game)
   const finished = result !== null
   const tilesPlaced = hasPendingTiles(game)
 
+  const selectedWord = game.words.find((word) => word.key === selectedClue)
+  const highlighted = new Set(
+    dropTarget ? [dropTarget.join(',')] : (selectedWord?.cells.map((cell) => cell.join(',')) ?? []),
+  )
+
   function clearSelection() {
     setSelectedTileId(null)
-    setHintCell(null)
+    setSelectedClue(null)
   }
 
   // Puts a rack tile on a cell. If the cell already holds a pending tile, that one goes back to the rack.
@@ -93,11 +113,29 @@ export function GameScreen() {
     }
   }
 
+  function handleClueTap(key: string) {
+    setSelectedClue(selectedClue === key ? null : key)
+    setMessage(null)
+  }
+
+  // Spends a hint from the wallet to show the selected clue's trivia sentence
+  function handleUseHint() {
+    if (!selectedClue || hints <= 0) return
+    setGame(revealHint(game, selectedClue))
+    setHints(hints - 1)
+  }
+
   function handleSubmit() {
     const { state, result } = submitTurn(game)
     setGame(state)
     clearSelection()
-    setMessage(describeTurn(NAMES[player.id], result))
+    let text = describeTurn(NAMES[player.id], result)
+    // Finishing a game with the grid complete earns a hint
+    if (getResult(state)?.reason === 'complete') {
+      setHints(hints + HINTS_PER_WIN)
+      text += ` · +${HINTS_PER_WIN} hint earned`
+    }
+    setMessage(text)
   }
 
   // Swaps the tiles still in the rack; tiles already on the board stay where they are.
@@ -105,18 +143,6 @@ export function GameScreen() {
     clearSelection()
     setGame(swapRack(game))
     setMessage('New tiles!')
-  }
-
-  function handleHint() {
-    const { state, hint } = takeHint(game)
-    if (!hint) {
-      setMessage('None of your tiles fit right now. Try New tiles.')
-      return
-    }
-    setGame(state)
-    setSelectedTileId(hint.tileId)
-    setHintCell([hint.row, hint.col])
-    setMessage('Hint: your selected tile goes in the highlighted square')
   }
 
   function handleForfeit() {
@@ -149,16 +175,31 @@ export function GameScreen() {
           </div>
         ))}
       </div>
+      <p className="wallet">Hints: {hints}</p>
 
       <GridView
         puzzle={puzzle}
         board={game.board}
-        highlighted={dropTarget ?? hintCell}
+        highlighted={highlighted}
+        selectedClue={finished ? null : selectedClue}
         onCellTap={handleCellTap}
+        onClueTap={handleClueTap}
       />
 
+      {selectedClue && selectedWord && !finished && (
+        <CluePanel
+          clue={cluesByKey.get(selectedClue)!}
+          revealed={isHintRevealed(game, selectedClue)}
+          complete={selectedWord.cells.every(([row, col]) => game.board[row][col]?.filledBy != null)}
+          hints={hints}
+          onUseHint={handleUseHint}
+          onClose={() => setSelectedClue(null)}
+        />
+      )}
+
       <p className="message" role="status">
-        {message ?? (finished ? '' : player.id === 'you' ? 'Your turn' : "Opponent's turn")}
+        {message ??
+          (finished ? '' : `${player.id === 'you' ? 'Your turn' : "Opponent's turn"} · tap a clue for a hint`)}
       </p>
 
       {finished ? (
@@ -186,14 +227,6 @@ export function GameScreen() {
             >
               New tiles ({player.swapsLeft})
             </button>
-            <button
-              type="button"
-              className="button"
-              disabled={player.hintsLeft === 0}
-              onClick={handleHint}
-            >
-              Hint ({player.hintsLeft})
-            </button>
             <button type="button" className="button" onClick={handlePass}>
               Pass
             </button>
@@ -212,6 +245,50 @@ export function GameScreen() {
         </>
       )}
     </section>
+  )
+}
+
+interface CluePanelProps {
+  clue: Clue
+  revealed: boolean
+  complete: boolean
+  hints: number
+  onUseHint: () => void
+  onClose: () => void
+}
+
+function CluePanel({ clue, revealed, complete, hints, onUseHint, onClose }: CluePanelProps) {
+  let body
+  if (revealed) {
+    body = <p className="clue-panel-hint">{clue.hint}</p>
+  } else if (!clue.hint || complete) {
+    body = null
+  } else if (hints > 0) {
+    body = (
+      <button type="button" className="button" onClick={onUseHint}>
+        Use a hint ({hints} left)
+      </button>
+    )
+  } else {
+    // Placeholder until rewarded ads exist
+    body = (
+      <button type="button" className="button" disabled>
+        Watch an ad for a hint (coming soon)
+      </button>
+    )
+  }
+
+  return (
+    <div className="clue-panel">
+      <p className="clue-panel-text">
+        {clue.direction === 'across' ? '▸' : '▾'} {clue.text}{' '}
+        <span className="clue-panel-length">({clue.answer.length} letters)</span>
+      </p>
+      {body}
+      <button type="button" className="clue-panel-close" aria-label="Close clue" onClick={onClose}>
+        ×
+      </button>
+    </div>
   )
 }
 

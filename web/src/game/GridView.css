@@ -33,9 +33,19 @@
   align-items: center;
   justify-content: center;
   padding: 2px 6px;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
   text-align: center;
   font-size: calc(100cqi / var(--cols) * 0.15);
   line-height: 1.1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.clue.is-selected {
+  background: var(--sun);
 }
 
 .clue + .clue {

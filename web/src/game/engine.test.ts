@@ -4,17 +4,17 @@ import {
   forfeit,
   getResult,
   hasPendingTiles,
-  HINTS_PER_GAME,
   JOKER,
   isFinished,
+  isHintRevealed,
   passTurn,
   placeTile,
   recallTiles,
   returnTile,
+  revealHint,
   submitTurn,
   swapRack,
   SWAPS_PER_GAME,
-  takeHint,
   type GameState,
 } from './engine'
 import { samplePuzzle } from './samplePuzzle'
@@ -152,38 +152,31 @@ describe('joker', () => {
   })
 })
 
-describe('takeHint', () => {
-  it('points to a square where one of your tiles fits and uses up the hint', () => {
-    const game = withRack(newGame(), 'XYNZW')
+describe('revealHint', () => {
+  it('reveals a clue hint to the current player only, and keeps the turn', () => {
+    const state = revealHint(newGame(), '1,0,across')
 
-    const { state, hint } = takeHint(game)
-
-    expect(hint).toEqual({ tileId: tileId(game, 'N'), row: 3, col: 3 })
-    expect(state.players[0].hintsLeft).toBe(HINTS_PER_GAME - 1)
+    expect(isHintRevealed(state, '1,0,across')).toBe(true)
+    expect(state.players[0].revealedHints).toEqual(['1,0,across'])
+    expect(state.players[1].revealedHints).toEqual([])
     expect(state.current).toBe(0)
   })
 
-  it('skips squares that are filled or have a tile on them', () => {
-    let game = withRack(newGame(), 'HHXYZ')
+  it('rejects unknown clues and hints already revealed', () => {
+    const state = revealHint(newGame(), '1,0,across')
+
+    expect(() => revealHint(state, '9,9,down')).toThrow(/No clue/)
+    expect(() => revealHint(state, '1,0,across')).toThrow(/already revealed/)
+  })
+
+  it('is not allowed for a completed word', () => {
+    let game = withRack(newGame(), 'HATXY')
     game = placeTile(game, 1, 1, tileId(game, 'H'))
+    game = placeTile(game, 1, 2, tileId(game, 'A'))
+    game = placeTile(game, 1, 3, tileId(game, 'T'))
+    const { state } = submitTurn(game)
 
-    expect(takeHint(game).hint).toBeNull()
-  })
-
-  it('uses nothing when none of your tiles fit', () => {
-    const game = withRack(newGame(), `XYZW${JOKER}`)
-
-    const { state, hint } = takeHint(game)
-
-    expect(hint).toBeNull()
-    expect(state.players[0].hintsLeft).toBe(HINTS_PER_GAME)
-  })
-
-  it('is limited per game', () => {
-    const game = structuredClone(withRack(newGame(), 'HXYZW'))
-    game.players[0].hintsLeft = 0
-
-    expect(() => takeHint(game)).toThrow(/No hints left/)
+    expect(() => revealHint(state, '1,0,across')).toThrow(/already complete/)
   })
 })
 

@@ -102,3 +102,53 @@
   text-decoration: underline;
   cursor: pointer;
 }
+
+.wallet {
+  margin: -6px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.clue-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 480px);
+  box-sizing: border-box;
+  padding: 12px 40px;
+  border-radius: 12px;
+  background: var(--ivory);
+  text-align: center;
+}
+
+.clue-panel-text {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.clue-panel-length {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.clue-panel-hint {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.clue-panel-close {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  padding: 4px 8px;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 24px;
+  color: var(--pine);
+  cursor: pointer;
+}

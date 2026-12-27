@@ -1,5 +1,5 @@
 import { buildGrid } from './grid'
-import type { Puzzle } from './types'
+import type { Direction, Puzzle } from './types'
 
 export interface Tile {
   id: number
@@ -10,7 +10,6 @@ export interface Tile {
 // The joker (wildcard) tile always counts as the correct letter.
 export const JOKER = '*'
 export const JOKERS_PER_GAME = 1
-export const HINTS_PER_GAME = 1
 
 export interface LetterCell {
   solution: string
@@ -26,10 +25,14 @@ export interface Player {
   score: number
   rack: Tile[]
   swapsLeft: number
-  hintsLeft: number
+  // Clue keys (see clueKey) whose trivia hint this player has revealed. Hints are paid for from the
+  // player's own wallet, so each player only sees their own.
+  revealedHints: string[]
 }
 
 export interface Word {
+  // Identifies the word's clue, e.g. "0,2,down"
+  key: string
   answer: string
   cells: [row: number, col: number][]
 }
@@ -52,12 +55,6 @@ export interface GameResult {
 }
 
 export const SWAPS_PER_GAME = 3
-
-export interface Hint {
-  tileId: number
-  row: number
-  col: number
-}
 
 export interface TurnResult {
   correct: number
@@ -99,7 +96,7 @@ export function createGame(
     score: 0,
     rack: state.bag.splice(0, rackSize),
     swapsLeft: SWAPS_PER_GAME,
-    hintsLeft: HINTS_PER_GAME,
+    revealedHints: [],
   }))
 
   return state
@@ -229,28 +226,32 @@ export function swapRack(state: GameState): GameState {
   return next
 }
 
-// Finds a square where one of the current player's tiles fits, and uses up a hint.
-// Returns hint: null (and uses nothing) when none of their tiles fit any empty square.
-export function takeHint(state: GameState): { state: GameState; hint: Hint | null } {
+// Reveals the trivia hint for a clue to the current player. Spending a hint from the wallet is the
+// caller's job, so the engine stays free of storage. The turn continues.
+export function revealHint(state: GameState, key: string): GameState {
   assertPlaying(state)
-  const player = state.players[state.current]
-  if (player.hintsLeft <= 0) {
-    throw new Error('No hints left')
+  const word = state.words.find((w) => w.key === key)
+  if (!word) {
+    throw new Error(`No clue ${key}`)
+  }
+  if (word.cells.every(([row, col]) => isFilled(state.board[row][col]))) {
+    throw new Error('That word is already complete')
+  }
+  if (isHintRevealed(state, key)) {
+    throw new Error('That hint is already revealed')
   }
 
-  for (const [row, cells] of state.board.entries()) {
-    for (const [col, cell] of cells.entries()) {
-      if (!cell || cell.filledBy !== null || cell.pending !== null) continue
+  const next = structuredClone(state)
+  next.players[next.current].revealedHints.push(key)
+  return next
+}
 
-      const tile = player.rack.find((t) => t.letter === cell.solution)
-      if (tile) {
-        const next = structuredClone(state)
-        next.players[next.current].hintsLeft--
-        return { state: next, hint: { tileId: tile.id, row, col } }
-      }
-    }
-  }
-  return { state, hint: null }
+export function isHintRevealed(state: GameState, key: string): boolean {
+  return state.players[state.current].revealedHints.includes(key)
+}
+
+export function clueKey(row: number, col: number, direction: Direction): string {
+  return `${row},${col},${direction}`
 }
 
 export function passTurn(state: GameState): GameState {
@@ -316,7 +317,7 @@ function findWords(puzzle: Puzzle): Word[] {
         clue.answer,
         (_, i): [number, number] => [clueCell.row + dRow * (i + 1), clueCell.col + dCol * (i + 1)],
       )
-      return { answer: clue.answer, cells }
+      return { key: clueKey(clueCell.row, clueCell.col, clue.direction), answer: clue.answer, cells }
     }),
   )
 }

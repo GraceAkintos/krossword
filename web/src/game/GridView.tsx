@@ -1,5 +1,5 @@
 import { useMemo, type CSSProperties } from 'react'
-import { JOKER, type BoardCell } from './engine'
+import { clueKey, JOKER, type BoardCell } from './engine'
 import { buildGrid } from './grid'
 import type { Clue, Puzzle } from './types'
 import './GridView.css'
@@ -7,11 +7,21 @@ import './GridView.css'
 interface GridViewProps {
   puzzle: Puzzle
   board: BoardCell[][]
-  highlighted: [number, number] | null
+  // Letter cells to highlight, as "row,col"
+  highlighted: ReadonlySet<string>
+  selectedClue: string | null
   onCellTap: (row: number, col: number) => void
+  onClueTap: (key: string) => void
 }
 
-export function GridView({ puzzle, board, highlighted, onCellTap }: GridViewProps) {
+export function GridView({
+  puzzle,
+  board,
+  highlighted,
+  selectedClue,
+  onCellTap,
+  onClueTap,
+}: GridViewProps) {
   const grid = useMemo(() => buildGrid(puzzle), [puzzle])
   const style = { '--cols': puzzle.width } as CSSProperties
 
@@ -21,7 +31,16 @@ export function GridView({ puzzle, board, highlighted, onCellTap }: GridViewProp
         cells.map((cell, col) => {
           const key = `${row}-${col}`
           if (cell.kind === 'clue') {
-            return <ClueCellView key={key} clues={cell.clues} />
+            return (
+              <ClueCellView
+                key={key}
+                row={row}
+                col={col}
+                clues={cell.clues}
+                selectedClue={selectedClue}
+                onClueTap={onClueTap}
+              />
+            )
           }
           return (
             <LetterCellView
@@ -29,7 +48,7 @@ export function GridView({ puzzle, board, highlighted, onCellTap }: GridViewProp
               cell={board[row][col]}
               row={row}
               col={col}
-              highlighted={highlighted?.[0] === row && highlighted?.[1] === col}
+              highlighted={highlighted.has(`${row},${col}`)}
               onTap={() => onCellTap(row, col)}
             />
           )
@@ -39,17 +58,35 @@ export function GridView({ puzzle, board, highlighted, onCellTap }: GridViewProp
   )
 }
 
-function ClueCellView({ clues }: { clues: Clue[] }) {
+interface ClueCellViewProps {
+  row: number
+  col: number
+  clues: Clue[]
+  selectedClue: string | null
+  onClueTap: (key: string) => void
+}
+
+function ClueCellView({ row, col, clues, selectedClue, onClueTap }: ClueCellViewProps) {
   return (
     <div className="cell cell-clue">
-      {clues.map((clue) => (
-        <div key={clue.direction} className={`clue clue-${clue.direction}`}>
-          <span>{clue.text}</span>
-          <span className="clue-arrow" aria-hidden="true">
-            {clue.direction === 'across' ? '▸' : '▾'}
-          </span>
-        </div>
-      ))}
+      {clues.map((clue) => {
+        const key = clueKey(row, col, clue.direction)
+        const classes = ['clue', `clue-${clue.direction}`, key === selectedClue && 'is-selected']
+        return (
+          <button
+            key={clue.direction}
+            type="button"
+            className={classes.filter(Boolean).join(' ')}
+            aria-label={`Clue, ${clue.direction}: ${clue.text}`}
+            onClick={() => onClueTap(key)}
+          >
+            <span>{clue.text}</span>
+            <span className="clue-arrow" aria-hidden="true">
+              {clue.direction === 'across' ? '▸' : '▾'}
+            </span>
+          </button>
+        )
+      })}
     </div>
   )
 }
