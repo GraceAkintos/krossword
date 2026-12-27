@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import type { Puzzle } from '../../web/src/game/types.ts'
+import { loadClueBank, type ClueBank } from './clue-bank.ts'
 import { placeholderClue } from './clues.ts'
 import { isAllowedWord } from './filters.ts'
 import { buildIndex, fillSlots } from './csp.ts'
@@ -26,10 +27,16 @@ export function preferenceOrder(entries: readonly WordEntry[], random: Random): 
 export function generatePuzzle(
   entries: readonly WordEntry[],
   seed: number,
+  bank: ClueBank = {},
 ): { puzzle: Puzzle; attempts: number } | null {
   const random = createRandom(seed)
-  // Only allowed words that we can clue may go in the grid
-  const usable = entries.filter((entry) => isAllowedWord(entry) && placeholderClue(entry) !== null)
+  // Only allowed words that we can clue may go in the grid, and none the clue stage rejected
+  const usable = entries.filter(
+    (entry) =>
+      isAllowedWord(entry) &&
+      bank[entry.word]?.status !== 'rejected' &&
+      (bank[entry.word]?.status === 'approved' || placeholderClue(entry) !== null),
+  )
   const byWord = new Map(usable.map((entry) => [entry.word, entry]))
   const index = buildIndex(preferenceOrder(usable, random))
 
@@ -41,7 +48,7 @@ export function generatePuzzle(
     const answers = fillSlots(slots, index)
     if (!answers) continue
 
-    const puzzle = buildPuzzle(`krossworld-${seed}`, pattern, slots, answers, byWord, random)
+    const puzzle = buildPuzzle(`krossworld-${seed}`, pattern, slots, answers, byWord, random, bank)
     return { puzzle, attempts: attempt }
   }
   return null
@@ -59,13 +66,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const entries: WordEntry[] = JSON.parse(
     readFileSync(new URL('../data/words.json', import.meta.url), 'utf8'),
   )
+  const bank = loadClueBank()
   mkdirSync(values.out, { recursive: true })
 
   const firstSeed = Number(values.seed)
   for (let i = 0; i < Number(values.count); i++) {
     const seed = firstSeed + i
     const started = performance.now()
-    const result = generatePuzzle(entries, seed)
+    const result = generatePuzzle(entries, seed, bank)
     const seconds = ((performance.now() - started) / 1000).toFixed(1)
 
     if (!result) {

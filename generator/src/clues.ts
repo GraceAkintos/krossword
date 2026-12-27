@@ -63,3 +63,35 @@ export function placeholderHint(entry: WordEntry): string | undefined {
   const definition = entry.definitions.find((d) => !isGiveaway(d, entry.word))
   return definition ? `${capitalize(definition)}.` : undefined
 }
+
+// The hint appears in a pop-up when the player taps a clue, so it can be a sentence
+export const MAX_HINT_LENGTH = 120
+
+// Haiku sometimes tacks junk onto the end of a good reply, like "}", "</br>" or "](no)". Strip it.
+export function cleanText(text: string): string {
+  let result = text.trim()
+  for (;;) {
+    const next = result.replace(/(<\/?br\s*\/?>|\]\([^)]*\)|[\]{}>]+)\s*$/i, '').trim()
+    if (next === result) return result
+    result = next
+  }
+}
+
+// Code checks every AI-written clue must pass before it reaches the judge. Returns the problems found.
+export function checkClue(answer: string, clue: string, hint: string): string[] {
+  const problems: string[] = []
+  if (clue.trim().length < 2) problems.push('clue is empty')
+  if (clue.length > MAX_CLUE_LENGTH) problems.push(`clue is over ${MAX_CLUE_LENGTH} characters`)
+  if (hint.trim().length < 10) problems.push('hint is too short')
+  if (hint.length > MAX_HINT_LENGTH) problems.push(`hint is over ${MAX_HINT_LENGTH} characters`)
+  if (/[<>[\]{}#*_`|\\]/.test(clue + hint)) problems.push('contains markup')
+  if (isGiveaway(clue, answer)) problems.push('clue gives the answer away')
+  if (isGiveaway(hint, answer)) problems.push('hint gives the answer away')
+  return problems
+}
+
+// Words WordNet only knows as abbreviations or symbols (like "AM" for amplitude modulation) are
+// skipped before any API call
+export function looksLikeAbbreviation(entry: WordEntry): boolean {
+  return entry.definitions.every((d) => /abbreviation|acronym|symbol for|chemical element/i.test(d))
+}

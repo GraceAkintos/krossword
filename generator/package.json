@@ -10,6 +10,7 @@
   "scripts": {
     "import-wordnet": "node src/import-wordnet.ts",
     "generate": "node src/generate.ts",
+    "clues": "node src/write-clues.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
@@ -18,5 +19,9 @@
     "fflate": "^0.8.4",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "zod": "^4.6.7"
   }
 }

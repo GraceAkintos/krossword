@@ -1,6 +1,7 @@
 // Turns a filled pattern into the game's Puzzle format, and checks it with the game's own buildGrid.
 import { buildGrid } from '../../web/src/game/grid.ts'
 import type { Clue, Puzzle } from '../../web/src/game/types.ts'
+import { approvedClue, type ClueBank } from './clue-bank.ts'
 import { placeholderClue, placeholderHint } from './clues.ts'
 import type { Pattern, Slot } from './pattern.ts'
 import type { Random } from './random.ts'
@@ -17,18 +18,22 @@ export function buildPuzzle(
   answers: readonly string[],
   entries: ReadonlyMap<string, WordEntry>,
   random: Random,
+  bank: ClueBank = {},
 ): Puzzle {
   const cluesBySquare = new Map<string, Clue[]>()
   slots.forEach((slot, i) => {
     const entry = entries.get(answers[i])
     if (!entry) throw new Error(`No WordNet entry for ${answers[i]}`)
 
-    const text = placeholderClue(entry)
+    // Claude's clue from the bank if there is one, otherwise a placeholder made from WordNet
+    const fromBank = approvedClue(bank, answers[i])
+    const text = fromBank?.clue ?? placeholderClue(entry)
     if (!text) throw new Error(`No usable clue for ${answers[i]}`)
+    const hint = fromBank ? fromBank.hint : placeholderHint(entry)
 
     const key = `${slot.clueRow},${slot.clueCol}`
     const clues = cluesBySquare.get(key) ?? []
-    clues.push({ text, hint: placeholderHint(entry), answer: answers[i], direction: slot.direction })
+    clues.push({ text, hint, answer: answers[i], direction: slot.direction })
     cluesBySquare.set(key, clues)
   })
 

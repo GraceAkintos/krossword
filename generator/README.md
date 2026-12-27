@@ -14,9 +14,13 @@ It runs on a laptop (not in the game); the puzzles it writes are reviewed, then 
    choosing the slot with the fewest candidates first (MRV), and trying the words that leave crossing
    slots the most options first (least constraining value), with forward checking. Candidate sets are
    bitsets. If a layout can't be filled quickly, the generator tries a new one.
-4. **Clues**: for now, placeholders from WordNet (a synonym, or a shortened definition), plus a longer
-   hint. Every clue is checked so it never contains the answer or a form of it (`src/clues.ts`).
-   Next stage: Claude Haiku 5.5 writes punchier clues and trivia hints, with a checking step.
+4. **Clues**: `npm run clues` (`src/write-clues.ts`) has Claude Haiku 5.5 write a short clue (18
+   characters or fewer) and a trivia hint for each word, grounded in its WordNet definitions, and flag
+   unfamiliar words. Code checks length and giveaways (`src/clues.ts`), then a second Haiku request
+   judges each clue for made-up facts, giveaways and mismatched meanings. Both stages use the Message
+   Batches API (half price) with structured outputs. Results go into `data/clue-bank.json`
+   (committed), so each word is clued once; rejected words are kept out of grids. Words without an
+   approved clue fall back to a WordNet placeholder.
 5. **Check**: every puzzle is validated with the game's own `buildGrid` before it's written.
 
 ## Usage
@@ -26,6 +30,8 @@ Requires Node 22.18 or newer (it runs the TypeScript files directly).
 ```bash
 npm install
 npm run import-wordnet            # only needed to rebuild data/words.json
+npm run clues -- --words 50 --dry-run   # preview the requests and cost; sends nothing
+npm run clues -- --words 50             # needs `ant auth login` (or ANTHROPIC_API_KEY)
 npm run generate -- --count 5 --seed 1
 npm test
 ```

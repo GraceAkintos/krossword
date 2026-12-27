@@ -1,0 +1,322 @@
+{
+  "BLAME": {
+    "status": "approved",
+    "clue": "Pin it on someone",
+    "hint": "Someone who breaks a vase often gets the finger pointed at them.",
+    "model": "claude-haiku-5-5"
+  },
+  "BUG": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Creepy crawler' and hint about ants, beetles and spiders point to the common meaning of BUG as a small creeping insect, which is accurate, though spiders are arachnids rather than insects, a minor imprecision in the hint. (clue \"Creepy crawler\")",
+    "model": "claude-haiku-5-5"
+  },
+  "BURY": {
+    "status": "approved",
+    "clue": "Lay to rest",
+    "hint": "Funerals often end with the coffin being put into the ground at a cemetery.",
+    "model": "claude-haiku-5-5"
+  },
+  "CALCULATE": {
+    "status": "approved",
+    "clue": "Work out",
+    "hint": "Shopkeepers do this with numbers to find the total cost of your shopping.",
+    "model": "claude-haiku-5-5"
+  },
+  "CHESTNUT": {
+    "status": "approved",
+    "clue": "Reddish brown",
+    "hint": "Horses and some squirrels can have a coat or hair in this warm, glossy brown shade.",
+    "model": "claude-haiku-5-5"
+  },
+  "CHOKE": {
+    "status": "approved",
+    "clue": "Gag or suffocate",
+    "hint": "Swallowing food the wrong way can block your airway, making it hard to breathe.",
+    "model": "claude-haiku-5-5"
+  },
+  "CORN": {
+    "status": "approved",
+    "clue": "Golden cereal crop",
+    "hint": "Tortillas and tamales are often made from this tall grass grown across the Americas.",
+    "model": "claude-haiku-5-5"
+  },
+  "CRAZY": {
+    "status": "approved",
+    "clue": "Totally unsound",
+    "hint": "A plan that seems wildly foolish or reckless could be described as this.",
+    "model": "claude-haiku-5-5"
+  },
+  "CRUNCH": {
+    "status": "approved",
+    "clue": "Crisp snap sound",
+    "hint": "Biting into a crisp apple or stepping on gravel often makes this noise.",
+    "model": "claude-haiku-5-5"
+  },
+  "DEADLY": {
+    "status": "approved",
+    "clue": "Fatal to humans",
+    "hint": "Some venomous snakes carry toxins strong enough to stop a heart if untreated.",
+    "model": "claude-haiku-5-5"
+  },
+  "DEATH": {
+    "status": "approved",
+    "clue": "End of life",
+    "hint": "Doctors and families often talk about it with care, since it is a natural part of every living thing's story.",
+    "model": "claude-haiku-5-5"
+  },
+  "DELIVER": {
+    "status": "approved",
+    "clue": "Drop off parcels",
+    "hint": "Couriers van round the streets to bring packages to your home.",
+    "model": "claude-haiku-5-5"
+  },
+  "DELUGE": {
+    "status": "approved",
+    "clue": "Torrential rain",
+    "hint": "Storm clouds can dump this much water so fast that streets flood in minutes.",
+    "model": "claude-haiku-5-5"
+  },
+  "DIG": {
+    "status": "approved",
+    "clue": "Cutting remark",
+    "hint": "A pointed comment aimed at someone to sting, like a verbal jab; a cutting quip can hurt more than a shove.",
+    "model": "claude-haiku-5-5"
+  },
+  "EXTREME": {
+    "status": "approved",
+    "clue": "Utmost degree",
+    "hint": "Skydivers and roller coaster fans often seek out this kind of thrill, pushing intensity to its limit.",
+    "model": "claude-haiku-5-5"
+  },
+  "FIDDLE": {
+    "status": "approved",
+    "clue": "Bowed instrument",
+    "hint": "Orchestras use this small stringed instrument, also called a violin, and players often tuck it under their chin.",
+    "model": "claude-haiku-5-5"
+  },
+  "FINE": {
+    "status": "approved",
+    "clue": "Satisfactory",
+    "hint": "A sunny day with no rain is often described as this, meaning good enough.",
+    "model": "claude-haiku-5-5"
+  },
+  "FLEECE": {
+    "status": "approved",
+    "clue": "Sheep's coat",
+    "hint": "Farmers shear this thick woolly coat off sheep once a year to make clothing.",
+    "model": "claude-haiku-5-5"
+  },
+  "FLUX": {
+    "status": "approved",
+    "clue": "Steady stream",
+    "hint": "Water pouring steadily from a tap is a good example of it.",
+    "model": "claude-haiku-5-5"
+  },
+  "FOIL": {
+    "status": "approved",
+    "clue": "Thin metal sheet",
+    "hint": "Cooks wrap leftovers in it, made by rolling aluminium very thin.",
+    "model": "claude-haiku-5-5"
+  },
+  "GOOD": {
+    "status": "approved",
+    "clue": "Virtuous",
+    "hint": "Helping others without expecting anything back is a sign of this.",
+    "model": "claude-haiku-5-5"
+  },
+  "HELP": {
+    "status": "approved",
+    "clue": "Aid given",
+    "hint": "Lending a friend a hand with tricky homework is a kind example of it.",
+    "model": "claude-haiku-5-5"
+  },
+  "INVITE": {
+    "status": "approved",
+    "clue": "Ask over",
+    "hint": "Hosts send these to guests before a party, often on cards or by message.",
+    "model": "claude-haiku-5-5"
+  },
+  "LOCK": {
+    "status": "approved",
+    "clue": "Door fastener",
+    "hint": "You turn a key in it to keep a door firmly closed and secure.",
+    "model": "claude-haiku-5-5"
+  },
+  "LOFT": {
+    "status": "approved",
+    "clue": "Roof-space storage",
+    "hint": "Many houses use this space for storage, often reached by a ladder or pull-down stairs.",
+    "model": "claude-haiku-5-5"
+  },
+  "MESS": {
+    "status": "approved",
+    "clue": "Untidy jumble",
+    "hint": "A bedroom full of dirty clothes and toys is often described as this.",
+    "model": "claude-haiku-5-5"
+  },
+  "NEGLECT": {
+    "status": "approved",
+    "clue": "Lack of care",
+    "hint": "Plants can wilt and houses can decay when they are given too little attention and upkeep.",
+    "model": "claude-haiku-5-5"
+  },
+  "OFFSET": {
+    "status": "approved",
+    "clue": "Balancing amount",
+    "hint": "Planting trees can cancel out pollution, so people use this to balance emissions.",
+    "model": "claude-haiku-5-5"
+  },
+  "ORBIT": {
+    "status": "approved",
+    "clue": "Path around a star",
+    "hint": "Planets travel around the Sun along this curved path, taking a year to complete one lap.",
+    "model": "claude-haiku-5-5"
+  },
+  "PARTIAL": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Not complete' fits PARTIAL meaning 'not total', but the hint about a sun eclipse covering only some of the sun is a partial eclipse, which is true, though the hint's phrasing 'lunar or solar event seen from Earth' is a muddled description and does not clearly lead to the answer. (clue \"Not complete\")",
+    "model": "claude-haiku-5-5"
+  },
+  "PASSION": {
+    "status": "approved",
+    "clue": "Strong emotion",
+    "hint": "Love, anger and joy can all be forms of it, often felt very intensely.",
+    "model": "claude-haiku-5-5"
+  },
+  "PATRONAGE": {
+    "status": "approved",
+    "clue": "Support, backing",
+    "hint": "From a Latin word for protector; it means support or a shop's loyal customers as a group.",
+    "model": "claude-haiku-5-5"
+  },
+  "PLACE": {
+    "status": "approved",
+    "clue": "Area set aside",
+    "hint": "A park or a school is an area kept for one particular purpose.",
+    "model": "claude-haiku-5-5"
+  },
+  "PLUG": {
+    "status": "approved",
+    "clue": "Bath stopper",
+    "hint": "You push this into a sink or bath hole to stop water draining away.",
+    "model": "claude-haiku-5-5"
+  },
+  "PLUME": {
+    "status": "approved",
+    "clue": "Feathery ornament",
+    "hint": "Hats and helmets were often decorated with one of these, sometimes dyed in bright colors.",
+    "model": "claude-haiku-5-5"
+  },
+  "PRINCIPLE": {
+    "status": "approved",
+    "clue": "Code of conduct",
+    "hint": "Honesty is a value many families teach children to live by every day.",
+    "model": "claude-haiku-5-5"
+  },
+  "RAW": {
+    "status": "approved",
+    "clue": "Uncooked",
+    "hint": "Sushi fish is often eaten without any heat, so it never gets cooked.",
+    "model": "claude-haiku-5-5"
+  },
+  "RESORT": {
+    "status": "approved",
+    "clue": "Holiday hotel",
+    "hint": "Guests at this hotel can swim, dine, and relax without ever leaving the grounds.",
+    "model": "claude-haiku-5-5"
+  },
+  "RESULT": {
+    "status": "rejected",
+    "reason": "judge: RESULT is a valid synonym for outcome, and 'End product' is a fair clue for it, but the hint about cake rising after mixing describes a process step rather than a result, so the clue and hint are not clearly tied to the same sense of the word. (clue \"End product\")",
+    "model": "claude-haiku-5-5"
+  },
+  "ROACH": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Brushed-back hair' and hint 'a roll of hair swept back from the forehead' match WordNet sense 1 of ROACH, which is a valid, accurate meaning, though it is a less familiar sense than cockroach. (clue \"Brushed-back hair\")",
+    "model": "claude-haiku-5-5"
+  },
+  "SET": {
+    "status": "approved",
+    "clue": "Fixed and rigid",
+    "hint": "Something fixed stays put and does not move, like a stone wall built to stand firm for many centuries.",
+    "model": "claude-haiku-5-5"
+  },
+  "SHAVE": {
+    "status": "approved",
+    "clue": "Close trim",
+    "hint": "Many people do this with a razor each morning to keep their face smooth.",
+    "model": "claude-haiku-5-5"
+  },
+  "SLING": {
+    "status": "approved",
+    "clue": "Catapult toy",
+    "hint": "Kids fire small stones with it by pulling back a forked stick and elastic band.",
+    "model": "claude-haiku-5-5"
+  },
+  "SLOP": {
+    "status": "approved",
+    "clue": "Pig feed",
+    "hint": "Farmers often serve this watery mix of leftovers and milk to pigs at feeding time.",
+    "model": "claude-haiku-5-5"
+  },
+  "STANDARD": {
+    "status": "approved",
+    "clue": "Usual or accepted",
+    "hint": "Most people use this everyday version, not a fancy or special one.",
+    "model": "claude-haiku-5-5"
+  },
+  "STIMULATE": {
+    "status": "approved",
+    "clue": "Rouse or excite",
+    "hint": "Coffee is a drink that can wake up your brain and make you feel more alert.",
+    "model": "claude-haiku-5-5"
+  },
+  "STRENGTH": {
+    "status": "approved",
+    "clue": "Brawn or power",
+    "hint": "Lifting heavy weights builds this, and it is needed to carry heavy shopping bags.",
+    "model": "claude-haiku-5-5"
+  },
+  "STRUGGLE": {
+    "status": "approved",
+    "clue": "Hard slog",
+    "hint": "Pushing a heavy sofa up the stairs alone is hard, and it tires you out.",
+    "model": "claude-haiku-5-5"
+  },
+  "SUBSTANCE": {
+    "status": "approved",
+    "clue": "Physical matter",
+    "hint": "Water, rock and wood are all examples of what things are made from.",
+    "model": "claude-haiku-5-5"
+  },
+  "TEAR": {
+    "status": "approved",
+    "clue": "Salty eye drop",
+    "hint": "It keeps eyes moist and washes away dust, even when you are not crying.",
+    "model": "claude-haiku-5-5"
+  },
+  "TEST": {
+    "status": "approved",
+    "clue": "Exam",
+    "hint": "Students sit this at school to show what they have learned.",
+    "model": "claude-haiku-5-5"
+  },
+  "THIRD": {
+    "status": "approved",
+    "clue": "One of three parts",
+    "hint": "A pizza cut into three equal slices gives each slice this size...",
+    "model": "claude-haiku-5-5"
+  },
+  "TOGETHER": {
+    "status": "approved",
+    "clue": "Side by side",
+    "hint": "Two friends sitting side by side on a bench are near each other.",
+    "model": "claude-haiku-5-5"
+  },
+  "WILD": {
+    "status": "approved",
+    "clue": "Untamed land",
+    "hint": "Wolves and bears roam freely in places like forests and mountains, far from towns and farms.",
+    "model": "claude-haiku-5-5"
+  }
+}
