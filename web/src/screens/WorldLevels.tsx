@@ -22,7 +22,8 @@ export default function WorldLevels({ worldId }: { worldId: string }) {
   const worldIndex = WORLDS.findIndex((w) => w.id === worldId)
 
   useEffect(() => {
-    currentRef.current?.scrollIntoView({ block: 'center' })
+    // Only scroll when the current stop is further down the trail than the first screen
+    currentRef.current?.scrollIntoView({ block: 'nearest' })
   }, [])
 
   if (!world) {

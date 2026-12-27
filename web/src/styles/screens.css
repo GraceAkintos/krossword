@@ -287,6 +287,9 @@
   justify-content: center;
   gap: var(--space-1) var(--space-4);
   margin-top: var(--space-3);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  background: rgb(22 42 38 / 62%);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
 }
@@ -296,7 +299,11 @@
   align-items: center;
   min-height: 36px;
   color: var(--ivory);
-  text-shadow: 0 1px 2px rgb(22 42 38 / 60%);
+}
+
+/* Leave room for the offline badge so it never covers the links */
+.hub:has(.offline-badge) {
+  padding-bottom: calc(var(--space-8) + var(--safe-bottom));
 }
 
 /* ---------- Onboarding ---------- */
