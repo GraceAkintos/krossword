@@ -1,0 +1,129 @@
+.scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.scene-drift {
+  animation: scene-drift 70s ease-in-out infinite alternate;
+}
+
+.scene-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: scene-sway 5s ease-in-out infinite alternate;
+}
+
+.scene-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: scene-spin 6s linear infinite;
+}
+
+.scene-spin-slow {
+  animation-duration: 14s;
+}
+
+.scene-bob {
+  animation: scene-bob 3.5s ease-in-out infinite alternate;
+}
+
+.scene-glide {
+  animation: scene-glide 18s ease-in-out infinite alternate;
+}
+
+.scene-waves {
+  animation: scene-waves 6s linear infinite;
+}
+
+.scene-waterfall {
+  animation: scene-waterfall 1.2s linear infinite;
+}
+
+.scene-twinkle {
+  animation: scene-twinkle 3s ease-in-out infinite alternate;
+}
+
+.scene-snow {
+  animation: scene-snow 12s linear infinite;
+}
+
+.scene-aurora {
+  animation: scene-aurora 9s ease-in-out infinite alternate;
+}
+
+@keyframes scene-drift {
+  to {
+    transform: translateX(60px);
+  }
+}
+
+@keyframes scene-sway {
+  from {
+    transform: rotate(-1.5deg);
+  }
+  to {
+    transform: rotate(1.5deg);
+  }
+}
+
+@keyframes scene-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes scene-bob {
+  from {
+    transform: translateY(-2px) rotate(-1deg);
+  }
+  to {
+    transform: translateY(3px) rotate(1.5deg);
+  }
+}
+
+@keyframes scene-glide {
+  to {
+    transform: translate(60px, -12px);
+  }
+}
+
+@keyframes scene-waves {
+  to {
+    transform: translateX(40px);
+  }
+}
+
+@keyframes scene-waterfall {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes scene-twinkle {
+  to {
+    opacity: 0.25;
+  }
+}
+
+@keyframes scene-snow {
+  to {
+    transform: translate(-30px, 1200px);
+  }
+}
+
+@keyframes scene-aurora {
+  from {
+    transform: translateX(-20px);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateX(20px);
+    opacity: 0.65;
+  }
+}
+
+/* Reduced motion stops every scenery animation outright */
+:root[data-motion='reduced'] .scene * {
+  animation: none !important;
+}
