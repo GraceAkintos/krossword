@@ -1,0 +1,141 @@
+/* Krossworld! design tokens. Every colour, size, shadow and timing in the app comes from here.
+   Brand colours follow brand/BRAND-GUIDELINES.md (Sprouting Tiles). */
+
+@font-face {
+  font-family: 'Rubik';
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url('../assets/fonts/rubik-latin.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Rubik';
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url('../assets/fonts/rubik-latin-ext.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  /* Brand palette */
+  --pine: #24413b;
+  --pine-deep: #162a26;
+  --ivory: #fbf5e6;
+  --ivory-edge: #e2d3b6;
+  --sage: #a8c8a0;
+  --moss: #7db47a;
+  --leaf: #5e9a5e;
+  --sun: #f2c66b;
+  --sun-deep: #d9a441;
+  --sky: #cfe6ee;
+
+  /* Supporting UI colours */
+  --coral: #d9644f; /* incorrect placements, destructive actions */
+  --coral-soft: #f6d4cb;
+  --opponent: #3f6fa0; /* the second player's letters and highlights */
+  --opponent-soft: #d5e3f1;
+  --ink-muted: #4f6a63; /* secondary text: 5.4:1 on ivory */
+  --surface: var(--ivory);
+  --surface-sunk: #f2e9d3;
+  --scrim: rgb(22 42 38 / 55%);
+
+  /* Typography */
+  --font: 'Rubik', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.5rem;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+  --weight-black: 800;
+
+  /* Spacing (4 px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 56px;
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* Depth: the brand allows one flat edge, never gloss or bevels */
+  --edge-ivory: 0 4px 0 var(--ivory-edge);
+  --edge-pine: 0 4px 0 var(--pine-deep);
+  --edge-sun: 0 4px 0 var(--sun-deep);
+  --shadow-soft: 0 10px 30px rgb(22 42 38 / 18%);
+  --shadow-lift: 0 14px 28px rgb(22 42 38 / 22%);
+
+  /* Motion */
+  --dur-fast: 120ms;
+  --dur-med: 240ms;
+  --dur-slow: 480ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Layout */
+  --touch: 48px; /* minimum touch target */
+  --content-width: 520px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  /* World theme (overridden per world with data-world) */
+  --world-sky-top: #9fd3e6;
+  --world-sky-bottom: #e8f4e4;
+  --world-accent: var(--leaf);
+  --world-accent-soft: var(--sage);
+  --world-ink: var(--pine);
+}
+
+[data-world='canopy'] {
+  --world-sky-top: #9fd3e6;
+  --world-sky-bottom: #eef6e2;
+  --world-accent: #4f8f55;
+  --world-accent-soft: #cfe3c4;
+}
+
+[data-world='coast'] {
+  --world-sky-top: #7fd0e0;
+  --world-sky-bottom: #fbeccd;
+  --world-accent: #1f8a8a;
+  --world-accent-soft: #bfe8e4;
+}
+
+[data-world='frost'] {
+  --world-sky-top: #283a6b;
+  --world-sky-bottom: #b9c8ec;
+  --world-accent: #5b6fb8;
+  --world-accent-soft: #dde2f6;
+}
+
+[data-world='bloom'] {
+  --world-sky-top: #a9dcf2;
+  --world-sky-bottom: #fde9ef;
+  --world-accent: #c4577f;
+  --world-accent-soft: #f7d5e2;
+}
+
+[data-world='ember'] {
+  --world-sky-top: #f1c48f;
+  --world-sky-bottom: #fbecd6;
+  --world-accent: #b55a30;
+  --world-accent-soft: #f2d6c0;
+}
