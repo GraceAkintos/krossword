@@ -1,45 +1,83 @@
 import { describe, expect, it } from 'vitest'
 import { createGame } from './engine'
-import { samplePuzzle } from './samplePuzzle'
-import { loadGame, saveGame } from './storage'
+import { clearLevelGame, hasLevelGame, loadLevelGame, newGameKey, saveLevelGame } from './storage'
+import type { Puzzle } from './types'
+import legacyPuzzle from './puzzles/krossworld-2.json'
+import { memoryStorage } from '../test/memoryStorage'
 
-// A tiny in-memory stand-in for the browser's localStorage.
-function fakeStorage(): Storage {
-  const items = new Map<string, string>()
-  return {
-    getItem: (key: string) => items.get(key) ?? null,
-    setItem: (key: string, value: string) => void items.set(key, value),
-  } as Storage
+const puzzle = legacyPuzzle as Puzzle
+const LEVEL = 'canopy-1'
+
+function freshGame() {
+  return createGame(puzzle, ['you', 'opponent'], 42)
 }
 
-const game = createGame(samplePuzzle, ['you', 'opponent'], 42)
-
-describe('saving and loading a game', () => {
-  it('loads exactly what was saved', () => {
-    const storage = fakeStorage()
-    saveGame(samplePuzzle.id, game, storage)
-
-    expect(loadGame(samplePuzzle.id, storage)).toEqual(game)
+describe('per-level game saves', () => {
+  it('round-trips a saved game for a level', () => {
+    const storage = memoryStorage()
+    const state = freshGame()
+    saveLevelGame({ levelId: LEVEL, puzzleId: puzzle.id, gameKey: 'game-1', state }, storage)
+    expect(hasLevelGame(LEVEL, storage)).toBe(true)
+    const saved = loadLevelGame(LEVEL, puzzle.id, storage)
+    expect(saved?.gameKey).toBe('game-1')
+    expect(saved?.state.board).toEqual(state.board)
+    expect(saved?.state.players.map((p) => p.score)).toEqual([0, 0])
   })
 
-  it('returns null when nothing is saved', () => {
-    expect(loadGame(samplePuzzle.id, fakeStorage())).toBeNull()
+  it('keeps each level separate', () => {
+    const storage = memoryStorage()
+    saveLevelGame({ levelId: LEVEL, puzzleId: puzzle.id, gameKey: 'game-1', state: freshGame() }, storage)
+    expect(loadLevelGame('canopy-2', puzzle.id, storage)).toBeNull()
   })
 
-  it('ignores a save for a different puzzle', () => {
-    const storage = fakeStorage()
-    saveGame('another-puzzle', game, storage)
-
-    expect(loadGame(samplePuzzle.id, storage)).toBeNull()
+  it('ignores a save made for a different puzzle', () => {
+    const storage = memoryStorage()
+    saveLevelGame({ levelId: LEVEL, puzzleId: 'another-puzzle', gameKey: 'game-1', state: freshGame() }, storage)
+    expect(loadLevelGame(LEVEL, puzzle.id, storage)).toBeNull()
   })
 
-  it('ignores corrupt or outdated saves', () => {
-    const storage = fakeStorage()
+  it('returns null for corrupt or tampered data', () => {
+    const storage = memoryStorage({ [`krossworld:save:${LEVEL}`]: '{not json' })
+    expect(loadLevelGame(LEVEL, puzzle.id, storage)).toBeNull()
+    storage.setItem(
+      `krossworld:save:${LEVEL}`,
+      JSON.stringify({ version: 4, levelId: LEVEL, puzzleId: puzzle.id, gameKey: 'x', state: { board: 'nope' } }),
+    )
+    expect(loadLevelGame(LEVEL, puzzle.id, storage)).toBeNull()
+  })
 
-    storage.setItem('krossworld:game', '{not json')
-    expect(loadGame(samplePuzzle.id, storage)).toBeNull()
+  it('clears a finished game', () => {
+    const storage = memoryStorage()
+    saveLevelGame({ levelId: LEVEL, puzzleId: puzzle.id, gameKey: 'game-1', state: freshGame() }, storage)
+    clearLevelGame(LEVEL, storage)
+    expect(hasLevelGame(LEVEL, storage)).toBe(false)
+  })
 
-    storage.setItem('krossworld:game', JSON.stringify({ version: 0, puzzleId: samplePuzzle.id, state: game }))
-    expect(loadGame(samplePuzzle.id, storage)).toBeNull()
+  it('moves an old single-slot save to its level and keeps playing it', () => {
+    const state = freshGame()
+    const storage = memoryStorage({ 'krossworld:game': JSON.stringify({ version: 3, puzzleId: puzzle.id, state }) })
+    const saved = loadLevelGame(LEVEL, puzzle.id, storage)
+    expect(saved?.gameKey).toBe(`legacy-${puzzle.id}`)
+    expect(saved?.state.board).toEqual(state.board)
+    expect(storage.getItem('krossworld:game')).toBeNull()
+    expect(hasLevelGame(LEVEL, storage)).toBe(true)
+  })
+
+  it('fills in fields that old saves lack', () => {
+    const state = freshGame()
+    const old = {
+      ...state,
+      players: state.players.map((p) => {
+        const copy: Record<string, unknown> = { ...p }
+        delete copy.revealedHints
+        return copy
+      }),
+    }
+    const storage = memoryStorage({ 'krossworld:game': JSON.stringify({ version: 3, puzzleId: puzzle.id, state: old }) })
+    expect(loadLevelGame(LEVEL, puzzle.id, storage)?.state.players.every((p) => Array.isArray(p.revealedHints))).toBe(true)
+  })
+
+  it('makes unique game keys', () => {
+    expect(newGameKey()).not.toBe(newGameKey())
   })
 })
