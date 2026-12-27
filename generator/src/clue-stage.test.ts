@@ -16,7 +16,7 @@ import {
 import { checkClue, cleanText, looksLikeAbbreviation } from './clues.ts'
 import { generatePuzzle } from './generate.ts'
 import type { WordEntry } from './wordnet.ts'
-import { pickWords } from './write-clues.ts'
+import { levelAnswers, pickWords } from './write-clues.ts'
 
 const entries: WordEntry[] = JSON.parse(readFileSync(new URL('../data/words.json', import.meta.url), 'utf8'))
 
@@ -142,5 +142,24 @@ describe('generatePuzzle with a clue bank', () => {
     )
     const answers = generatePuzzle(entries, 2, bank)!.puzzle.clueCells.flatMap((cell) => cell.clues.map((c) => c.answer))
     for (const answer of answers) expect(bank[answer]).toBeUndefined()
+  })
+})
+
+describe('clueing the shipped levels', () => {
+  it('lists every level answer once, earliest levels first', () => {
+    const answers = levelAnswers()
+    expect(new Set(answers).size).toBe(answers.length)
+    expect(answers.length).toBeGreaterThan(500)
+    expect(answers.every((a) => /^[A-Z]+$/.test(a))).toBe(true)
+  })
+
+  it('picks only the given words, in order, skipping clued ones', () => {
+    const entries = [
+      { word: 'TREE', senses: 8, definitions: ['a tall plant'], synonyms: [] },
+      { word: 'SUN', senses: 12, definitions: ['the star we orbit'], synonyms: [] },
+      { word: 'MOON', senses: 6, definitions: ['earth satellite'], synonyms: [] },
+    ]
+    const bank = { SUN: { status: 'approved' as const, clue: 'Daytime star', hint: 'h', model: 'm' } }
+    expect(pickWords(entries, bank, 10, 1, ['MOON', 'SUN', 'TREE', 'NOTAWORD']).words).toEqual(['MOON', 'TREE'])
   })
 })

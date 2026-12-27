@@ -11,6 +11,7 @@
     "import-wordnet": "node src/import-wordnet.ts",
     "generate": "node src/generate.ts",
     "clues": "node src/write-clues.ts",
+    "build-levels": "node src/build-levels.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
