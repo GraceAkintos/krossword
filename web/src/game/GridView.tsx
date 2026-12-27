@@ -1,8 +1,15 @@
-import { useMemo, type CSSProperties } from 'react'
+import { memo, useMemo, type CSSProperties } from 'react'
+import { hasPicture } from '../art/pictureArt'
+import { Picture } from '../art/pictures'
 import { clueKey, JOKER, type BoardCell } from './engine'
 import { buildGrid } from './grid'
 import type { Clue, Puzzle } from './types'
-import './GridView.css'
+
+interface GridEffects {
+  placed: ReadonlySet<string>
+  wrong: ReadonlySet<string>
+  completed: ReadonlySet<string>
+}
 
 interface GridViewProps {
   puzzle: Puzzle
@@ -12,7 +19,11 @@ interface GridViewProps {
   selectedClue: string | null
   onCellTap: (row: number, col: number) => void
   onClueTap: (key: string) => void
+  effects?: GridEffects
+  largeClues?: boolean
 }
+
+const NONE: ReadonlySet<string> = new Set()
 
 export function GridView({
   puzzle,
@@ -21,12 +32,17 @@ export function GridView({
   selectedClue,
   onCellTap,
   onClueTap,
+  effects,
+  largeClues = false,
 }: GridViewProps) {
   const grid = useMemo(() => buildGrid(puzzle), [puzzle])
-  const style = { '--cols': puzzle.width } as CSSProperties
+  const style = { '--cols': puzzle.width, '--rows': puzzle.height } as CSSProperties
+  const placed = effects?.placed ?? NONE
+  const wrong = effects?.wrong ?? NONE
+  const completed = effects?.completed ?? NONE
 
   return (
-    <div className="grid" style={style}>
+    <div className={largeClues ? 'grid grid-large-clues' : 'grid'} style={style} role="group" aria-label="Crossword grid">
       {grid.flatMap((cells, row) =>
         cells.map((cell, col) => {
           const key = `${row}-${col}`
@@ -42,14 +58,18 @@ export function GridView({
               />
             )
           }
+          const id = `${row},${col}`
           return (
             <LetterCellView
               key={key}
               cell={board[row][col]}
               row={row}
               col={col}
-              highlighted={highlighted.has(`${row},${col}`)}
-              onTap={() => onCellTap(row, col)}
+              highlighted={highlighted.has(id)}
+              justPlaced={placed.has(id)}
+              wrong={wrong.has(id)}
+              completed={completed.has(id)}
+              onTap={onCellTap}
             />
           )
         }),
@@ -66,21 +86,24 @@ interface ClueCellViewProps {
   onClueTap: (key: string) => void
 }
 
-function ClueCellView({ row, col, clues, selectedClue, onClueTap }: ClueCellViewProps) {
+const ClueCellView = memo(function ClueCellView({ row, col, clues, selectedClue, onClueTap }: ClueCellViewProps) {
+  if (clues.length === 0) return <div className="cell cell-block" aria-hidden="true" />
   return (
-    <div className="cell cell-clue">
+    <div className={`cell cell-clue ${clues.length > 1 ? 'is-split' : ''}`}>
       {clues.map((clue) => {
         const key = clueKey(row, col, clue.direction)
-        const classes = ['clue', `clue-${clue.direction}`, key === selectedClue && 'is-selected']
+        const picture = hasPicture(clue.picture)
+        const classes = ['clue', `clue-${clue.direction}`, picture && 'clue-picture', key === selectedClue && 'is-selected']
         return (
           <button
             key={clue.direction}
             type="button"
             className={classes.filter(Boolean).join(' ')}
-            aria-label={`Clue, ${clue.direction}: ${clue.text}`}
+            aria-label={`${picture ? 'Picture clue' : 'Clue'}, ${clue.direction}, ${clue.answer.length} letters: ${clue.text}`}
+            aria-pressed={key === selectedClue}
             onClick={() => onClueTap(key)}
           >
-            <span>{clue.text}</span>
+            {picture ? <Picture id={clue.picture!} className="clue-image" /> : <span className="clue-text">{clue.text}</span>}
             <span className="clue-arrow" aria-hidden="true">
               {clue.direction === 'across' ? '▸' : '▾'}
             </span>
@@ -89,42 +112,63 @@ function ClueCellView({ row, col, clues, selectedClue, onClueTap }: ClueCellView
       })}
     </div>
   )
-}
+})
 
 interface LetterCellViewProps {
   cell: BoardCell
   row: number
   col: number
   highlighted: boolean
-  onTap: () => void
+  justPlaced: boolean
+  wrong: boolean
+  completed: boolean
+  onTap: (row: number, col: number) => void
 }
 
-function LetterCellView({ cell, row, col, highlighted, onTap }: LetterCellViewProps) {
+const LetterCellView = memo(function LetterCellView({
+  cell,
+  row,
+  col,
+  highlighted,
+  justPlaced,
+  wrong,
+  completed,
+  onTap,
+}: LetterCellViewProps) {
   const label = `Row ${row + 1}, column ${col + 1}`
   const filled = cell?.filledBy != null
-  const pendingLetter = cell?.pending?.letter === JOKER ? '★' : cell?.pending?.letter
+  const isJoker = cell?.pending?.letter === JOKER
+  const pendingLetter = isJoker ? '★' : cell?.pending?.letter
   const letter = pendingLetter ?? (filled ? cell?.solution : '')
   const classes = [
     'cell',
     'cell-letter',
     highlighted && 'is-highlighted',
     cell?.pending && 'is-pending',
+    isJoker && 'is-joker',
     filled && `filled-by-${cell?.filledBy}`,
+    justPlaced && 'is-new',
+    wrong && 'is-wrong',
+    completed && 'is-complete',
   ]
     .filter(Boolean)
     .join(' ')
+
+  let state = 'empty'
+  if (filled) state = `${letter}, placed by ${cell?.filledBy === 'you' ? 'player one' : 'player two'}`
+  else if (cell?.pending) state = `${isJoker ? 'joker' : letter}, not submitted yet`
 
   return (
     <button
       type="button"
       className={classes}
-      aria-label={letter ? `${label}: ${letter}` : label}
+      aria-label={`${label}: ${state}`}
       data-row={row}
       data-col={col}
       disabled={filled}
-      onClick={onTap}
+      onClick={() => onTap(row, col)}
     >
       {letter}
     </button>
   )
-}
+})

@@ -1,6 +1,5 @@
 import { useRef, useState, type PointerEvent } from 'react'
 import { JOKER, type Tile } from './engine'
-import './Rack.css'
 
 type CellPosition = [row: number, col: number]
 

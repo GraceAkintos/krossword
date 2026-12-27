@@ -1,10 +1,24 @@
-import { useEffect, useState } from 'react'
+// The crossword match: scoreboard, board, clue panel, rack and turn controls. Game rules live in
+// engine.ts; this screen only presents them, animates the results and saves progress.
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Avatar } from '../avatar/Avatar'
+import { hasPicture } from '../art/pictureArt'
+import { Picture } from '../art/pictures'
+import { Scene } from '../art/Scene'
+import { navigate } from '../app/router'
+import type { WorldDef, WorldId } from '../data/worlds'
+import { useStore } from '../state/persist'
+import { profileStore, type PlayerLook } from '../state/profile'
+import { settingsStore } from '../state/settings'
+import { Icon } from '../ui/icons'
+import { Sheet } from '../ui/Sheet'
 import {
   createGame,
   forfeit,
   getResult,
   hasPendingTiles,
   isHintRevealed,
+  JOKER,
   passTurn,
   placeTile,
   returnTile,
@@ -17,62 +31,97 @@ import {
 } from './engine'
 import { GridView } from './GridView'
 import { Rack } from './Rack'
-import { levels } from './puzzles'
-import { loadGame, saveGame } from './storage'
-import type { Clue } from './types'
-import { HINTS_PER_WIN, loadHints, saveHints } from './wallet'
-import './GameScreen.css'
+import { clearLevelGame, newGameKey, saveLevelGame, type SavedGame } from './storage'
+import type { Clue, LevelPuzzle } from './types'
+import { walletStore } from './wallet'
+import './game.css'
 
-const puzzle = levels[0]
+const PLAYER_IDS = ['you', 'opponent'] as const
 
-// Every clue in the puzzle by its key, e.g. "0,2,down"
-const cluesByKey = new Map<string, Clue>(
-  puzzle.clueCells.flatMap((cell) =>
-    cell.clues.map((clue): [string, Clue] => [`${cell.row},${cell.col},${clue.direction}`, clue]),
-  ),
-)
-
-// Until duels exist, both players share this device ("pass and play").
-const PLAYER_IDS = ['you', 'opponent']
-const NAMES: Record<string, string> = { you: 'You', opponent: 'Opponent' }
-
-function newGame(): GameState {
-  return createGame(puzzle, PLAYER_IDS, Math.floor(Math.random() * 2 ** 31))
+export interface CompletionReport {
+  hintEarned: boolean
+  firstClear: boolean
+  newKey: WorldId | null
 }
 
+interface GameScreenProps {
+  levelId: string
+  world: WorldDef
+  levelIndex: number
+  puzzle: LevelPuzzle
+  saved: SavedGame | null
+  // Called once when the game ends; records progress and pays rewards (safe to repeat)
+  onReport: (gameKey: string, completed: boolean) => CompletionReport
+  onRestart: () => void
+}
+
+// Short-lived visual effects after a submit
+interface Effects {
+  placed: Set<string>
+  wrong: Set<string>
+  completed: Set<string>
+  score: { player: number; points: number; id: number } | null
+}
+
+const NO_EFFECTS: Effects = { placed: new Set(), wrong: new Set(), completed: new Set(), score: null }
+
 function describeTurn(name: string, result: TurnResult): string {
-  const parts = [`${name}: +${result.points}`]
-  if (result.completedWords.length > 0) {
-    parts.push(`completed ${result.completedWords.join(', ')}`)
-  }
-  if (result.wrong > 0) {
-    parts.push(`${result.wrong} wrong ${result.wrong === 1 ? 'tile' : 'tiles'} returned`)
-  }
+  const parts = [`${name} scored ${result.points}`]
+  if (result.completedWords.length > 0) parts.push(`finished ${result.completedWords.join(', ')}`)
+  if (result.wrong > 0) parts.push(`${result.wrong} ${result.wrong === 1 ? 'tile' : 'tiles'} back to the rack`)
   return parts.join(' · ')
 }
 
-export function GameScreen() {
-  // Resume a saved game after a reload; otherwise start a new one.
-  const [game, setGame] = useState(() => loadGame(puzzle.id) ?? newGame())
+export function GameScreen({ levelId, world, levelIndex, puzzle, saved, onReport, onRestart }: GameScreenProps) {
+  const profile = useStore(profileStore)
+  const settings = useStore(settingsStore)
+  const hints = useStore(walletStore)
+  const [gameKey] = useState(() => saved?.gameKey ?? newGameKey())
+  const [game, setGame] = useState<GameState>(
+    () => saved?.state ?? createGame(puzzle, [...PLAYER_IDS], Math.floor(Math.random() * 2 ** 31)),
+  )
   const [selectedTileId, setSelectedTileId] = useState<number | null>(null)
   const [dropTarget, setDropTarget] = useState<[number, number] | null>(null)
   const [selectedClue, setSelectedClue] = useState<string | null>(null)
-  const [hints, setHints] = useState(() => loadHints())
   const [message, setMessage] = useState<string | null>(null)
+  const [effects, setEffects] = useState<Effects>(NO_EFFECTS)
+  const [handoff, setHandoff] = useState(false)
+  const [menu, setMenu] = useState<'pause' | 'restart' | 'forfeit' | null>(null)
+  const [report, setReport] = useState<CompletionReport | null>(null)
+  const [showKey, setShowKey] = useState(false)
+  const reported = useRef(false)
+  const effectTimer = useRef<number | undefined>(undefined)
 
-  // Save after every change, so a reload never loses progress.
-  useEffect(() => {
-    saveGame(puzzle.id, game)
-  }, [game])
-
-  useEffect(() => {
-    saveHints(hints)
-  }, [hints])
-
+  const looks: Record<string, PlayerLook> = { you: profile.player, opponent: profile.rival }
   const player = game.players[game.current]
   const result = getResult(game)
   const finished = result !== null
   const tilesPlaced = hasPendingTiles(game)
+
+  const cluesByKey = useMemo(
+    () =>
+      new Map<string, Clue>(
+        puzzle.clueCells.flatMap((cell) =>
+          cell.clues.map((clue): [string, Clue] => [`${cell.row},${cell.col},${clue.direction}`, clue]),
+        ),
+      ),
+    [puzzle],
+  )
+
+  // Save after every change; a finished game is removed so the level can be replayed fresh
+  useEffect(() => {
+    if (finished) clearLevelGame(levelId)
+    else saveLevelGame({ levelId, puzzleId: puzzle.id, gameKey, state: game })
+  }, [finished, game, gameKey, levelId, puzzle.id])
+
+  // Record the outcome exactly once per game (rewards are also guarded by the game key)
+  useEffect(() => {
+    if (!result || reported.current) return
+    reported.current = true
+    setReport(onReport(gameKey, result.reason === 'complete'))
+  }, [result, onReport, gameKey])
+
+  useEffect(() => () => window.clearTimeout(effectTimer.current), [])
 
   const selectedWord = game.words.find((word) => word.key === selectedClue)
   const highlighted = new Set(
@@ -84,14 +133,18 @@ export function GameScreen() {
     setSelectedClue(null)
   }
 
-  // Puts a rack tile on a cell. If the cell already holds a pending tile, that one goes back to the rack.
+  function flash(next: Effects) {
+    window.clearTimeout(effectTimer.current)
+    setEffects(next)
+    effectTimer.current = window.setTimeout(() => setEffects(NO_EFFECTS), 1100)
+  }
+
   function placeOnCell(tileId: number, row: number, col: number) {
     const cell = game.board[row][col]
     if (!cell || cell.filledBy !== null) return
-
     const cleared = cell.pending ? returnTile(game, row, col) : game
     setGame(placeTile(cleared, row, col, tileId))
-    clearSelection()
+    setSelectedTileId(null)
     setMessage(null)
   }
 
@@ -103,14 +156,9 @@ export function GameScreen() {
   function handleCellTap(row: number, col: number) {
     const cell = game.board[row][col]
     if (!cell || cell.filledBy !== null) return
-
-    if (selectedTileId !== null) {
-      placeOnCell(selectedTileId, row, col)
-    } else if (cell.pending) {
-      setGame(returnTile(game, row, col))
-    } else {
-      setMessage('Pick a tile first')
-    }
+    if (selectedTileId !== null) placeOnCell(selectedTileId, row, col)
+    else if (cell.pending) setGame(returnTile(game, row, col))
+    else setMessage('Pick a tile from your rack first')
   }
 
   function handleClueTap(key: string) {
@@ -118,133 +166,245 @@ export function GameScreen() {
     setMessage(null)
   }
 
-  // Spends a hint from the wallet to show the selected clue's trivia sentence
   function handleUseHint() {
-    if (!selectedClue || hints <= 0) return
+    if (!selectedClue || hints <= 0 || isHintRevealed(game, selectedClue)) return
     setGame(revealHint(game, selectedClue))
-    setHints(hints - 1)
+    walletStore.set(hints - 1)
+  }
+
+  function nextTurn(state: GameState) {
+    setGame(state)
+    clearSelection()
+    if (settings.turnScreen && !getResult(state)) setHandoff(true)
   }
 
   function handleSubmit() {
-    const { state, result } = submitTurn(game)
-    setGame(state)
-    clearSelection()
-    let text = describeTurn(NAMES[player.id], result)
-    // Finishing a game with the grid complete earns a hint
-    if (getResult(state)?.reason === 'complete') {
-      setHints(hints + HINTS_PER_WIN)
-      text += ` · +${HINTS_PER_WIN} hint earned`
-    }
-    setMessage(text)
+    // Note which pending tiles are wrong before the engine sends them back
+    const wrong = new Set<string>()
+    const pending = new Set<string>()
+    game.board.forEach((cells, row) =>
+      cells.forEach((cell, col) => {
+        if (!cell?.pending) return
+        pending.add(`${row},${col}`)
+        if (cell.pending.letter !== cell.solution && cell.pending.letter !== JOKER) wrong.add(`${row},${col}`)
+      }),
+    )
+    const scorer = game.current
+    const { state, result: turn } = submitTurn(game)
+    const placed = new Set([...pending].filter((key) => !wrong.has(key)))
+    const completed = new Set(
+      state.words
+        .filter((word) => turn.completedWords.includes(word.answer) && word.cells.some(([r, c]) => placed.has(`${r},${c}`)))
+        .flatMap((word) => word.cells.map(([r, c]) => `${r},${c}`)),
+    )
+    flash({ placed, wrong, completed, score: { player: scorer, points: turn.points, id: Date.now() } })
+    setMessage(describeTurn(looks[player.id].name, turn))
+    nextTurn(state)
   }
 
-  // Swaps the tiles still in the rack; tiles already on the board stay where they are.
   function handleSwap() {
     clearSelection()
     setGame(swapRack(game))
-    setMessage('New tiles!')
-  }
-
-  function handleForfeit() {
-    if (window.confirm(`Give up this game? ${NAMES[player.id]} will lose.`)) {
-      setGame(forfeit(game, player.id))
-      clearSelection()
-      setMessage(null)
-    }
+    setMessage('Fresh tiles from the bag')
   }
 
   function handlePass() {
-    setGame(passTurn(game))
-    clearSelection()
-    setMessage(`${NAMES[player.id]} passed`)
+    setMessage(`${looks[player.id].name} passed`)
+    nextTurn(passTurn(game))
   }
 
-  function handleNewGame() {
-    setGame(newGame())
+  function handleForfeit() {
+    setMenu(null)
     clearSelection()
-    setMessage(null)
+    setGame(forfeit(game, player.id))
   }
+
+  function handleRestart() {
+    setMenu(null)
+    clearLevelGame(levelId)
+    onRestart()
+  }
+
+  const selected = selectedClue ? cluesByKey.get(selectedClue) : undefined
+  const turnLabel = `${looks[player.id].name}'s turn`
 
   return (
-    <section className="game">
-      <div className="scores">
+    <main className="game-screen" data-world={world.id}>
+      <div className="game-backdrop" aria-hidden="true">
+        <Scene scene={world.id} simple />
+      </div>
+
+      <header className="game-top">
+        <button type="button" className="icon-btn" onClick={() => setMenu('pause')} aria-label="Pause menu">
+          <Icon name="pause" />
+        </button>
+        <p className="game-level">
+          <span>{world.name}</span>
+          <b>Level {levelIndex + 1}</b>
+        </p>
+        <span className="chip" aria-label={`${hints} hints`}>
+          <Icon name="hint" />
+          <span aria-hidden="true">{hints}</span>
+        </span>
+      </header>
+
+      <section className="scoreboard" aria-label="Scores">
         {game.players.map((p, i) => (
-          <div key={p.id} className={i === game.current && !finished ? 'score is-turn' : 'score'}>
-            <span className="score-points">{p.score}</span>
-            <span className="score-name">{NAMES[p.id]}</span>
+          <div
+            key={p.id}
+            className={`score-card score-${p.id} ${i === game.current && !finished ? 'is-turn' : ''}`}
+            aria-current={i === game.current && !finished ? 'true' : undefined}
+          >
+            <Avatar avatar={looks[p.id].avatar} framing="bust" className="score-avatar" />
+            <span className="score-name">{looks[p.id].name}</span>
+            <span className="score-points" aria-label={`${p.score} points`}>
+              {p.score}
+            </span>
+            {effects.score?.player === i && effects.score.points > 0 && (
+              <span key={effects.score.id} className="score-pop" aria-hidden="true">
+                +{effects.score.points}
+              </span>
+            )}
           </div>
         ))}
+      </section>
+
+      <div className="board-wrap">
+        <GridView
+          puzzle={puzzle}
+          board={game.board}
+          highlighted={highlighted}
+          selectedClue={finished ? null : selectedClue}
+          onCellTap={handleCellTap}
+          onClueTap={handleClueTap}
+          effects={effects}
+          largeClues={settings.largeClues}
+        />
       </div>
-      <p className="wallet">Hints: {hints}</p>
 
-      <GridView
-        puzzle={puzzle}
-        board={game.board}
-        highlighted={highlighted}
-        selectedClue={finished ? null : selectedClue}
-        onCellTap={handleCellTap}
-        onClueTap={handleClueTap}
-      />
+      <p className="game-message" role="status" key={message ?? turnLabel}>
+        {message ?? (finished ? '' : `${turnLabel} · tap a clue to enlarge it`)}
+      </p>
 
-      {selectedClue && selectedWord && !finished && (
+      {selected && selectedWord && !finished && (
         <CluePanel
-          clue={cluesByKey.get(selectedClue)!}
-          revealed={isHintRevealed(game, selectedClue)}
-          complete={selectedWord.cells.every(([row, col]) => game.board[row][col]?.filledBy != null)}
+          clue={selected}
+          revealed={isHintRevealed(game, selectedClue!)}
+          complete={selectedWord.cells.every(([r, c]) => game.board[r][c]?.filledBy != null)}
           hints={hints}
           onUseHint={handleUseHint}
           onClose={() => setSelectedClue(null)}
         />
       )}
 
-      <p className="message" role="status">
-        {message ??
-          (finished ? '' : `${player.id === 'you' ? 'Your turn' : "Opponent's turn"} · tap a clue for a hint`)}
-      </p>
-
-      {finished ? (
-        <div className="game-over">
-          <p className="game-over-title">{resultText(game, result)}</p>
-          <button type="button" className="button button-primary" onClick={handleNewGame}>
-            New game
-          </button>
-        </div>
-      ) : (
-        <>
-          <Rack
-            tiles={player.rack}
-            selectedTileId={selectedTileId}
-            onTileTap={handleTileTap}
-            onTileDrop={placeOnCell}
-            onDragOverCell={setDropTarget}
-          />
-          <div className="actions">
+      {!finished && (
+        <section className="game-controls">
+          <div className="rack-area">
+            <Rack
+              tiles={player.rack}
+              selectedTileId={selectedTileId}
+              onTileTap={handleTileTap}
+              onTileDrop={placeOnCell}
+              onDragOverCell={setDropTarget}
+            />
+            {handoff && (
+              <div className="handoff">
+                <Avatar avatar={looks[player.id].avatar} framing="bust" className="handoff-avatar" />
+                <button type="button" className="btn btn-sun" onClick={() => setHandoff(false)}>
+                  I'm {looks[player.id].name}: show my tiles
+                </button>
+              </div>
+            )}
+          </div>
+          <div className="game-actions">
             <button
               type="button"
-              className="button"
-              disabled={player.swapsLeft === 0 || game.bag.length === 0 || player.rack.length === 0}
+              className="btn game-action"
+              disabled={handoff || player.swapsLeft === 0 || game.bag.length === 0 || player.rack.length === 0}
               onClick={handleSwap}
             >
-              New tiles ({player.swapsLeft})
+              <Icon name="swap" />
+              <span>New tiles</span>
+              <span className="game-action-count" aria-label={`${player.swapsLeft} left`}>
+                {player.swapsLeft}
+              </span>
             </button>
-            <button type="button" className="button" onClick={handlePass}>
-              Pass
+            <button type="button" className="btn game-action" disabled={handoff} onClick={handlePass}>
+              <Icon name="pass" />
+              <span>Pass</span>
             </button>
-            <button
-              type="button"
-              className="button button-primary"
-              disabled={!tilesPlaced}
-              onClick={handleSubmit}
-            >
+            <button type="button" className="btn btn-primary game-submit" disabled={handoff || !tilesPlaced} onClick={handleSubmit}>
+              <Icon name="check" />
               Submit
             </button>
           </div>
-          <button type="button" className="link-button" onClick={handleForfeit}>
-            Give up
-          </button>
-        </>
+        </section>
       )}
-    </section>
+
+      {menu === 'pause' && (
+        <Sheet title="Paused" onClose={() => setMenu(null)}>
+          <div className="sheet-actions">
+            <button type="button" className="btn btn-primary" onClick={() => setMenu(null)}>
+              <Icon name="play" /> Resume
+            </button>
+            <button type="button" className="btn" onClick={() => navigate({ name: 'how-to-play' })}>
+              <Icon name="help" /> How to play
+            </button>
+            <button type="button" className="btn" onClick={() => setMenu('restart')}>
+              <Icon name="restart" /> Restart level
+            </button>
+            <button type="button" className="btn" onClick={() => navigate({ name: 'world', worldId: world.id })}>
+              <Icon name="map" /> Save and leave
+            </button>
+            <button type="button" className="btn btn-quiet" onClick={() => setMenu('forfeit')}>
+              <Icon name="flag" /> Give up this game
+            </button>
+          </div>
+        </Sheet>
+      )}
+      {menu === 'restart' && (
+        <Sheet title="Restart this level?" onClose={() => setMenu('pause')}>
+          <p className="sheet-text">The current game and its scores will be lost.</p>
+          <div className="sheet-actions">
+            <button type="button" className="btn btn-danger" onClick={handleRestart}>
+              Restart
+            </button>
+            <button type="button" className="btn" onClick={() => setMenu('pause')}>
+              Cancel
+            </button>
+          </div>
+        </Sheet>
+      )}
+      {menu === 'forfeit' && (
+        <Sheet title={`Give up as ${looks[player.id].name}?`} onClose={() => setMenu('pause')}>
+          <p className="sheet-text">
+            {looks[game.players[(game.current + 1) % 2].id].name} wins. Giving up doesn't complete the level.
+          </p>
+          <div className="sheet-actions">
+            <button type="button" className="btn btn-danger" onClick={handleForfeit}>
+              Give up
+            </button>
+            <button type="button" className="btn" onClick={() => setMenu('pause')}>
+              Keep playing
+            </button>
+          </div>
+        </Sheet>
+      )}
+
+      {finished && report && !showKey && (
+        <Results
+          game={game}
+          result={result}
+          looks={looks}
+          report={report}
+          world={world}
+          levelIndex={levelIndex}
+          onContinue={() => (report.newKey ? setShowKey(true) : null)}
+          onReplay={handleRestart}
+        />
+      )}
+      {showKey && report?.newKey && <KeyCelebration world={world} />}
+    </main>
   )
 }
 
@@ -265,43 +425,154 @@ function CluePanel({ clue, revealed, complete, hints, onUseHint, onClose }: Clue
     body = null
   } else if (hints > 0) {
     body = (
-      <button type="button" className="button" onClick={onUseHint}>
-        Use a hint ({hints} left)
+      <button type="button" className="btn btn-sun" onClick={onUseHint}>
+        <Icon name="hint" /> Use a hint ({hints} left)
       </button>
     )
   } else {
-    // Placeholder until rewarded ads exist
     body = (
-      <button type="button" className="button" disabled>
-        Watch an ad for a hint (coming soon)
-      </button>
+      <p className="clue-panel-earn">
+        No hints left. Finish a level to earn one.
+      </p>
     )
   }
 
   return (
-    <div className="clue-panel">
-      <p className="clue-panel-text">
-        {clue.direction === 'across' ? '▸' : '▾'} {clue.text}{' '}
-        <span className="clue-panel-length">({clue.answer.length} letters)</span>
-      </p>
+    <section className="clue-panel panel" aria-label="Selected clue">
+      <div className="clue-panel-main">
+        {hasPicture(clue.picture) && <Picture id={clue.picture} className="clue-panel-picture" label={clue.text} />}
+        <p className="clue-panel-text">
+          <span aria-hidden="true">{clue.direction === 'across' ? '▸ ' : '▾ '}</span>
+          {clue.text}
+          <span className="clue-panel-length">
+            {' '}
+            ({clue.answer.length} letters, {clue.direction})
+          </span>
+        </p>
+      </div>
       {body}
       <button type="button" className="clue-panel-close" aria-label="Close clue" onClick={onClose}>
-        ×
+        <Icon name="close" />
       </button>
+    </section>
+  )
+}
+
+interface ResultsProps {
+  game: GameState
+  result: GameResult
+  looks: Record<string, PlayerLook>
+  report: CompletionReport
+  world: WorldDef
+  levelIndex: number
+  onContinue: () => void
+  onReplay: () => void
+}
+
+function Results({ game, result, looks, report, world, levelIndex, onContinue, onReplay }: ResultsProps) {
+  const [a, b] = game.players
+  let title: string
+  if (result.reason === 'forfeit') {
+    const loser = game.players.find((p) => p.id !== result.winner)!
+    title = `${looks[loser.id].name} gave up`
+  } else if (result.winner === null) {
+    title = "It's a draw!"
+  } else {
+    title = `${looks[result.winner].name} wins!`
+  }
+  const completed = result.reason === 'complete'
+  const isLast = levelIndex === world.levelCount - 1
+
+  return (
+    <div className="scrim scrim-center results-scrim">
+      <div className="sheet results" role="dialog" aria-modal="true" aria-labelledby="results-title">
+        {completed && <Confetti />}
+        <h2 id="results-title" className="sheet-title">
+          {title}
+        </h2>
+        <div className="results-players">
+          {[a, b].map((p) => (
+            <figure key={p.id} className={p.id === result.winner ? 'results-player is-winner' : 'results-player'}>
+              {p.id === result.winner && <Icon name="star" className="results-crown" />}
+              <Avatar avatar={looks[p.id].avatar} framing="bust" />
+              <figcaption>
+                <span>{looks[p.id].name}</span>
+                <b>{p.score}</b>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <ul className="results-rewards">
+          {completed ? (
+            <li>
+              <Icon name="check" /> Level {levelIndex + 1} complete{report.firstClear ? '' : ' (again)'}
+            </li>
+          ) : (
+            <li>
+              <Icon name="flag" /> The level stays open: finish the grid to complete it
+            </li>
+          )}
+          {report.hintEarned && (
+            <li>
+              <Icon name="hint" /> +1 hint for your wallet
+            </li>
+          )}
+          {report.newKey && (
+            <li className="results-key">
+              <Icon name="key" /> You found the {world.keyName}!
+            </li>
+          )}
+        </ul>
+        <div className="sheet-actions">
+          {report.newKey ? (
+            <button type="button" className="btn btn-sun btn-large" onClick={onContinue}>
+              <Icon name="key" /> Collect the key
+            </button>
+          ) : completed && !isLast ? (
+            <button
+              type="button"
+              className="btn btn-sun btn-large"
+              onClick={() => navigate({ name: 'play', levelId: `${world.id}-${levelIndex + 2}` })}
+            >
+              <Icon name="play" /> Next level
+            </button>
+          ) : null}
+          <button type="button" className="btn" onClick={onReplay}>
+            <Icon name="restart" /> Play again
+          </button>
+          <button type="button" className="btn btn-quiet" onClick={() => navigate({ name: 'world', worldId: world.id })}>
+            Back to {world.name}
+          </button>
+        </div>
+      </div>
     </div>
   )
 }
 
-function resultText(game: GameState, result: GameResult): string {
-  const [a, b] = game.players
-  if (result.winner === null) {
-    return `It's a draw, ${a.score}–${b.score}!`
-  }
+function KeyCelebration({ world }: { world: WorldDef }) {
+  return (
+    <div className="scrim scrim-center key-scrim">
+      <div className="key-celebration" role="dialog" aria-modal="true" aria-labelledby="key-title">
+        <div className="key-glow" aria-hidden="true">
+          <Icon name="key" className="key-big" />
+        </div>
+        <h2 id="key-title">{world.keyName}</h2>
+        <p>A new path opens on the world map.</p>
+        <button type="button" className="btn btn-sun btn-large" onClick={() => navigate({ name: 'map' })}>
+          <Icon name="map" /> See the world map
+        </button>
+      </div>
+    </div>
+  )
+}
 
-  const winner = a.id === result.winner ? a : b
-  const loser = winner === a ? b : a
-  if (result.reason === 'forfeit') {
-    return `${NAMES[loser.id]} gave up. ${NAMES[winner.id]} won!`
-  }
-  return `${NAMES[winner.id]} won ${winner.score}–${loser.score}!`
+function Confetti() {
+  const pieces = Array.from({ length: 18 }, (_, i) => i)
+  return (
+    <div className="confetti" aria-hidden="true">
+      {pieces.map((i) => (
+        <span key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i % 6) * 90}ms` }} data-tone={i % 4} />
+      ))}
+    </div>
+  )
 }
