@@ -22,6 +22,15 @@ It runs on a laptop (not in the game); the puzzles it writes are reviewed, then 
    (committed), so each word is clued once; rejected words are kept out of grids. Words without an
    approved clue fall back to a WordNet placeholder.
 5. **Check**: every puzzle is validated with the game's own `buildGrid` before it's written.
+6. **Levels**: `npm run build-levels` (`src/build-levels.ts`) generates 130 candidate puzzles from fixed
+   seeds, prefers words with picture clues (`src/pictures.ts`) and stops preferring a word once it has
+   appeared in 3 levels, scores each puzzle's difficulty (rarer and longer words are harder; reviewed
+   clues are easier), keeps the easiest 99 plus the original prototype puzzle as Canopy Gardens level 1,
+   and writes them easiest-first into `web/src/game/puzzles/<world>.json` (20 per world, 1–5 stars).
+
+Current output: 100 levels, 2,677 clues for 710 different answers, 25 picture clues; 22 clues come from
+the reviewed bank and 2,655 are WordNet placeholders. Two-letter words repeat a lot (NO ×91, IN ×72),
+because the fill needs them.
 
 ## Usage
 
@@ -33,6 +42,8 @@ npm run import-wordnet            # only needed to rebuild data/words.json
 npm run clues -- --words 50 --dry-run   # preview the requests and cost; sends nothing
 npm run clues -- --words 50             # needs `ant auth login` (or ANTHROPIC_API_KEY)
 npm run generate -- --count 5 --seed 1
+npm run clues -- --from-levels --words 800 --dry-run   # clue the answers used in the levels (~$0.12)
+npm run build-levels              # rebuild the 100 level files (free, ~3 minutes)
 npm test
 ```
 
