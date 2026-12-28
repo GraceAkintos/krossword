@@ -1,8 +1,567 @@
 {
+  "ABA": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "ABATE": {
+    "status": "approved",
+    "clue": "Grow less intense",
+    "hint": "Pain or a fever may fade as the hours pass and the body recovers.",
+    "model": "claude-haiku-5-5"
+  },
+  "ABLE": {
+    "status": "approved",
+    "clue": "Skilled enough",
+    "hint": "Someone who can swim across a lake is this.",
+    "model": "claude-haiku-5-5"
+  },
+  "ABORT": {
+    "status": "approved",
+    "clue": "Stop early",
+    "hint": "Mission control may call it off if something seems wrong before liftoff.",
+    "model": "claude-haiku-5-5"
+  },
+  "ACCOUNT": {
+    "status": "approved",
+    "clue": "Written record",
+    "hint": "A diary or a ship's log is a kind of this, describing what happened in the past.",
+    "model": "claude-haiku-5-5"
+  },
+  "ACE": {
+    "status": "approved",
+    "clue": "Single pip card",
+    "hint": "This card has one pip and is often the highest card in poker.",
+    "model": "claude-haiku-5-5"
+  },
+  "ACT": {
+    "status": "approved",
+    "clue": "Deed or feat",
+    "hint": "Jumping, running, or helping someone are all examples of this kind of thing.",
+    "model": "claude-haiku-5-5"
+  },
+  "ADDRESS": {
+    "status": "approved",
+    "clue": "Where you live",
+    "hint": "Your street name and house number together make up this, so letters can find you.",
+    "model": "claude-haiku-5-5"
+  },
+  "ADORING": {
+    "status": "approved",
+    "clue": "Full of love",
+    "hint": "A loyal dog might gaze at its owner with this kind of look.",
+    "model": "claude-haiku-5-5"
+  },
+  "ADVANCE": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Forward step' fits the WordNet sense 'a movement forward' for ADVANCE, and the hint about armies gaining ground is a true, related description of advancing. (clue \"Forward step\")",
+    "model": "claude-haiku-5-5"
+  },
+  "ADVERSE": {
+    "status": "approved",
+    "clue": "Unfavourable",
+    "hint": "Bad weather or a poor economy can harm a business and slow down its growth.",
+    "model": "claude-haiku-5-5"
+  },
+  "AEGIS": {
+    "status": "approved",
+    "clue": "Protective shield",
+    "hint": "Ancient warriors wore this metal chest plate to guard against spears and swords in battle.",
+    "model": "claude-haiku-5-5"
+  },
+  "AERIE": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "AGE": {
+    "status": "approved",
+    "clue": "How long it lasts",
+    "hint": "A tree's rings can reveal this, since one ring forms each year of growth.",
+    "model": "claude-haiku-5-5"
+  },
+  "AGENT": {
+    "status": "approved",
+    "clue": "Acts for others",
+    "hint": "A talent handler negotiates contracts and finds work for actors, singers, and other performers.",
+    "model": "claude-haiku-5-5"
+  },
+  "AGGRESSOR": {
+    "status": "approved",
+    "clue": "Attacker",
+    "hint": "In a war, the side that strikes first is often called this.",
+    "model": "claude-haiku-5-5"
+  },
+  "AGITATE": {
+    "status": "approved",
+    "clue": "Stir up",
+    "hint": "A noisy crowd or a bad storm can leave people unsettled and worked up.",
+    "model": "claude-haiku-5-5"
+  },
+  "AGO": {
+    "status": "approved",
+    "clue": "Some time back",
+    "hint": "Speakers add this after a span of time, like three days or two years.",
+    "model": "claude-haiku-5-5"
+  },
+  "AID": {
+    "status": "approved",
+    "clue": "Financial help",
+    "hint": "Charities often rely on this kind of donation from generous people to support their work.",
+    "model": "claude-haiku-5-5"
+  },
+  "ALA": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "ALL": {
+    "status": "approved",
+    "clue": "The whole lot",
+    "hint": "Everyone in the class passed the test, so the whole group succeeded together.",
+    "model": "claude-haiku-5-5"
+  },
+  "ALONE": {
+    "status": "approved",
+    "clue": "Without company",
+    "hint": "Someone eating dinner with no one else at the table is dining this way.",
+    "model": "claude-haiku-5-5"
+  },
+  "ALTO": {
+    "status": "rejected",
+    "reason": "judge: ALTO is a correct answer for 'high male voice' per WordNet sense 2, and the hint is accurate that alto ranges sit between tenor and soprano in choral settings, though the hint's placement claim (above tenor) is actually wrong since alto is below tenor in pitch, so the hint is factually incorrect. (clue \"High male voice\")",
+    "model": "claude-haiku-5-5"
+  },
+  "AM": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "AMOK": {
+    "status": "approved",
+    "clue": "Out of control",
+    "hint": "A bull that charges wildly through a market might be described as running it.",
+    "model": "claude-haiku-5-5"
+  },
+  "AMUSEMENT": {
+    "status": "approved",
+    "clue": "Fun and diversion",
+    "hint": "Funfairs and arcades are full of it, giving people a bright feeling of delight.】",
+    "model": "claude-haiku-5-5"
+  },
+  "ANAEMIC": {
+    "status": "approved",
+    "clue": "Lacking energy",
+    "hint": "Someone pale and tired after a long illness might feel this way, lacking strength and vigor.",
+    "model": "claude-haiku-5-5"
+  },
+  "ANAEROBIC": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "ANAGRAM": {
+    "status": "approved",
+    "clue": "Scrambled word",
+    "hint": "Rearranging the letters of STOP gives POTS, a classic example of it.",
+    "model": "claude-haiku-5-5"
+  },
+  "ANAL": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "ANALGESIC": {
+    "status": "approved",
+    "clue": "Pain reliever",
+    "hint": "Many people take this kind of tablet for headaches or sore muscles.",
+    "model": "claude-haiku-5-5"
+  },
+  "ANDROMEDA": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "ANESTROUS": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "ANGELICAL": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "ANICTERIC": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "ANIL": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "ANNOYANCE": {
+    "status": "approved",
+    "clue": "Irritation",
+    "hint": "Waiting in a long queue or hearing a buzzing fly can cause this feeling.",
+    "model": "claude-haiku-5-5"
+  },
+  "ANOMY": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "ANTE": {
+    "status": "approved",
+    "clue": "Poker stake",
+    "hint": "Every player must put this into the pot before the cards are dealt.",
+    "model": "claude-haiku-5-5"
+  },
+  "APART": {
+    "status": "approved",
+    "clue": "Not together",
+    "hint": "Friends who move to different cities often end up living far from each other.",
+    "model": "claude-haiku-5-5"
+  },
+  "APE": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Tailless primate' and the hint about gorillas and chimpanzees being tailless primates relatives of humans are accurate and lead correctly to APE, matching WordNet sense 1. (clue \"Tailless primate\")",
+    "model": "claude-haiku-5-5"
+  },
+  "APOLOGISE": {
+    "status": "approved",
+    "clue": "Say sorry",
+    "hint": "People say this after bumping into someone by accident, or after forgetting a friend's birthday.",
+    "model": "claude-haiku-5-5"
+  },
+  "APPAL": {
+    "status": "approved",
+    "clue": "Horrify or disgust",
+    "hint": "Seeing a huge mess in the kitchen might leave a parent feeling this way.",
+    "model": "claude-haiku-5-5"
+  },
+  "APPARATUS": {
+    "status": "approved",
+    "clue": "Equipment set",
+    "hint": "A gym rowing machine or a laboratory microscope is this kind of device built for one purpose.",
+    "model": "claude-haiku-5-5"
+  },
+  "APPEASE": {
+    "status": "approved",
+    "clue": "Win over",
+    "hint": "Offering a sweet treat can soothe a grumpy toddler and win them back.",
+    "model": "claude-haiku-5-5"
+  },
+  "APPLE": {
+    "status": "approved",
+    "clue": "Crunchy red fruit",
+    "hint": "A classic lunchbox snack, it can be red, yellow or green and is often eaten with the skin on.",
+    "model": "claude-haiku-5-5"
+  },
+  "APPRISE": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Tell in advance' does not match APPRISE, which means to inform someone of something, and the hint about a teacher informing parents describes apprising, though 'tell in advance' is a loose paraphrase rather than a clear definition. (clue \"Tell in advance\")",
+    "model": "claude-haiku-5-5"
+  },
+  "APPROBATE": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "APT": {
+    "status": "approved",
+    "clue": "Inclined to",
+    "hint": "Many puppies are naturally inclined to chew on shoes and furniture.",
+    "model": "claude-haiku-5-5"
+  },
+  "ARC": {
+    "status": "approved",
+    "clue": "Part of a circle",
+    "hint": "Drawn with a compass, this curved line is a piece of a circle's edge.",
+    "model": "claude-haiku-5-5"
+  },
+  "ARCH": {
+    "status": "approved",
+    "clue": "Doorway curve",
+    "hint": "Roman builders used this curved shape to support heavy stone bridges and doorways without collapsing.",
+    "model": "claude-haiku-5-5"
+  },
+  "ARID": {
+    "status": "approved",
+    "clue": "Parched",
+    "hint": "Deserts get so little rain that very few plants can grow there.",
+    "model": "claude-haiku-5-5"
+  },
+  "AROUSAL": {
+    "status": "approved",
+    "clue": "Waking from sleep",
+    "hint": "An alarm clock is designed to bring this about each morning.",
+    "model": "claude-haiku-5-5"
+  },
+  "ARSE": {
+    "status": "approved",
+    "clue": "Bottom or behind",
+    "hint": "People sit on this fleshy part of the body, which is made up of muscle and fat.",
+    "model": "claude-haiku-5-5"
+  },
+  "ARUM": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "ASH": {
+    "status": "approved",
+    "clue": "Fireplace residue",
+    "hint": "After a campfire dies down, grey powder left behind in the pit is this.",
+    "model": "claude-haiku-5-5"
+  },
+  "ASP": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Pharaoh's serpent' and the hint about Cleopatra's death both point to the asp, a venomous cobra associated with Egyptian pharaohs, which matches WordNet definition 2 and the answer ASP. (clue \"Pharaoh's serpent\")",
+    "model": "claude-haiku-5-5"
+  },
+  "ASS": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "ASSURED": {
+    "status": "approved",
+    "clue": "Self-confident",
+    "hint": "A confident speaker stands tall and talks without hesitation, even before a crowd of strangers.",
+    "model": "claude-haiku-5-5"
+  },
+  "ASTRIDE": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "ASUNDER": {
+    "status": "approved",
+    "clue": "Into bits",
+    "hint": "A glass dropped on a tile floor may shatter into many sharp fragments.",
+    "model": "claude-haiku-5-5"
+  },
+  "ATARACTIC": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "ATOM": {
+    "status": "approved",
+    "clue": "Tiny element bit",
+    "hint": "Everything around you is built from these tiny pieces, far too small to see without special instruments.",
+    "model": "claude-haiku-5-5"
+  },
+  "ATTRIBUTE": {
+    "status": "approved",
+    "clue": "Trait or quality",
+    "hint": "Kindness and honesty are traits that describe what a person is like.",
+    "model": "claude-haiku-5-5"
+  },
+  "AUDIT": {
+    "status": "approved",
+    "clue": "Financial check",
+    "hint": "Companies often hire outside accountants to review their records and confirm the money adds up correctly.",
+    "model": "claude-haiku-5-5"
+  },
+  "AUREOLE": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Saint's head ring' and the hint about a glowing ring above a holy figure's head correctly point to the aureole, a halo-like radiance in religious art, which matches WordNet sense 2. (clue \"Saint's head ring\")",
+    "model": "claude-haiku-5-5"
+  },
+  "AWE": {
+    "status": "approved",
+    "clue": "Wonder, admiration",
+    "hint": "People often feel it at a huge canyon or under a sky full of stars.",
+    "model": "claude-haiku-5-5"
+  },
+  "AX": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "AXE": {
+    "status": "approved",
+    "clue": "Woodcutter's tool",
+    "hint": "Lumberjacks swing this heavy-headed tool to chop down trees and split logs.",
+    "model": "claude-haiku-5-5"
+  },
+  "AXIS": {
+    "status": "approved",
+    "clue": "Spin line",
+    "hint": "The Earth turns around an imaginary line running through its north and south poles.",
+    "model": "claude-haiku-5-5"
+  },
+  "BAA": {
+    "status": "approved",
+    "clue": "Sheep's cry",
+    "hint": "A lamb makes this noise when it wants its mother, and so does an adult sheep.",
+    "model": "claude-haiku-5-5"
+  },
+  "BAD": {
+    "status": "approved",
+    "clue": "Not good",
+    "hint": "A rotten apple or a rude remark would both be described as this.",
+    "model": "claude-haiku-5-5"
+  },
+  "BAN": {
+    "status": "approved",
+    "clue": "Prohibit",
+    "hint": "Schools may enforce it on phones during lessons, so students keep them in bags.",
+    "model": "claude-haiku-5-5"
+  },
+  "BANTAM": {
+    "status": "approved",
+    "clue": "Miniature fowl",
+    "hint": "It is a miniature chicken, often kept in backyards and prized for its colourful feathers.",
+    "model": "claude-haiku-5-5"
+  },
+  "BAR": {
+    "status": "approved",
+    "clue": "Pub counter drinks",
+    "hint": "People sit on stools at this place to order beer, often chatting with the staff behind it.",
+    "model": "claude-haiku-5-5"
+  },
+  "BASTINADO": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "BAWL": {
+    "status": "approved",
+    "clue": "Shout loudly",
+    "hint": "Upset football fans often do this loudly at the referee after a bad call.",
+    "model": "claude-haiku-5-5"
+  },
+  "BE": {
+    "status": "rejected",
+    "reason": "judge: BE is a true, very common verb meaning to exist or live, and the hint about it being one of the most frequent English words is accurate, though the clue and hint together are fine for leading to BE. (clue \"Exist or live\")",
+    "model": "claude-haiku-5-5"
+  },
+  "BED": {
+    "status": "approved",
+    "clue": "Place to sleep",
+    "hint": "Most people sleep on it every night, often with a mattress and pillows on top.",
+    "model": "claude-haiku-5-5"
+  },
+  "BEG": {
+    "status": "approved",
+    "clue": "Plead earnestly",
+    "hint": "Puppies often sit up and stare at their owners at dinner, hoping for a treat.",
+    "model": "claude-haiku-5-5"
+  },
+  "BELAY": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "BETA": {
+    "status": "approved",
+    "clue": "Greek letter",
+    "hint": "It is the second letter of the Greek alphabet, written with the symbol that looks like a curly B.",
+    "model": "claude-haiku-5-5"
+  },
+  "BID": {
+    "status": "approved",
+    "clue": "Attempt to win",
+    "hint": "At an auction, shoppers offer a price, and it is their try at winning the item.",
+    "model": "claude-haiku-5-5"
+  },
+  "BIG": {
+    "status": "approved",
+    "clue": "Huge in size",
+    "hint": "An elephant is far larger than a mouse, which is tiny by comparison.",
+    "model": "claude-haiku-5-5"
+  },
+  "BIPED": {
+    "status": "approved",
+    "clue": "Two-footed animal",
+    "hint": "Humans, birds and kangaroos are all examples of this, since each walks on just two legs.",
+    "model": "claude-haiku-5-5"
+  },
   "BLAME": {
     "status": "approved",
     "clue": "Pin it on someone",
     "hint": "Someone who breaks a vase often gets the finger pointed at them.",
+    "model": "claude-haiku-5-5"
+  },
+  "BLAND": {
+    "status": "approved",
+    "clue": "Lacking flavour",
+    "hint": "Plain boiled rice or unsalted crackers can seem dull to many people.",
+    "model": "claude-haiku-5-5"
+  },
+  "BLEAK": {
+    "status": "approved",
+    "clue": "Grim and hopeless",
+    "hint": "A gloomy forecast can leave people feeling the future looks dark and discouraging.",
+    "model": "claude-haiku-5-5"
+  },
+  "BLEAT": {
+    "status": "approved",
+    "clue": "Sheep's cry",
+    "hint": "Sheep and goats make this sound, which is often heard on farms in spring.",
+    "model": "claude-haiku-5-5"
+  },
+  "BOA": {
+    "status": "approved",
+    "clue": "Constrictor snake",
+    "hint": "It wraps around its prey and squeezes until the victim cannot breathe.",
+    "model": "claude-haiku-5-5"
+  },
+  "BOB": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Racing sled' and hint about a steered sled ridden by teams on an icy track correctly describe the bobsled meaning of BOB, which is a true fact. (clue \"Racing sled\")",
+    "model": "claude-haiku-5-5"
+  },
+  "BONE": {
+    "status": "rejected",
+    "reason": "judge: BONE is a skeleton part; the hint that adults have about 206 of them is accurate, and dogs chewing bones is a true, common fact. (clue \"Skeleton part\")",
+    "model": "claude-haiku-5-5"
+  },
+  "BONG": {
+    "status": "approved",
+    "clue": "Dull bell toll",
+    "hint": "Grandfather clocks often sound a deep chime when they mark each hour.",
+    "model": "claude-haiku-5-5"
+  },
+  "BOO": {
+    "status": "approved",
+    "clue": "Cry of displeasure",
+    "hint": "Crowds often shout it at a bad performance or a disliked player, usually with a sour tone.",
+    "model": "claude-haiku-5-5"
+  },
+  "BOOM": {
+    "status": "approved",
+    "clue": "Deep loud bang",
+    "hint": "Fireworks and explosions often make a sudden, deep sound that rattles windows and shakes the ground.",
+    "model": "claude-haiku-5-5"
+  },
+  "BOP": {
+    "status": "approved",
+    "clue": "Thump",
+    "hint": "Cartoon characters often take this kind of blow on the head, with stars circling.",
+    "model": "claude-haiku-5-5"
+  },
+  "BOW": {
+    "status": "approved",
+    "clue": "Shoelace knot",
+    "hint": "You usually make it when tying your shoes, with two loops and two loose ends.",
+    "model": "claude-haiku-5-5"
+  },
+  "BOWL": {
+    "status": "approved",
+    "clue": "Soup dish",
+    "hint": "Cereal is often poured into this round, open-topped vessel at breakfast.",
+    "model": "claude-haiku-5-5"
+  },
+  "BOX": {
+    "status": "approved",
+    "clue": "Rectangular case",
+    "hint": "Cereal packets, shoeboxes and gift cartons are everyday examples of this kind of container.",
     "model": "claude-haiku-5-5"
   },
   "BUG": {
@@ -16,10 +575,136 @@
     "hint": "Funerals often end with the coffin being put into the ground at a cemetery.",
     "model": "claude-haiku-5-5"
   },
+  "BUTT": {
+    "status": "approved",
+    "clue": "Target of pranks",
+    "hint": "Pranksters often pick on this person, who becomes the joke of the group.",
+    "model": "claude-haiku-5-5"
+  },
+  "BUTTONY": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "BY": {
+    "status": "approved",
+    "clue": "Going past",
+    "hint": "Cars often roll down the road and glide past houses without stopping.",
+    "model": "claude-haiku-5-5"
+  },
+  "CAB": {
+    "status": "approved",
+    "clue": "Hailed ride",
+    "hint": "You can hail it on a street, and the driver charges you a fare for the trip.",
+    "model": "claude-haiku-5-5"
+  },
+  "CALAMUS": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
   "CALCULATE": {
     "status": "approved",
     "clue": "Work out",
     "hint": "Shopkeepers do this with numbers to find the total cost of your shopping.",
+    "model": "claude-haiku-5-5"
+  },
+  "CALM": {
+    "status": "approved",
+    "clue": "Unruffled",
+    "hint": "Someone who stays relaxed and unbothered during a stressful day shows this quality.",
+    "model": "claude-haiku-5-5"
+  },
+  "CALORIE": {
+    "status": "approved",
+    "clue": "Food energy unit",
+    "hint": "Nutrition labels list how many of these a snack contains, showing its energy value.",
+    "model": "claude-haiku-5-5"
+  },
+  "CALUMNY": {
+    "status": "approved",
+    "clue": "False accusation",
+    "hint": "Spreading lies to ruin someone's reputation is a form of this, and it can be punished by law.",
+    "model": "claude-haiku-5-5"
+  },
+  "CANESCENT": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "CANT": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "CAPARISON": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "CAR": {
+    "status": "approved",
+    "clue": "Four-wheeled motor",
+    "hint": "Most families own one of these to drive to school, work, or the shops.",
+    "model": "claude-haiku-5-5"
+  },
+  "CARD": {
+    "status": "approved",
+    "clue": "Used in games",
+    "hint": "Players shuffle and deal it before a game of poker or bridge begins.",
+    "model": "claude-haiku-5-5"
+  },
+  "CARP": {
+    "status": "approved",
+    "clue": "Pond fish",
+    "hint": "This hardy freshwater fish is often kept in garden ponds and lakes around the world.",
+    "model": "claude-haiku-5-5"
+  },
+  "CART": {
+    "status": "approved",
+    "clue": "Farm wagon",
+    "hint": "Farmers once loaded these open two-wheeled wagons with hay, pulled by horses or oxen.",
+    "model": "claude-haiku-5-5"
+  },
+  "CASH": {
+    "status": "approved",
+    "clue": "Bills and coins",
+    "hint": "Many people carry this in a wallet to pay for small things like snacks.",
+    "model": "claude-haiku-5-5"
+  },
+  "CAW": {
+    "status": "approved",
+    "clue": "Crow's cry",
+    "hint": "Crows and ravens make this harsh, loud sound that carries across fields and treetops.",
+    "model": "claude-haiku-5-5"
+  },
+  "CHANGED": {
+    "status": "approved",
+    "clue": "Made different",
+    "hint": "A caterpillar undergoes a remarkable process and emerges as a butterfly, so it is truly it.",
+    "model": "claude-haiku-5-5"
+  },
+  "CHANGER": {
+    "status": "rejected",
+    "reason": "judge: The clue 'One who alters' matches WordNet definition 1 (a person who changes something), and the hint about currency exchange at airport bureaus describes a changer, though it is a stretch since those are usually called money changers and the hint does not clearly tie to the answer word. (clue \"One who alters\")",
+    "model": "claude-haiku-5-5"
+  },
+  "CHANNEL": {
+    "status": "approved",
+    "clue": "Waterway or duct",
+    "hint": "A river bed or a pipe carrying water is a natural or built example of it.",
+    "model": "claude-haiku-5-5"
+  },
+  "CHAP": {
+    "status": "approved",
+    "clue": "Fellow, informally",
+    "hint": "British speakers often use this word for a friendly man or boy they know.",
+    "model": "claude-haiku-5-5"
+  },
+  "CHARIOT": {
+    "status": "approved",
+    "clue": "Ancient war cart",
+    "hint": "Ancient soldiers rode these two-wheeled carts pulled by horses, and they also raced them in Greece and Rome.",
     "model": "claude-haiku-5-5"
   },
   "CHESTNUT": {
@@ -28,10 +713,107 @@
     "hint": "Horses and some squirrels can have a coat or hair in this warm, glossy brown shade.",
     "model": "claude-haiku-5-5"
   },
+  "CHI": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
   "CHOKE": {
     "status": "approved",
     "clue": "Gag or suffocate",
     "hint": "Swallowing food the wrong way can block your airway, making it hard to breathe.",
+    "model": "claude-haiku-5-5"
+  },
+  "CLEAT": {
+    "status": "approved",
+    "clue": "Boot stud",
+    "hint": "Football and soccer boots often have these to grip the grass.",
+    "model": "claude-haiku-5-5"
+  },
+  "COASTWISE": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "COAX": {
+    "status": "approved",
+    "clue": "Gently persuade",
+    "hint": "A parent might use a cheerful story to get a reluctant toddler to eat vegetables.",
+    "model": "claude-haiku-5-5"
+  },
+  "COB": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Short-legged horse' matches WordNet sense 2 (stocky short-legged harness horse) for COB, and the hint about sturdy horses pulling carts fits that sense, though the hint's claim is loosely accurate for cobs as harness horses. (clue \"Short-legged horse\")",
+    "model": "claude-haiku-5-5"
+  },
+  "COD": {
+    "status": "approved",
+    "clue": "Flaky white fish",
+    "hint": "Fishers pull it from cold North Atlantic waters, and it is often baked or poached for dinner.",
+    "model": "claude-haiku-5-5"
+  },
+  "COEVAL": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "COG": {
+    "status": "approved",
+    "clue": "Minor worker",
+    "hint": "Many people like this do routine jobs that keep a big organization running smoothly.",
+    "model": "claude-haiku-5-5"
+  },
+  "COME": {
+    "status": "approved",
+    "clue": "Draw near",
+    "hint": "Guests do this when they are invited to a party at someone's house.",
+    "model": "claude-haiku-5-5"
+  },
+  "COMMA": {
+    "status": "approved",
+    "clue": "Punctuation mark",
+    "hint": "This small mark tells readers where to pause, like between items in a list.",
+    "model": "claude-haiku-5-5"
+  },
+  "CON": {
+    "status": "approved",
+    "clue": "Prison inmate",
+    "hint": "Someone serving time behind bars after being found guilty of a crime.",
+    "model": "claude-haiku-5-5"
+  },
+  "CONDUCT": {
+    "status": "approved",
+    "clue": "Personal behaviour",
+    "hint": "Good manners and polite actions are part of how people judge this in others.",
+    "model": "claude-haiku-5-5"
+  },
+  "CONVOLUTE": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "COO": {
+    "status": "approved",
+    "clue": "Murmur lovingly",
+    "hint": "Parents often do this to a baby to soothe it at bedtime.",
+    "model": "claude-haiku-5-5"
+  },
+  "COP": {
+    "status": "approved",
+    "clue": "Slang for officer",
+    "hint": "Police officers on patrol are sometimes called this informally, though it is slang rather than a formal title.",
+    "model": "claude-haiku-5-5"
+  },
+  "CORAL": {
+    "status": "approved",
+    "clue": "Deep pink shade",
+    "hint": "Many sunsets and some lipsticks show this warm, pinkish colour that is hard to pin down exactly.",
+    "model": "claude-haiku-5-5"
+  },
+  "CORD": {
+    "status": "approved",
+    "clue": "Thick string",
+    "hint": "People often use it to tie up a parcel or hang up curtains, as a sturdy length of twisted strands.",
     "model": "claude-haiku-5-5"
   },
   "CORN": {
@@ -40,10 +822,68 @@
     "hint": "Tortillas and tamales are often made from this tall grass grown across the Americas.",
     "model": "claude-haiku-5-5"
   },
+  "COS": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "COST": {
+    "status": "approved",
+    "clue": "Price tag figure",
+    "hint": "Shopkeepers set it on every item, and it tells you how much money something is worth.",
+    "model": "claude-haiku-5-5"
+  },
+  "COW": {
+    "status": "approved",
+    "clue": "Dairy animal",
+    "hint": "This animal gives milk, and farmers keep it in fields or barns.",
+    "model": "claude-haiku-5-5"
+  },
+  "COX": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
   "CRAZY": {
     "status": "approved",
     "clue": "Totally unsound",
     "hint": "A plan that seems wildly foolish or reckless could be described as this.",
+    "model": "claude-haiku-5-5"
+  },
+  "CREAM": {
+    "status": "approved",
+    "clue": "Dairy fat layer",
+    "hint": "It rises to the top of fresh milk and can be whipped into topping for desserts.",
+    "model": "claude-haiku-5-5"
+  },
+  "CRIB": {
+    "status": "approved",
+    "clue": "Baby's bed",
+    "hint": "Babies sleep safely in it, with high slatted sides to stop them climbing out.",
+    "model": "claude-haiku-5-5"
+  },
+  "CRIMP": {
+    "status": "approved",
+    "clue": "Pleat or fold",
+    "hint": "Bakers pinch the edge of a pie into this fold using a fork.",
+    "model": "claude-haiku-5-5"
+  },
+  "CROP": {
+    "status": "approved",
+    "clue": "Harvest yield",
+    "hint": "Farmers celebrate a good one after the autumn picking, though bad weather can ruin it.",
+    "model": "claude-haiku-5-5"
+  },
+  "CROSSFIRE": {
+    "status": "approved",
+    "clue": "Two-sided gunfire",
+    "hint": "Ambushing soldiers use it so enemies are hit from two directions at once.",
+    "model": "claude-haiku-5-5"
+  },
+  "CRUCIFY": {
+    "status": "approved",
+    "clue": "Treat cruelly",
+    "hint": "Harsh bosses or bullies can make others suffer, and this is one word for that kind of cruelty.",
     "model": "claude-haiku-5-5"
   },
   "CRUNCH": {
@@ -52,16 +892,98 @@
     "hint": "Biting into a crisp apple or stepping on gravel often makes this noise.",
     "model": "claude-haiku-5-5"
   },
+  "CULT": {
+    "status": "approved",
+    "clue": "Fringe sect",
+    "hint": "Members of this often follow a charismatic leader and may live apart from mainstream society.",
+    "model": "claude-haiku-5-5"
+  },
+  "CUP": {
+    "status": "approved",
+    "clue": "Tea holder",
+    "hint": "People often sip coffee or tea from this handled vessel at breakfast.",
+    "model": "claude-haiku-5-5"
+  },
+  "CURE": {
+    "status": "approved",
+    "clue": "Healing remedy",
+    "hint": "Doctors prescribe it to help patients recover from illness or ease pain quickly.",
+    "model": "claude-haiku-5-5"
+  },
+  "CURLING": {
+    "status": "approved",
+    "clue": "Icy stone sport",
+    "hint": "Players sweep the ice with brooms to guide the heavy stone toward the target.",
+    "model": "claude-haiku-5-5"
+  },
+  "CUT": {
+    "status": "approved",
+    "clue": "Trimmed short",
+    "hint": "A barber uses scissors to give you a fresh one, and it may be shorter than before.",
+    "model": "claude-haiku-5-5"
+  },
+  "CWT": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "DAB": {
+    "status": "approved",
+    "clue": "Light touch",
+    "hint": "Pressing a tissue on a spill is gentle, unlike rubbing it hard.",
+    "model": "claude-haiku-5-5"
+  },
+  "DAMN": {
+    "status": "approved",
+    "clue": "Not worth a jot",
+    "hint": "People say they do not give this at all when they feel indifferent.",
+    "model": "claude-haiku-5-5"
+  },
+  "DAMP": {
+    "status": "approved",
+    "clue": "Somewhat soggy",
+    "hint": "Towels left in a steamy bathroom often feel clammy for hours afterward.",
+    "model": "claude-haiku-5-5"
+  },
+  "DART": {
+    "status": "approved",
+    "clue": "Pointed missile",
+    "hint": "Players aim these thin pointed missiles at a round board covered in numbered sections.",
+    "model": "claude-haiku-5-5"
+  },
+  "DEADENING": {
+    "status": "approved",
+    "clue": "Numbingly dull",
+    "hint": "A lecture that drones on forever can feel like this, leaving you yawning and restless.",
+    "model": "claude-haiku-5-5"
+  },
   "DEADLY": {
     "status": "approved",
     "clue": "Fatal to humans",
     "hint": "Some venomous snakes carry toxins strong enough to stop a heart if untreated.",
     "model": "claude-haiku-5-5"
   },
+  "DEADPAN": {
+    "status": "approved",
+    "clue": "Poker-faced",
+    "hint": "Comedians often use it to tell jokes without smiling or changing their expression at all.",
+    "model": "claude-haiku-5-5"
+  },
+  "DEALING": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Way of behaving' matches WordNet sense 1 (manner of conduct toward others), and the hint about treating people in business or everyday life also fits that sense, though the hint's wording is a bit vague. (clue \"Way of behaving\")",
+    "model": "claude-haiku-5-5"
+  },
   "DEATH": {
     "status": "approved",
     "clue": "End of life",
     "hint": "Doctors and families often talk about it with care, since it is a natural part of every living thing's story.",
+    "model": "claude-haiku-5-5"
+  },
+  "DECAY": {
+    "status": "approved",
+    "clue": "Rotting process",
+    "hint": "Fallen leaves and fruit left outdoors slowly break down through this natural process.",
     "model": "claude-haiku-5-5"
   },
   "DELIVER": {
@@ -76,10 +998,449 @@
     "hint": "Storm clouds can dump this much water so fast that streets flood in minutes.",
     "model": "claude-haiku-5-5"
   },
+  "DEMO": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "DEN": {
+    "status": "approved",
+    "clue": "Animal's cosy lair",
+    "hint": "A fox may rest in this during the day, far from hunters and noise.",
+    "model": "claude-haiku-5-5"
+  },
+  "DERP": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Silly and goofy' and the hint about playful, clumsy, adorably silly behavior match WordNet's sense of DERP as silly or stupid in a cute way, so the clue leads correctly to the answer. (clue \"Silly and goofy\")",
+    "model": "claude-haiku-5-5"
+  },
+  "DESPITE": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "DIACRITIC": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "DIAGRAM": {
+    "status": "approved",
+    "clue": "Technical drawing",
+    "hint": "Instruction manuals often include this kind of drawing to show how the parts fit together.",
+    "model": "claude-haiku-5-5"
+  },
+  "DIE": {
+    "status": "approved",
+    "clue": "Gambling cube",
+    "hint": "Players roll it to move in board games, and its six faces show one to six spots.",
+    "model": "claude-haiku-5-5"
+  },
   "DIG": {
     "status": "approved",
     "clue": "Cutting remark",
     "hint": "A pointed comment aimed at someone to sting, like a verbal jab; a cutting quip can hurt more than a shove.",
+    "model": "claude-haiku-5-5"
+  },
+  "DINAR": {
+    "status": "rejected",
+    "reason": "judge: The dinar is indeed the basic currency of Tunisia, which is divided into 1000 millimes, so the clue and hint are accurate and lead to DINAR. (clue \"Tunisian money\")",
+    "model": "claude-haiku-5-5"
+  },
+  "DIP": {
+    "status": "approved",
+    "clue": "Dent in surface",
+    "hint": "Rain often pools in it on a road, forming a shallow hollow.",
+    "model": "claude-haiku-5-5"
+  },
+  "DIRE": {
+    "status": "approved",
+    "clue": "Grim and hopeless",
+    "hint": "Doctors may describe a patient's situation as this when their chances of recovery are very slim.",
+    "model": "claude-haiku-5-5"
+  },
+  "DISCOVERY": {
+    "status": "approved",
+    "clue": "Fresh find",
+    "hint": "Scientists often celebrate when they make a new find after years of careful searching.",
+    "model": "claude-haiku-5-5"
+  },
+  "DISCUSS": {
+    "status": "approved",
+    "clue": "Debate informally",
+    "hint": "Classmates often batter ideas back and forth over lunch, sharing opinions about a film they all saw.",
+    "model": "claude-haiku-5-5"
+  },
+  "DISGUST": {
+    "status": "approved",
+    "clue": "Strong dislike",
+    "hint": "People often feel this about rotten food, bad smells, or cruel behavior.",
+    "model": "claude-haiku-5-5"
+  },
+  "DISHONEST": {
+    "status": "approved",
+    "clue": "Not truthful",
+    "hint": "A person of this kind often lies, cheats, or tricks others for personal gain.",
+    "model": "claude-haiku-5-5"
+  },
+  "DISMISSAL": {
+    "status": "approved",
+    "clue": "Being fired",
+    "hint": "Workers receive this official notice when their employer ends their job, often in a formal letter or meeting.",
+    "model": "claude-haiku-5-5"
+  },
+  "DISPUTE": {
+    "status": "approved",
+    "clue": "Heated argument",
+    "hint": "Neighbours can fall into this over where a garden fence should really stand.",
+    "model": "claude-haiku-5-5"
+  },
+  "DIT": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "DO": {
+    "status": "approved",
+    "clue": "Carry out",
+    "hint": "Cooking, cleaning and homework are all ways of this.",
+    "model": "claude-haiku-5-5"
+  },
+  "DOG": {
+    "status": "approved",
+    "clue": "Man's best friend",
+    "hint": "People tamed this animal thousands of years ago, and today it comes in hundreds of breeds.",
+    "model": "claude-haiku-5-5"
+  },
+  "DOGMA": {
+    "status": "approved",
+    "clue": "Accepted creed",
+    "hint": "Churches and political parties often expect members to accept it without questioning it.",
+    "model": "claude-haiku-5-5"
+  },
+  "DOLE": {
+    "status": "approved",
+    "clue": "Charity handout",
+    "hint": "Food banks often give out groceries, and it helps families in tough times.",
+    "model": "claude-haiku-5-5"
+  },
+  "DOME": {
+    "status": "approved",
+    "clue": "Covered stadium",
+    "hint": "Many modern sports arenas have a roof over the playing field, like this one in Houston.",
+    "model": "claude-haiku-5-5"
+  },
+  "DON": {
+    "status": "approved",
+    "clue": "Put on, wear",
+    "hint": "Before going out on a cold day, people put this on: a coat, hat, or gloves.",
+    "model": "claude-haiku-5-5"
+  },
+  "DORY": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Small rowing boat' and hint about a flat-bottomed oared craft correctly lead to DORY, which is a small rowboat, matching WordNet sense 1 and the synonym DINGHY. (clue \"Small rowing boat\")",
+    "model": "claude-haiku-5-5"
+  },
+  "DOTE": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "DOUBLES": {
+    "status": "approved",
+    "clue": "Two per side match",
+    "hint": "Each side has two players in this badminton format, with partners covering the whole court together.",
+    "model": "claude-haiku-5-5"
+  },
+  "DOUBTER": {
+    "status": "approved",
+    "clue": "Cynical questioner",
+    "hint": "Such a person questions widely held views before accepting them as true.",
+    "model": "claude-haiku-5-5"
+  },
+  "DRAB": {
+    "status": "approved",
+    "clue": "Lacking sparkle",
+    "hint": "A grey Monday with no sunshine or plans can feel dull and lifeless to many people.",
+    "model": "claude-haiku-5-5"
+  },
+  "DRAG": {
+    "status": "approved",
+    "clue": "Slows progress",
+    "hint": "A heavy backpack or a headwind can act as this, making every step feel harder.",
+    "model": "claude-haiku-5-5"
+  },
+  "DRAW": {
+    "status": "approved",
+    "clue": "Tied score",
+    "hint": "A football match ending 1-1 is one common example of this result.",
+    "model": "claude-haiku-5-5"
+  },
+  "DREAM": {
+    "status": "approved",
+    "clue": "Night visions",
+    "hint": "You often forget this soon after waking up, though some stay with you all day.",
+    "model": "claude-haiku-5-5"
+  },
+  "DRIP": {
+    "status": "approved",
+    "clue": "Falling in drops",
+    "hint": "A leaky tap lets water fall in small bursts into the sink below.",
+    "model": "claude-haiku-5-5"
+  },
+  "DUE": {
+    "status": "approved",
+    "clue": "Owed and payable",
+    "hint": "Bills often carry a deadline, and paying them on time avoids late fees.",
+    "model": "claude-haiku-5-5"
+  },
+  "DULL": {
+    "status": "approved",
+    "clue": "Lacking sparkle",
+    "hint": "A boring lecture can leave everyone yawning and wishing it would end soon.",
+    "model": "claude-haiku-5-5"
+  },
+  "DUO": {
+    "status": "approved",
+    "clue": "Two performers",
+    "hint": "Two singers or musicians often share a stage, like a pair of guitarists playing together.",
+    "model": "claude-haiku-5-5"
+  },
+  "DUSTPAN": {
+    "status": "approved",
+    "clue": "Brush partner",
+    "hint": "People sweep crumbs and dirt into it, then tip the contents into the bin.",
+    "model": "claude-haiku-5-5"
+  },
+  "DYE": {
+    "status": "approved",
+    "clue": "Hair colouring",
+    "hint": "Hairdressers often use it to change the shade of a customer's hair.",
+    "model": "claude-haiku-5-5"
+  },
+  "EAGLE": {
+    "status": "approved",
+    "clue": "Keen-eyed raptor",
+    "hint": "This bird can spot prey from very high up and often rides rising air currents with wings outstretched.",
+    "model": "claude-haiku-5-5"
+  },
+  "EAR": {
+    "status": "approved",
+    "clue": "Hearing organ",
+    "hint": "You have two of them, one on each side of your head, and they help you balance too.",
+    "model": "claude-haiku-5-5"
+  },
+  "EARLDOM": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "EARN": {
+    "status": "approved",
+    "clue": "Make as wages",
+    "hint": "Many people get this by working a job and receiving a regular paycheck.",
+    "model": "claude-haiku-5-5"
+  },
+  "EAT": {
+    "status": "approved",
+    "clue": "Chew and swallow",
+    "hint": "People do this several times a day, usually at mealtimes, to get energy and nutrients.",
+    "model": "claude-haiku-5-5"
+  },
+  "ECHO": {
+    "status": "approved",
+    "clue": "Sound bounced back",
+    "hint": "Shout inside a canyon and you may hear this bounce off the walls back to you.",
+    "model": "claude-haiku-5-5"
+  },
+  "EDIT": {
+    "status": "approved",
+    "clue": "Revise for print",
+    "hint": "Writers often hand their drafts to someone who checks and corrects it before publishing.",
+    "model": "claude-haiku-5-5"
+  },
+  "EDUCATE": {
+    "status": "approved",
+    "clue": "Give schooling to",
+    "hint": "Teachers do this in classrooms, helping children learn reading, maths and science.",
+    "model": "claude-haiku-5-5"
+  },
+  "EEL": {
+    "status": "approved",
+    "clue": "Slimy water snake",
+    "hint": "This fish has smooth, scaleless skin and wriggles through water like a snake.",
+    "model": "claude-haiku-5-5"
+  },
+  "EERIE": {
+    "status": "approved",
+    "clue": "Spooky and strange",
+    "hint": "Abandoned houses at night often feel this way, especially when the wind howls through them.",
+    "model": "claude-haiku-5-5"
+  },
+  "EGG": {
+    "status": "approved",
+    "clue": "Hen's output",
+    "hint": "Bakers crack it into bowls, and it is often boiled or fried for breakfast.",
+    "model": "claude-haiku-5-5"
+  },
+  "EGO": {
+    "status": "approved",
+    "clue": "Inflated pride",
+    "hint": "Someone who brags constantly and thinks they are better than everyone else has a big one.",
+    "model": "claude-haiku-5-5"
+  },
+  "ELABORATE": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Richly detailed' matches WordNet sense 1 of ELABORATE, and the hint about an ornate wedding cake with many sugar flowers and swirls is a true example of something elaborate. (clue \"Richly detailed\")",
+    "model": "claude-haiku-5-5"
+  },
+  "ELAN": {
+    "status": "approved",
+    "clue": "Stylish grace",
+    "hint": "Fashion critics often praise a model who walks with this sort of polished, distinctive style.",
+    "model": "claude-haiku-5-5"
+  },
+  "ELD": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "ELIMINATE": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Wipe out' matches the WordNet sense 'get rid of something' for ELIMINATE, but the hint about pest control firms removing rats and insects is a loosely related example that doesn't clearly point to the answer and is not a verifiable fact about the word. (clue \"Wipe out\")",
+    "model": "claude-haiku-5-5"
+  },
+  "ELM": {
+    "status": "approved",
+    "clue": "Shade tree",
+    "hint": "Many towns once planted these leafy trees along streets to give shade to walkers and drivers.",
+    "model": "claude-haiku-5-5"
+  },
+  "EMANATE": {
+    "status": "approved",
+    "clue": "Flow out from",
+    "hint": "Heat can radiate from a fire, spreading outward so that everyone nearby feels its warmth.",
+    "model": "claude-haiku-5-5"
+  },
+  "EMIT": {
+    "status": "approved",
+    "clue": "Send forth",
+    "hint": "Hot stoves and sunlight constantly do this, releasing heat and light into the room around them.",
+    "model": "claude-haiku-5-5"
+  },
+  "EMOTIONAL": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Driven by feeling' matches WordNet definition 1 (actuated by emotion rather than reason), and the hint about someone crying at movies fits this meaning, so the clue and hint are accurate and lead to EMOTIONAL. (clue \"Driven by feeling\")",
+    "model": "claude-haiku-5-5"
+  },
+  "EMU": {
+    "status": "approved",
+    "clue": "Big Aussie runner",
+    "hint": "This large bird from Australia can sprint fast but cannot fly at all.",
+    "model": "claude-haiku-5-5"
+  },
+  "ENCLOSURE": {
+    "status": "approved",
+    "clue": "Walled-in space",
+    "hint": "A fenced pen where farmers keep sheep or goats is a common example of this.",
+    "model": "claude-haiku-5-5"
+  },
+  "END": {
+    "status": "approved",
+    "clue": "Finish line",
+    "hint": "Stories and films often close with it, so viewers know the tale is over.】",
+    "model": "claude-haiku-5-5"
+  },
+  "ENGRAFT": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "ENSNARE": {
+    "status": "approved",
+    "clue": "Lure into a trap",
+    "hint": "A hunter might set a wire loop along a rabbit's path to catch it.",
+    "model": "claude-haiku-5-5"
+  },
+  "ENTERAL": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "EON": {
+    "status": "approved",
+    "clue": "Ages and ages",
+    "hint": "People use it to describe something that seems to last forever, like waiting for a bus in the rain.",
+    "model": "claude-haiku-5-5"
+  },
+  "EPIC": {
+    "status": "approved",
+    "clue": "Grand and vast",
+    "hint": "A blockbuster movie with huge battles and stunning scenery is often called this.",
+    "model": "claude-haiku-5-5"
+  },
+  "EPISTLE": {
+    "status": "approved",
+    "clue": "Formal letter",
+    "hint": "Long, formal letters were once a common way for writers and officials to share detailed news and opinions.",
+    "model": "claude-haiku-5-5"
+  },
+  "EPOS": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "ERA": {
+    "status": "approved",
+    "clue": "Historic age",
+    "hint": "Historians split Earth's past into chunks like this, such as the Jurassic.",
+    "model": "claude-haiku-5-5"
+  },
+  "ERR": {
+    "status": "approved",
+    "clue": "Make a mistake",
+    "hint": "Everyone does it now and then, even careful people, so it is no shame to admit it.",
+    "model": "claude-haiku-5-5"
+  },
+  "ESCALATOR": {
+    "status": "approved",
+    "clue": "Moving staircase",
+    "hint": "You can ride this moving staircase in shops and train stations instead of climbing the steps yourself.",
+    "model": "claude-haiku-5-5"
+  },
+  "EVE": {
+    "status": "approved",
+    "clue": "The day before",
+    "hint": "Many people attend church on this day before Christmas Day.",
+    "model": "claude-haiku-5-5"
+  },
+  "EVEN": {
+    "status": "approved",
+    "clue": "Divisible by two",
+    "hint": "Numbers like 2, 4, 6 and 8 are all of this kind, ending in 0, 2, 4, 6 or 8.",
+    "model": "claude-haiku-5-5"
+  },
+  "EVIL": {
+    "status": "approved",
+    "clue": "Morally wrong",
+    "hint": "Villains in fairy tales are usually portrayed as this, opposing the heroes who do good.",
+    "model": "claude-haiku-5-5"
+  },
+  "EX": {
+    "status": "approved",
+    "clue": "Former partner",
+    "hint": "Someone you were once married to, but no longer are.",
+    "model": "claude-haiku-5-5"
+  },
+  "EXISTENCE": {
+    "status": "approved",
+    "clue": "The state of being",
+    "hint": "Every living thing and every object has this, from a pebble to a person.",
+    "model": "claude-haiku-5-5"
+  },
+  "EXPLICATE": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
     "model": "claude-haiku-5-5"
   },
   "EXTREME": {
@@ -88,16 +1449,119 @@
     "hint": "Skydivers and roller coaster fans often seek out this kind of thrill, pushing intensity to its limit.",
     "model": "claude-haiku-5-5"
   },
+  "EYE": {
+    "status": "approved",
+    "clue": "Organ of sight",
+    "hint": "You use it to read this sentence, and most people have two of them.",
+    "model": "claude-haiku-5-5"
+  },
+  "FACSIMILE": {
+    "status": "approved",
+    "clue": "Exact copy",
+    "hint": "Photocopies and scanned pages are close to this, reproducing a document exactly as the original looked.",
+    "model": "claude-haiku-5-5"
+  },
+  "FADE": {
+    "status": "approved",
+    "clue": "Gradually vanish",
+    "hint": "Sunlight can make a poster's colours slowly lose their brightness over the years.",
+    "model": "claude-haiku-5-5"
+  },
+  "FAN": {
+    "status": "approved",
+    "clue": "Cooling device",
+    "hint": "Many people switch one on during hot summer nights to feel cooler and more comfortable indoors.",
+    "model": "claude-haiku-5-5"
+  },
+  "FANNY": {
+    "status": "rejected",
+    "reason": "judge: FANNY is a listed WordNet sense (buttocks), but in British English 'fanny' is a common term for buttocks while in American English it means the female genitals, so the clue 'Backside' is accurate for the British sense but the hint and clue point to a meaning that is regionally ambiguous and could mislead family players. (clue \"Backside\")",
+    "model": "claude-haiku-5-5"
+  },
+  "FAR": {
+    "status": "approved",
+    "clue": "Distant",
+    "hint": "The sun lies a long way off, so its light takes minutes to reach us.",
+    "model": "claude-haiku-5-5"
+  },
+  "FAX": {
+    "status": "approved",
+    "clue": "Sent copy machine",
+    "hint": "Offices once sent contracts and signed forms over the phone line with this machine.",
+    "model": "claude-haiku-5-5"
+  },
+  "FEATURE": {
+    "status": "approved",
+    "clue": "Notable trait",
+    "hint": "Shoppers compare phones by checking things like zoom lenses and waterproofing.",
+    "model": "claude-haiku-5-5"
+  },
+  "FEN": {
+    "status": "rejected",
+    "reason": "judge: FEN is a real word meaning low wet grassy marshland, and the clue Marshland and hint about a soggy grassy lowland where land blends into water fit that meaning, though the hint's eastern England detail is a plausible but specific geographic claim (the Fens are indeed in eastern England). (clue \"Marshland\")",
+    "model": "claude-haiku-5-5"
+  },
+  "FEW": {
+    "status": "approved",
+    "clue": "Not many",
+    "hint": "Three or four cookies on a plate would be described with this quantity word.",
+    "model": "claude-haiku-5-5"
+  },
   "FIDDLE": {
     "status": "approved",
     "clue": "Bowed instrument",
     "hint": "Orchestras use this small stringed instrument, also called a violin, and players often tuck it under their chin.",
     "model": "claude-haiku-5-5"
   },
+  "FIDUCIARY": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "FILS": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "FIN": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Car fender spike' and hint about tail-like points above rear fenders match WordNet sense 2 of FIN, a decoration on old automobiles, though the 'shark' comparison is a loose but acceptable description. (clue \"Car fender spike\")",
+    "model": "claude-haiku-5-5"
+  },
   "FINE": {
     "status": "approved",
     "clue": "Satisfactory",
     "hint": "A sunny day with no rain is often described as this, meaning good enough.",
+    "model": "claude-haiku-5-5"
+  },
+  "FIR": {
+    "status": "approved",
+    "clue": "Pale softwood",
+    "hint": "Carpenters often use this pale, light wood to make frames, boards and furniture.",
+    "model": "claude-haiku-5-5"
+  },
+  "FIRE": {
+    "status": "approved",
+    "clue": "Blaze",
+    "hint": "Campers gather around it for warmth and toasted marshmallows on cold nights.",
+    "model": "claude-haiku-5-5"
+  },
+  "FISHING": {
+    "status": "approved",
+    "clue": "Waterside pastime",
+    "hint": "Many people spend weekends at lakes or rivers with a rod, simply to unwind outdoors.",
+    "model": "claude-haiku-5-5"
+  },
+  "FIT": {
+    "status": "approved",
+    "clue": "In good shape",
+    "hint": "Athletes train hard so their bodies stay in top condition.",
+    "model": "claude-haiku-5-5"
+  },
+  "FLEDGLING": {
+    "status": "approved",
+    "clue": "Inexperienced",
+    "hint": "A new employee still learning the job is often described as green and unproven.",
     "model": "claude-haiku-5-5"
   },
   "FLEECE": {
@@ -112,10 +1576,136 @@
     "hint": "Water pouring steadily from a tap is a good example of it.",
     "model": "claude-haiku-5-5"
   },
+  "FOB": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "FOE": {
+    "status": "approved",
+    "clue": "Bitter rival",
+    "hint": "A rival who opposes you in battle or in a personal feud can be described with this word.",
+    "model": "claude-haiku-5-5"
+  },
   "FOIL": {
     "status": "approved",
     "clue": "Thin metal sheet",
     "hint": "Cooks wrap leftovers in it, made by rolling aluminium very thin.",
+    "model": "claude-haiku-5-5"
+  },
+  "FOODSTUFF": {
+    "status": "approved",
+    "clue": "Something to eat",
+    "hint": "Bread, rice and vegetables are all this kind of thing that people eat every day.",
+    "model": "claude-haiku-5-5"
+  },
+  "FORM": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Kind or sort' matches FORM's sense of a category or type, and the hint about shapes that objects can take is a true statement that relates to the 'form' meaning of shape or structure, though it points more toward the perceptual-structure sense than the category sense. (clue \"Kind or sort\")",
+    "model": "claude-haiku-5-5"
+  },
+  "FORT": {
+    "status": "approved",
+    "clue": "Army outpost",
+    "hint": "Cowboy films often show settlers guarding a wooden building against attackers, with soldiers stationed inside it.",
+    "model": "claude-haiku-5-5"
+  },
+  "FOUL": {
+    "status": "approved",
+    "clue": "Revolting",
+    "hint": "Many people think rotting garbage is this, and they turn away from it.",
+    "model": "claude-haiku-5-5"
+  },
+  "FRET": {
+    "status": "approved",
+    "clue": "Worry or stew",
+    "hint": "Many students lose sleep over exams, and this anxious worrying can feel really draining.",
+    "model": "claude-haiku-5-5"
+  },
+  "FRINGED": {
+    "status": "approved",
+    "clue": "With tassels",
+    "hint": "Lampshades and shawls often have hanging threads or strips along their edges for decoration.",
+    "model": "claude-haiku-5-5"
+  },
+  "FRONT": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Leading edge' matches the forward-side meaning of FRONT, and the hint about the house facing the street is a true description of a building's front, so the clue and hint are accurate and lead to the answer. (clue \"Leading edge\")",
+    "model": "claude-haiku-5-5"
+  },
+  "FUR": {
+    "status": "approved",
+    "clue": "Animal's coat",
+    "hint": "Cats, seals and weasels all have a dense coat of this soft, silky hair.",
+    "model": "claude-haiku-5-5"
+  },
+  "FUSTY": {
+    "status": "approved",
+    "clue": "Old-fashioned",
+    "hint": "A dusty library or an outdated office might be described as this, smelling of age and stuck in the past.",
+    "model": "claude-haiku-5-5"
+  },
+  "GAGA": {
+    "status": "approved",
+    "clue": "Wild about",
+    "hint": "Fans can be this over a favourite band, showing total devotion.",
+    "model": "claude-haiku-5-5"
+  },
+  "GAPE": {
+    "status": "approved",
+    "clue": "Stare in wonder",
+    "hint": "People do this when watching a magic trick or a huge rollercoaster drop.",
+    "model": "claude-haiku-5-5"
+  },
+  "GAS": {
+    "status": "approved",
+    "clue": "Car fuel",
+    "hint": "Drivers fill their car's tank with it at the petrol station.",
+    "model": "claude-haiku-5-5"
+  },
+  "GEE": {
+    "status": "rejected",
+    "reason": "judge: GEE is a real command meaning to turn right for a horse, and the clue and hint both describe that meaning accurately without naming the answer. (clue \"Turn right, horse\")",
+    "model": "claude-haiku-5-5"
+  },
+  "GEL": {
+    "status": "approved",
+    "clue": "Jelly-like goo",
+    "hint": "Jello and aloe vera are familiar examples of this wobbly, semi-solid substance.",
+    "model": "claude-haiku-5-5"
+  },
+  "GET": {
+    "status": "approved",
+    "clue": "Come into having",
+    "hint": "Kids often hope to receive presents on their birthday, and people buy them with money.",
+    "model": "claude-haiku-5-5"
+  },
+  "GIG": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Fish spear' and hint describing a barbed spear for catching fish match WordNet sense 2 (fizgig/gig), a valid 3-letter answer GIG, though the hint's 'barbed' fits the sense and is accurate. (clue \"Fish spear\")",
+    "model": "claude-haiku-5-5"
+  },
+  "GIN": {
+    "status": "approved",
+    "clue": "Juniper liquor",
+    "hint": "This clear spirit gets its flavor mainly from juniper berries.",
+    "model": "claude-haiku-5-5"
+  },
+  "GLEAM": {
+    "status": "approved",
+    "clue": "Shimmering light",
+    "hint": "Polished shoes often show a bright spot of this when light hits them.",
+    "model": "claude-haiku-5-5"
+  },
+  "GO": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Shift at work' and hint about nurses handing over to the next team describe a work period, which is a valid meaning of GO's synonym TOUR/SPELL, but the answer GO itself is not a word meaning shift; the clue does not lead to GO as the answer. (clue \"Shift at work\")",
+    "model": "claude-haiku-5-5"
+  },
+  "GOD": {
+    "status": "approved",
+    "clue": "Supreme deity",
+    "hint": "Many religions teach that this being created the universe and watches over people.",
     "model": "claude-haiku-5-5"
   },
   "GOOD": {
@@ -124,16 +1714,391 @@
     "hint": "Helping others without expecting anything back is a sign of this.",
     "model": "claude-haiku-5-5"
   },
+  "GORE": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Coagulated blood' matches WordNet definition 1 for GORE, and the hint accurately describes blood from a cut thickening into a clot, so the clue leads correctly to the answer. (clue \"Coagulated blood\")",
+    "model": "claude-haiku-5-5"
+  },
+  "GRAB": {
+    "status": "approved",
+    "clue": "Seize quickly",
+    "hint": "Toddlers often take hold of a stair railing to keep their balance while climbing.",
+    "model": "claude-haiku-5-5"
+  },
+  "GRIN": {
+    "status": "approved",
+    "clue": "Happy mouth curve",
+    "hint": "People often show this when they are happy or something makes them laugh.",
+    "model": "claude-haiku-5-5"
+  },
+  "HAG": {
+    "status": "approved",
+    "clue": "Ugly old witch",
+    "hint": "Fairy tale villains often play this ugly, spell-casting old woman who lives deep in the woods.",
+    "model": "claude-haiku-5-5"
+  },
+  "HALER": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "HAM": {
+    "status": "approved",
+    "clue": "Smoked pork cut",
+    "hint": "Often served in sandwiches or at Christmas dinner, this salty meat comes from a pig's thigh.",
+    "model": "claude-haiku-5-5"
+  },
+  "HANDS": {
+    "status": "approved",
+    "clue": "Workers on deck",
+    "hint": "A factory manager counts on it to keep the production line running.",
+    "model": "claude-haiku-5-5"
+  },
+  "HARSH": {
+    "status": "approved",
+    "clue": "Severely stern",
+    "hint": "Drill sergeants often use this tone, barking orders and rarely cracking a smile.",
+    "model": "claude-haiku-5-5"
+  },
+  "HAT": {
+    "status": "approved",
+    "clue": "Headwear",
+    "hint": "Many people wear one in the sun or the rain to keep their head covered and dry.",
+    "model": "claude-haiku-5-5"
+  },
+  "HAY": {
+    "status": "approved",
+    "clue": "Cured grass feed",
+    "hint": "Farmers cut grass, dry it in the sun, and feed it to cows and horses in winter.",
+    "model": "claude-haiku-5-5"
+  },
   "HELP": {
     "status": "approved",
     "clue": "Aid given",
     "hint": "Lending a friend a hand with tricky homework is a kind example of it.",
     "model": "claude-haiku-5-5"
   },
+  "HEM": {
+    "status": "approved",
+    "clue": "Cloth edge",
+    "hint": "Tailors fold this edge under and sew it down so fabric does not fray.",
+    "model": "claude-haiku-5-5"
+  },
+  "HEN": {
+    "status": "approved",
+    "clue": "Farmyard layer",
+    "hint": "Farmers often keep several of these birds in a coop for their eggs.",
+    "model": "claude-haiku-5-5"
+  },
+  "HERE": {
+    "status": "approved",
+    "clue": "Current location",
+    "hint": "Someone standing on a spot and saying this is pointing to the place they are in right now.",
+    "model": "claude-haiku-5-5"
+  },
+  "HEX": {
+    "status": "approved",
+    "clue": "Bad luck charm",
+    "hint": "People sometimes say a jinx or curse like this brings misfortune to whoever receives it.",
+    "model": "claude-haiku-5-5"
+  },
+  "HIP": {
+    "status": "approved",
+    "clue": "Joint above thighs",
+    "hint": "It sits between your waist and thighs, and it helps you walk and bend.",
+    "model": "claude-haiku-5-5"
+  },
+  "HIT": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Strike with force' and the hint about punches, taps, and balls bouncing off walls all describe the act of contacting one thing with another, which fits HIT, though a tap is not really forceful, making the hint slightly loose. (clue \"Strike with force\")",
+    "model": "claude-haiku-5-5"
+  },
+  "HOARINESS": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "HONE": {
+    "status": "approved",
+    "clue": "Sharpen or perfect",
+    "hint": "Knife users often run a blade across it to make the edge sharper again.",
+    "model": "claude-haiku-5-5"
+  },
+  "HOSE": {
+    "status": "approved",
+    "clue": "Garden pipe",
+    "hint": "Gardeners use it to water lawns and flowers, and firefighters use it to spray water on fires.",
+    "model": "claude-haiku-5-5"
+  },
+  "HOSTESS": {
+    "status": "approved",
+    "clue": "Party welcomer",
+    "hint": "She greets guests and makes sure everyone feels at home at a dinner or party.",
+    "model": "claude-haiku-5-5"
+  },
+  "HOUR": {
+    "status": "approved",
+    "clue": "Sixty minutes",
+    "hint": "There are twenty-four of them in a day, and a clock face shows them with its short hand.",
+    "model": "claude-haiku-5-5"
+  },
+  "HUE": {
+    "status": "approved",
+    "clue": "Tint of colour",
+    "hint": "Red, blue and green are examples of this, each with countless variations in brightness.",
+    "model": "claude-haiku-5-5"
+  },
+  "HUM": {
+    "status": "approved",
+    "clue": "Buzzing sound",
+    "hint": "Bees and fridges both make this low continuous sound that people often notice only when it stops.",
+    "model": "claude-haiku-5-5"
+  },
+  "ICE": {
+    "status": "approved",
+    "clue": "Frozen water",
+    "hint": "Cubes in your drink started as liquid, then turned hard when they got very cold.",
+    "model": "claude-haiku-5-5"
+  },
+  "ICON": {
+    "status": "approved",
+    "clue": "App picture",
+    "hint": "Tapping a small picture on your phone's screen to open an app is a common example of it.",
+    "model": "claude-haiku-5-5"
+  },
+  "ICY": {
+    "status": "approved",
+    "clue": "Freezing cold",
+    "hint": "A winter pond can turn this after a long night of frost.",
+    "model": "claude-haiku-5-5"
+  },
+  "IDEA": {
+    "status": "approved",
+    "clue": "Brainwave",
+    "hint": "A sudden flash of this can make someone shout Eureka, as Archimedes reportedly did.",
+    "model": "claude-haiku-5-5"
+  },
+  "IDIOTIC": {
+    "status": "approved",
+    "clue": "Laughably foolish",
+    "hint": "A plan so silly that everyone laughs at it could be called this.",
+    "model": "claude-haiku-5-5"
+  },
+  "IDYL": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "ILL": {
+    "status": "approved",
+    "clue": "Not well",
+    "hint": "Doctors often tell you to rest and stay home when it strikes you.",
+    "model": "claude-haiku-5-5"
+  },
+  "IMP": {
+    "status": "approved",
+    "clue": "Mischievous fairy",
+    "hint": "In folklore, it is a small, playful spirit that loves causing mischief for people.",
+    "model": "claude-haiku-5-5"
+  },
+  "IN": {
+    "status": "approved",
+    "clue": "Trendy right now",
+    "hint": "Popular clothes and music can be described as it when they are the latest craze.",
+    "model": "claude-haiku-5-5"
+  },
+  "INANIMATE": {
+    "status": "approved",
+    "clue": "Lacking life",
+    "hint": "A rock or a chair is not alive, so it never breathes or grows.",
+    "model": "claude-haiku-5-5"
+  },
+  "INDICATOR": {
+    "status": "approved",
+    "clue": "Gauge or dial",
+    "hint": "A fuel gauge on a car dashboard is one example, showing how the system is running.",
+    "model": "claude-haiku-5-5"
+  },
+  "INK": {
+    "status": "approved",
+    "clue": "Printer fluid",
+    "hint": "Pens and printers both rely on this liquid to put marks on paper.",
+    "model": "claude-haiku-5-5"
+  },
+  "INSOLUBLE": {
+    "status": "approved",
+    "clue": "Won't dissolve",
+    "hint": "Sand stays solid when stirred into water, unlike sugar, which vanishes.",
+    "model": "claude-haiku-5-5"
+  },
+  "INSTAL": {
+    "status": "rejected",
+    "reason": "judge: The answer INSTAL is a misspelling of INSTALL and has 7 letters, not 6, so the answer field is wrong even though the clue and hint correctly describe installing software. (clue \"Set up for use\")",
+    "model": "claude-haiku-5-5"
+  },
+  "INTENSE": {
+    "status": "approved",
+    "clue": "Very strong",
+    "hint": "A fierce storm or a burning fire can both be described as this.",
+    "model": "claude-haiku-5-5"
+  },
   "INVITE": {
     "status": "approved",
     "clue": "Ask over",
     "hint": "Hosts send these to guests before a party, often on cards or by message.",
+    "model": "claude-haiku-5-5"
+  },
+  "IRE": {
+    "status": "approved",
+    "clue": "Fury or anger",
+    "hint": "A driver might feel this after being cut off in heavy traffic.",
+    "model": "claude-haiku-5-5"
+  },
+  "IRIS": {
+    "status": "approved",
+    "clue": "Garden bloom",
+    "hint": "Its three petals often hang down, and its sword-like leaves grow in tall clumps.",
+    "model": "claude-haiku-5-5"
+  },
+  "ISOLATE": {
+    "status": "approved",
+    "clue": "Keep apart",
+    "hint": "Hospitals separate contagious patients from others to stop germs spreading, a way of doing this.",
+    "model": "claude-haiku-5-5"
+  },
+  "KEN": {
+    "status": "rejected",
+    "reason": "judge: KEN is a real word meaning range of knowledge or understanding, matching WordNet sense 1, but the clue 'Range of knowledge' and hint about grasping topics point to that sense, so the clue is accurate and consistent; however the answer KEN is a common word meaning sight/understanding and the clue does not contain it. (clue \"Range of knowledge\")",
+    "model": "claude-haiku-5-5"
+  },
+  "KIT": {
+    "status": "approved",
+    "clue": "Gear set",
+    "hint": "A first aid pack or a sewing box is a handy example of this.",
+    "model": "claude-haiku-5-5"
+  },
+  "LAG": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Time gap' fits WordNet sense 2 of LAG, and the hint about delayed on-screen response describes the gaming meaning of lag, which is a different sense from 'time gap' but both relate to delay. (clue \"Time gap\")",
+    "model": "claude-haiku-5-5"
+  },
+  "LANE": {
+    "status": "approved",
+    "clue": "Country road",
+    "hint": "Many rural roads are so narrow that hedges brush against passing cars.",
+    "model": "claude-haiku-5-5"
+  },
+  "LANGOUSTE": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "LAX": {
+    "status": "approved",
+    "clue": "Not strict",
+    "hint": "A parent who is easygoing about bedtime rules might let kids stay up late.",
+    "model": "claude-haiku-5-5"
+  },
+  "LEA": {
+    "status": "rejected",
+    "reason": "judge: LEA is a valid synonym for a grassy grazing field (sense 2 in WordNet), and the clue 'Grazing field' and hint about livestock grazing on grassy fields accurately describe it. (clue \"Grazing field\")",
+    "model": "claude-haiku-5-5"
+  },
+  "LEAP": {
+    "status": "approved",
+    "clue": "Bound upwards",
+    "hint": "Frogs and athletes both use a quick burst of energy to cover distance in one go.",
+    "model": "claude-haiku-5-5"
+  },
+  "LEE": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "LEG": {
+    "status": "approved",
+    "clue": "Runner's limb",
+    "hint": "People use these for walking, running, and kicking a ball around.",
+    "model": "claude-haiku-5-5"
+  },
+  "LEND": {
+    "status": "approved",
+    "clue": "Loan out",
+    "hint": "Libraries allow members to take books home and bring them back later.",
+    "model": "claude-haiku-5-5"
+  },
+  "LENS": {
+    "status": "approved",
+    "clue": "Camera part",
+    "hint": "Glasses and cameras both use this curved piece of glass or plastic to bend light.",
+    "model": "claude-haiku-5-5"
+  },
+  "LET": {
+    "status": "approved",
+    "clue": "Permit",
+    "hint": "Teachers sometimes allow students to leave class early when they have an appointment.",
+    "model": "claude-haiku-5-5"
+  },
+  "LEU": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "LIBEL": {
+    "status": "approved",
+    "clue": "Printed slander",
+    "hint": "A false published story that damages a real person's reputation can be grounds for a lawsuit.",
+    "model": "claude-haiku-5-5"
+  },
+  "LIE": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Untruth' and the hint about telling a fib both correctly point to LIE in its most common sense as a false statement, which is a true and widely known meaning. (clue \"Untruth\")",
+    "model": "claude-haiku-5-5"
+  },
+  "LIEGE": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "LIEN": {
+    "status": "approved",
+    "clue": "Claim on property",
+    "hint": "A lender may hold this over a car until the loan is repaid in full.",
+    "model": "claude-haiku-5-5"
+  },
+  "LILT": {
+    "status": "approved",
+    "clue": "Jaunty rhythm",
+    "hint": "Waltzes and folk dances often have a bouncy rhythm that feels like a skipping step.",
+    "model": "claude-haiku-5-5"
+  },
+  "LIRA": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "LIT": {
+    "status": "approved",
+    "clue": "Shining at night",
+    "hint": "A room is this when its lamps are switched on after dark.",
+    "model": "claude-haiku-5-5"
+  },
+  "LIVE": {
+    "status": "approved",
+    "clue": "Not dead",
+    "hint": "Plants, animals and people have this quality until they die.",
+    "model": "claude-haiku-5-5"
+  },
+  "LOAN": {
+    "status": "approved",
+    "clue": "Money lent out",
+    "hint": "Banks often charge interest on it, so you repay more than you originally received.",
+    "model": "claude-haiku-5-5"
+  },
+  "LOB": {
+    "status": "approved",
+    "clue": "High tennis shot",
+    "hint": "Players use it to send the ball sailing over a rival who has rushed the net.",
     "model": "claude-haiku-5-5"
   },
   "LOCK": {
@@ -148,10 +2113,326 @@
     "hint": "Many houses use this space for storage, often reached by a ladder or pull-down stairs.",
     "model": "claude-haiku-5-5"
   },
+  "LOG": {
+    "status": "approved",
+    "clue": "Tree trunk piece",
+    "hint": "Fireplaces burn this, and it often comes from a tree that has been felled and trimmed of branches.",
+    "model": "claude-haiku-5-5"
+  },
+  "LOGE": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "LOOM": {
+    "status": "approved",
+    "clue": "Weaving machine",
+    "hint": "Weavers use this machine to turn yarn into cloth, often with threads running across and along it.",
+    "model": "claude-haiku-5-5"
+  },
+  "LOOP": {
+    "status": "approved",
+    "clue": "Closed curve",
+    "hint": "Roller coasters often send riders through a twisty one in mid-air.",
+    "model": "claude-haiku-5-5"
+  },
+  "LOOSENING": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Making less tight' and hint about untying knots or easing bolts correctly describe loosening, matching WordNet definition 2 (making something less tight). (clue \"Making less tight\")",
+    "model": "claude-haiku-5-5"
+  },
+  "LOOT": {
+    "status": "approved",
+    "clue": "Stolen goods",
+    "hint": "Pirates and burglars both want this, taken by force or theft from its owners.",
+    "model": "claude-haiku-5-5"
+  },
+  "LOP": {
+    "status": "approved",
+    "clue": "Cut off",
+    "hint": "Gardeners do this to dead limbs so trees stay healthy and neat.",
+    "model": "claude-haiku-5-5"
+  },
+  "LOPE": {
+    "status": "approved",
+    "clue": "Slow running pace",
+    "hint": "Horses often fall into it on long, easy trail rides, moving at an unhurried speed.",
+    "model": "claude-haiku-5-5"
+  },
+  "LOT": {
+    "status": "approved",
+    "clue": "Heaps of",
+    "hint": "Crowds of shoppers can fill a store when there is a sale on, and a big bunch of them arrive at once.",
+    "model": "claude-haiku-5-5"
+  },
+  "LOTS": {
+    "status": "approved",
+    "clue": "Heaps",
+    "hint": "Shoppers often return home with heaps of bags after a busy day out.",
+    "model": "claude-haiku-5-5"
+  },
+  "LOW": {
+    "status": "approved",
+    "clue": "Near the ground",
+    "hint": "Ground-floor flats sit close to the earth, with little height above it.",
+    "model": "claude-haiku-5-5"
+  },
+  "LUG": {
+    "status": "approved",
+    "clue": "Handle or ear part",
+    "hint": "A mug has one, and it lets you lift the cup without burning your fingers.",
+    "model": "claude-haiku-5-5"
+  },
+  "LUNETTE": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "MACRO": {
+    "status": "approved",
+    "clue": "Vast in scope",
+    "hint": "Astronomers describe galaxies as enormous, spanning distances so huge they are hard to imagine.",
+    "model": "claude-haiku-5-5"
+  },
+  "MAIN": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Most important' directly matches the primary WordNet sense of MAIN, and the hint refers to the main course, a true and common usage that leads to the answer. (clue \"Most important\")",
+    "model": "claude-haiku-5-5"
+  },
+  "MAN": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Adult male' matches WordNet sense 1 of MAN, and the hint correctly says a grown boy becomes a man, the counterpart of a woman. (clue \"Adult male\")",
+    "model": "claude-haiku-5-5"
+  },
+  "MANE": {
+    "status": "approved",
+    "clue": "Lion's neck hair",
+    "hint": "Lions and horses have it on their necks, and grooms often braid it for shows.",
+    "model": "claude-haiku-5-5"
+  },
+  "MAP": {
+    "status": "approved",
+    "clue": "Road guide",
+    "hint": "Travelers unfold this paper or screen to find their way to places they want to reach.",
+    "model": "claude-haiku-5-5"
+  },
+  "MAPLE": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Syrup tree wood' and hint about hard close-grained wood used for furniture and flooring both correctly point to maple wood, matching WordNet definition 1; the sugar maple is the syrup-producing tree, so the facts are true. (clue \"Syrup tree wood\")",
+    "model": "claude-haiku-5-5"
+  },
+  "MAPPING": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Charting territory' and hint about cartographers drawing maps fit the WordNet sense 'the process of making maps' for MAPPING, which is accurate and matches the answer. (clue \"Charting territory\")",
+    "model": "claude-haiku-5-5"
+  },
+  "MASS": {
+    "status": "approved",
+    "clue": "Weight measure",
+    "hint": "Physicists measure it in kilograms, and it stays the same wherever you travel in space.",
+    "model": "claude-haiku-5-5"
+  },
+  "MAT": {
+    "status": "approved",
+    "clue": "Doormat or rug",
+    "hint": "You might wipe your shoes on it before stepping onto a carpeted floor.",
+    "model": "claude-haiku-5-5"
+  },
+  "MAXI": {
+    "status": "approved",
+    "clue": "Long skirt",
+    "hint": "It reaches well below the knees, often in flowing fabric with bright printed patterns.",
+    "model": "claude-haiku-5-5"
+  },
+  "MEEK": {
+    "status": "approved",
+    "clue": "Mild and humble",
+    "hint": "A person who avoids boasting and speaks softly is often described with this quality.",
+    "model": "claude-haiku-5-5"
+  },
+  "MEET": {
+    "status": "approved",
+    "clue": "Come together",
+    "hint": "Friends often arrange to gather at a café to chat and catch up over coffee.",
+    "model": "claude-haiku-5-5"
+  },
+  "MESH": {
+    "status": "approved",
+    "clue": "Interlock neatly",
+    "hint": "Gears work smoothly because their teeth fit into each other's gaps.",
+    "model": "claude-haiku-5-5"
+  },
   "MESS": {
     "status": "approved",
     "clue": "Untidy jumble",
     "hint": "A bedroom full of dirty clothes and toys is often described as this.",
+    "model": "claude-haiku-5-5"
+  },
+  "MEW": {
+    "status": "approved",
+    "clue": "Cat's call",
+    "hint": "A cat makes this sound when it wants food or attention from its owner.",
+    "model": "claude-haiku-5-5"
+  },
+  "MIASMIC": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "MILITIA": {
+    "status": "approved",
+    "clue": "Citizen fighters",
+    "hint": "Such volunteers train for combat on weekends but are not part of the regular army.",
+    "model": "claude-haiku-5-5"
+  },
+  "MIND": {
+    "status": "approved",
+    "clue": "Seat of thought",
+    "hint": "Thinking, feeling and remembering all happen inside this, within your head.",
+    "model": "claude-haiku-5-5"
+  },
+  "MIST": {
+    "status": "approved",
+    "clue": "Thin fog",
+    "hint": "Over lakes and fields at dawn, it often thins out as the sun warms the air.",
+    "model": "claude-haiku-5-5"
+  },
+  "MITT": {
+    "status": "approved",
+    "clue": "Fielder's glove",
+    "hint": "Catchers and first basemen often wear this padded glove, which has no separate fingers except the thumb.",
+    "model": "claude-haiku-5-5"
+  },
+  "MIX": {
+    "status": "approved",
+    "clue": "Ready dry blend",
+    "hint": "Bakers often buy a packet of ready-made dry powder to make pancakes quickly.",
+    "model": "claude-haiku-5-5"
+  },
+  "MOAN": {
+    "status": "approved",
+    "clue": "Groan of pain",
+    "hint": "When people hurt or feel unhappy, this low, drawn-out sound often escapes them.",
+    "model": "claude-haiku-5-5"
+  },
+  "MOB": {
+    "status": "approved",
+    "clue": "Unruly throng",
+    "hint": "Fans may surge together in an unruly group when a famous band takes the stage.",
+    "model": "claude-haiku-5-5"
+  },
+  "MOD": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "MODEL": {
+    "status": "approved",
+    "clue": "Simulated design",
+    "hint": "Engineers build a small scale version of a plane to test how it flies.",
+    "model": "claude-haiku-5-5"
+  },
+  "MONAD": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "MONEY": {
+    "status": "approved",
+    "clue": "Cash for goods",
+    "hint": "You can spend it at shops, and coins and notes are both forms of it.",
+    "model": "claude-haiku-5-5"
+  },
+  "MOO": {
+    "status": "approved",
+    "clue": "Cow's sound",
+    "hint": "Farm cows make this deep, long sound when they want food or are calling their calves.",
+    "model": "claude-haiku-5-5"
+  },
+  "MOON": {
+    "status": "approved",
+    "clue": "Night sky lamp",
+    "hint": "It shines at night by reflecting sunlight, and it changes shape across about four weeks.",
+    "model": "claude-haiku-5-5"
+  },
+  "MOP": {
+    "status": "approved",
+    "clue": "Floor cleaner",
+    "hint": "This has a long handle and an absorbent head for wiping floors.",
+    "model": "claude-haiku-5-5"
+  },
+  "MORAL": {
+    "status": "approved",
+    "clue": "Story's lesson",
+    "hint": "Fables often end by spelling out this, a lesson about how to behave.",
+    "model": "claude-haiku-5-5"
+  },
+  "MOW": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Cut grass' and hint about gardeners using a machine to trim lawns accurately describe mowing, which leads to MOW, a meaning most adults know. (clue \"Cut grass\")",
+    "model": "claude-haiku-5-5"
+  },
+  "MPH": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "MUDDINESS": {
+    "status": "approved",
+    "clue": "Soggy ground state",
+    "hint": "Walking boots often get caked in it after heavy rain on a footpath.",
+    "model": "claude-haiku-5-5"
+  },
+  "MUG": {
+    "status": "approved",
+    "clue": "Cup for coffee",
+    "hint": "You might drink tea or cocoa from this handled vessel, often one with a wide opening.",
+    "model": "claude-haiku-5-5"
+  },
+  "NAG": {
+    "status": "approved",
+    "clue": "Fault-finding pest",
+    "hint": "Someone who keeps pointing out faults, like a parent repeatedly reminding a child to tidy up.",
+    "model": "claude-haiku-5-5"
+  },
+  "NAIL": {
+    "status": "approved",
+    "clue": "Hammered fastener",
+    "hint": "Carpenters drive it into wood with a hammer to join pieces together firmly.",
+    "model": "claude-haiku-5-5"
+  },
+  "NAN": {
+    "status": "approved",
+    "clue": "Grandma",
+    "hint": "Many people call their grandmother this as a friendly, affectionate name.",
+    "model": "claude-haiku-5-5"
+  },
+  "NAP": {
+    "status": "approved",
+    "clue": "Short sleep",
+    "hint": "Many people take a brief afternoon one to recharge, especially on lazy weekends or after lunch.",
+    "model": "claude-haiku-5-5"
+  },
+  "NARK": {
+    "status": "approved",
+    "clue": "Police informer",
+    "hint": "Someone who secretly feeds police details about crooks, often for cash.",
+    "model": "claude-haiku-5-5"
+  },
+  "NAY": {
+    "status": "rejected",
+    "reason": "judge: NAY is the standard opposite of YEA, and the hint correctly describes voters saying nay to oppose a motion, so the clue and hint are accurate and lead to the answer. (clue \"Opposite of yea\")",
+    "model": "claude-haiku-5-5"
+  },
+  "NEB": {
+    "status": "approved",
+    "clue": "Bird's mouth",
+    "hint": "Birds use this hard, pointed part to pick up food, preen feathers, and build nests.",
+    "model": "claude-haiku-5-5"
+  },
+  "NEEDINESS": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Clingy behaviour' and hint about a needy person wanting reassurance match WordNet sense 2 (needing attention and affection to a marked degree), which is accurate for NEEDINESS. (clue \"Clingy behaviour\")",
     "model": "claude-haiku-5-5"
   },
   "NEGLECT": {
@@ -160,16 +2441,323 @@
     "hint": "Plants can wilt and houses can decay when they are given too little attention and upkeep.",
     "model": "claude-haiku-5-5"
   },
+  "NEGOTIATE": {
+    "status": "approved",
+    "clue": "Bargain over terms",
+    "hint": "Buyers and sellers often haggle before agreeing on a price for a deal.",
+    "model": "claude-haiku-5-5"
+  },
+  "NEOLOGISM": {
+    "status": "approved",
+    "clue": "New invented word",
+    "hint": "Words like selfie or emoji were once new terms that caught on widely.",
+    "model": "claude-haiku-5-5"
+  },
+  "NET": {
+    "status": "approved",
+    "clue": "After deductions",
+    "hint": "Your pay after tax and other cuts is what lands in your bank account.",
+    "model": "claude-haiku-5-5"
+  },
+  "NEUROLOGY": {
+    "status": "approved",
+    "clue": "Nerve medicine",
+    "hint": "Doctors who practise this field treat disorders of the brain, spinal cord and nerves.",
+    "model": "claude-haiku-5-5"
+  },
+  "NEW": {
+    "status": "approved",
+    "clue": "Just made",
+    "hint": "A phone fresh from the factory has just come into being, so it is this, never used.",
+    "model": "claude-haiku-5-5"
+  },
+  "NEWEL": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "NIB": {
+    "status": "approved",
+    "clue": "Pen point",
+    "hint": "The metal tip that touches the paper when you write with a fountain pen.",
+    "model": "claude-haiku-5-5"
+  },
+  "NICE": {
+    "status": "approved",
+    "clue": "Pleasing to see",
+    "hint": "A sunny day with a warm breeze is often described as lovely and enjoyable.",
+    "model": "claude-haiku-5-5"
+  },
+  "NIGH": {
+    "status": "approved",
+    "clue": "Close in time",
+    "hint": "Bedtime feels close when the sun sets and the clock nears ten at the end of the day.",
+    "model": "claude-haiku-5-5"
+  },
+  "NINE": {
+    "status": "approved",
+    "clue": "Eight plus one",
+    "hint": "Cats are traditionally said to have many lives, and a baseball team fields this many players.",
+    "model": "claude-haiku-5-5"
+  },
+  "NIP": {
+    "status": "approved",
+    "clue": "Small tot of booze",
+    "hint": "Bartenders often pour it into a tiny glass, and people sometimes knock it back in one gulp.",
+    "model": "claude-haiku-5-5"
+  },
+  "NO": {
+    "status": "approved",
+    "clue": "A negative",
+    "hint": "People say it to refuse something, and it is the opposite of yes.",
+    "model": "claude-haiku-5-5"
+  },
+  "NOD": {
+    "status": "approved",
+    "clue": "Sign of assent",
+    "hint": "People often use it to say yes without speaking, like a quick bob of the head.",
+    "model": "claude-haiku-5-5"
+  },
+  "NODULAR": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "NONE": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Not a single one' and the hint correctly describe the pronoun meaning of NONE, which is a true and common usage leading to the answer. (clue \"Not a single one\")",
+    "model": "claude-haiku-5-5"
+  },
+  "NORM": {
+    "status": "approved",
+    "clue": "Usual standard",
+    "hint": "Most people's daily habits follow what is considered typical in their community or country.",
+    "model": "claude-haiku-5-5"
+  },
+  "NOTE": {
+    "status": "approved",
+    "clue": "Short record",
+    "hint": "Students jot down key points on paper so they can remember them later.",
+    "model": "claude-haiku-5-5"
+  },
+  "NOUN": {
+    "status": "rejected",
+    "reason": "judge: The answer NOUN is the part of speech for words like dog, London and happiness, and the clue 'Thing you can name' describes a noun, so the clue and hint are accurate and lead to the answer. (clue \"Thing you can name\")",
+    "model": "claude-haiku-5-5"
+  },
+  "NOW": {
+    "status": "approved",
+    "clue": "At this moment",
+    "hint": "Right this second is the only time you can ever be in, and it is always moving on.",
+    "model": "claude-haiku-5-5"
+  },
+  "NUB": {
+    "status": "approved",
+    "clue": "Core of the matter",
+    "hint": "Everything else in an argument depends on this most essential point.",
+    "model": "claude-haiku-5-5"
+  },
+  "NUN": {
+    "status": "approved",
+    "clue": "Convent sister",
+    "hint": "Many of them live in convents and take vows of devotion to their faith.",
+    "model": "claude-haiku-5-5"
+  },
+  "OBI": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "OCELLUS": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "ODOR": {
+    "status": "approved",
+    "clue": "Smell or scent",
+    "hint": "Skunks release a powerful one when they feel threatened, and you notice it from far away.",
+    "model": "claude-haiku-5-5"
+  },
   "OFFSET": {
     "status": "approved",
     "clue": "Balancing amount",
     "hint": "Planting trees can cancel out pollution, so people use this to balance emissions.",
     "model": "claude-haiku-5-5"
   },
+  "OGRE": {
+    "status": "approved",
+    "clue": "Man-eating giant",
+    "hint": "In fairy tales, it is a huge, brutish giant that loves eating people.",
+    "model": "claude-haiku-5-5"
+  },
+  "OIL": {
+    "status": "approved",
+    "clue": "Slippery liquid",
+    "hint": "Cooks use it to fry food, and it helps engine parts move smoothly without grinding together.",
+    "model": "claude-haiku-5-5"
+  },
+  "OLD": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Aged or elderly' and the hint about grandparents having lived many years both accurately point to the meaning of OLD as having lived a long time, which matches WordNet definition 1. (clue \"Aged or elderly\")",
+    "model": "claude-haiku-5-5"
+  },
+  "OMEN": {
+    "status": "approved",
+    "clue": "Sign of doom",
+    "hint": "Dark clouds or a bird flying past could be seen as it, warning of what comes next.",
+    "model": "claude-haiku-5-5"
+  },
+  "OMIT": {
+    "status": "approved",
+    "clue": "Fail to include",
+    "hint": "Cooks sometimes skip an ingredient, and this can change how a dish tastes.",
+    "model": "claude-haiku-5-5"
+  },
+  "ON": {
+    "status": "approved",
+    "clue": "Powered up",
+    "hint": "A lamp shines when it is lit and working, and goes dark when it is not.",
+    "model": "claude-haiku-5-5"
+  },
+  "ONANISM": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Pull-out method' and hint about withdrawing before ejaculation accurately describe the birth control sense of ONANISM, which is a valid WordNet definition, though the term is also a sexual reference that the family-friendly game must consider. (clue \"Pull-out method\")",
+    "model": "claude-haiku-5-5"
+  },
+  "ONE": {
+    "status": "approved",
+    "clue": "Single unit",
+    "hint": "Each day has a single sunrise, and a bicycle has a single seat.",
+    "model": "claude-haiku-5-5"
+  },
+  "OPENING": {
+    "status": "approved",
+    "clue": "Gap or hole",
+    "hint": "A doorway or window is a space that lets light and air into a room.",
+    "model": "claude-haiku-5-5"
+  },
+  "OPERATE": {
+    "status": "approved",
+    "clue": "Make it work",
+    "hint": "Pilots and crane drivers use it to handle machines safely every day.",
+    "model": "claude-haiku-5-5"
+  },
+  "OPERATION": {
+    "status": "approved",
+    "clue": "Planned mission",
+    "hint": "Surgeons perform this on patients in a hospital theatre, with a team of nurses and doctors helping.",
+    "model": "claude-haiku-5-5"
+  },
+  "OPOSSUM": {
+    "status": "approved",
+    "clue": "Plays dead, maybe",
+    "hint": "This animal carries its young in a pouch and is known for pretending to be dead.",
+    "model": "claude-haiku-5-5"
+  },
+  "ORAL": {
+    "status": "approved",
+    "clue": "Spoken not written",
+    "hint": "A spoken exam or a spoken promise is delivered by mouth rather than on paper.",
+    "model": "claude-haiku-5-5"
+  },
   "ORBIT": {
     "status": "approved",
     "clue": "Path around a star",
     "hint": "Planets travel around the Sun along this curved path, taking a year to complete one lap.",
+    "model": "claude-haiku-5-5"
+  },
+  "ORE": {
+    "status": "approved",
+    "clue": "Valuable rock",
+    "hint": "Miners dig this out of the ground to extract the metal inside it.",
+    "model": "claude-haiku-5-5"
+  },
+  "OREGANO": {
+    "status": "approved",
+    "clue": "Pizza herb",
+    "hint": "Pizza and tomato sauce often get a sprinkle of it for a warm, earthy flavor.",
+    "model": "claude-haiku-5-5"
+  },
+  "OUTSPOKEN": {
+    "status": "approved",
+    "clue": "Speaking frankly",
+    "hint": "Someone like this says what they think openly, even when others would rather they stayed quiet.",
+    "model": "claude-haiku-5-5"
+  },
+  "OWE": {
+    "status": "approved",
+    "clue": "Be in debt to",
+    "hint": "If you borrow money from a friend, you still have to pay it back to them.",
+    "model": "claude-haiku-5-5"
+  },
+  "OWN": {
+    "status": "approved",
+    "clue": "Hold as property",
+    "hint": "Many people save money for years so they can buy and call something like a house theirs.",
+    "model": "claude-haiku-5-5"
+  },
+  "OX": {
+    "status": "approved",
+    "clue": "Castrated bull",
+    "hint": "Oxen were often trained to pull ploughs and heavy carts on farms.",
+    "model": "claude-haiku-5-5"
+  },
+  "PAD": {
+    "status": "approved",
+    "clue": "Stacked sheets",
+    "hint": "Students often jot notes on these sheets during class, usually stapled or glued along one edge.",
+    "model": "claude-haiku-5-5"
+  },
+  "PAEAN": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "PAIL": {
+    "status": "approved",
+    "clue": "Sand bucket",
+    "hint": "Children often carry one to the beach to fill with sand or water.",
+    "model": "claude-haiku-5-5"
+  },
+  "PAL": {
+    "status": "approved",
+    "clue": "Close friend",
+    "hint": "Kids often use this word for a best friend they play with after school.",
+    "model": "claude-haiku-5-5"
+  },
+  "PAN": {
+    "status": "approved",
+    "clue": "Frying vessel",
+    "hint": "Cooks use it on a stove to fry eggs, pancakes, or vegetables.",
+    "model": "claude-haiku-5-5"
+  },
+  "PANE": {
+    "status": "approved",
+    "clue": "Window glass",
+    "hint": "Old windows often had many small sheets of glass held by thin wooden or lead strips.",
+    "model": "claude-haiku-5-5"
+  },
+  "PANT": {
+    "status": "approved",
+    "clue": "Quick breaths",
+    "hint": "After running hard, you may breathe in short gulps with your mouth open to recover.",
+    "model": "claude-haiku-5-5"
+  },
+  "PAP": {
+    "status": "rejected",
+    "reason": "judge: PAP means worthless or oversimplified ideas, and the clue 'Shallow nonsense' matches that sense and leads to the 3-letter answer, with the hint about shallow, oversimplified entertainment being a fair description. (clue \"Shallow nonsense\")",
+    "model": "claude-haiku-5-5"
+  },
+  "PAR": {
+    "status": "approved",
+    "clue": "Golf norm",
+    "hint": "A golfer aims to finish each hole in this many strokes or fewer.",
+    "model": "claude-haiku-5-5"
+  },
+  "PARA": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
     "model": "claude-haiku-5-5"
   },
   "PARTIAL": {
@@ -183,16 +2771,158 @@
     "hint": "Love, anger and joy can all be forms of it, often felt very intensely.",
     "model": "claude-haiku-5-5"
   },
+  "PAST": {
+    "status": "approved",
+    "clue": "Gone by",
+    "hint": "Yesterday, last week and last year all belong to this time period.",
+    "model": "claude-haiku-5-5"
+  },
+  "PATE": {
+    "status": "approved",
+    "clue": "Minced meat spread",
+    "hint": "It is often spread on toast and is sometimes made from liver or chicken.",
+    "model": "claude-haiku-5-5"
+  },
   "PATRONAGE": {
     "status": "approved",
     "clue": "Support, backing",
     "hint": "From a Latin word for protector; it means support or a shop's loyal customers as a group.",
     "model": "claude-haiku-5-5"
   },
+  "PEA": {
+    "status": "approved",
+    "clue": "Green pod seed",
+    "hint": "It grows inside long green pods and is often served alongside carrots or mashed potatoes.",
+    "model": "claude-haiku-5-5"
+  },
+  "PEACOCK": {
+    "status": "approved",
+    "clue": "Showy male bird",
+    "hint": "This male bird fans out a huge tail covered in eye-like spots to attract mates.",
+    "model": "claude-haiku-5-5"
+  },
+  "PEAL": {
+    "status": "approved",
+    "clue": "Bell ringing sound",
+    "hint": "Church bells and thunder can both produce this deep, rolling noise that carries for a long way.",
+    "model": "claude-haiku-5-5"
+  },
+  "PEARL": {
+    "status": "approved",
+    "clue": "Oyster's gem",
+    "hint": "Oysters make this lustrous gem to coat an irritating grain of sand inside their shell.",
+    "model": "claude-haiku-5-5"
+  },
+  "PEE": {
+    "status": "approved",
+    "clue": "Bodily liquid",
+    "hint": "Your body makes it in the kidneys and flushes it out daily.",
+    "model": "claude-haiku-5-5"
+  },
+  "PEG": {
+    "status": "approved",
+    "clue": "Tent fastener",
+    "hint": "Campers hammer these into the ground to hold a tent steady in windy weather.",
+    "model": "claude-haiku-5-5"
+  },
+  "PELT": {
+    "status": "approved",
+    "clue": "Animal's coat",
+    "hint": "Foxes and rabbits wear this thick hairy covering, which keeps them warm in winter.",
+    "model": "claude-haiku-5-5"
+  },
+  "PEN": {
+    "status": "approved",
+    "clue": "Writing tool",
+    "hint": "People used to dip this kind of tool in an inkwell before writing on paper.",
+    "model": "claude-haiku-5-5"
+  },
+  "PENNY": {
+    "status": "approved",
+    "clue": "Small change coin",
+    "hint": "Its value is one hundredth of a pound, used in the United Kingdom and Ireland.",
+    "model": "claude-haiku-5-5"
+  },
+  "PERI": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "PEST": {
+    "status": "approved",
+    "clue": "Annoying person",
+    "hint": "A child who keeps teasing you can feel like this, and so can a buzzing fly at dinner.",
+    "model": "claude-haiku-5-5"
+  },
+  "PET": {
+    "status": "approved",
+    "clue": "Cuddly companion",
+    "hint": "Many families keep a dog, cat or hamster as this at home.",
+    "model": "claude-haiku-5-5"
+  },
+  "PI": {
+    "status": "approved",
+    "clue": "Circle ratio",
+    "hint": "It is roughly 3.14, and bakers and students use it to measure round things like pies and wheels.",
+    "model": "claude-haiku-5-5"
+  },
+  "PIC": {
+    "status": "approved",
+    "clue": "Silver screen show",
+    "hint": "Cinemas show this on a big screen, often with popcorn and a rolling story of actors.",
+    "model": "claude-haiku-5-5"
+  },
+  "PIG": {
+    "status": "approved",
+    "clue": "Farmyard oinker",
+    "hint": "Farmers often raise these animals for bacon, ham and sausages, and they are very clever.",
+    "model": "claude-haiku-5-5"
+  },
+  "PILLAR": {
+    "status": "approved",
+    "clue": "Upright support",
+    "hint": "Temples and old town halls often use these tall stone supports to hold up their roofs.",
+    "model": "claude-haiku-5-5"
+  },
+  "PILUS": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "PIN": {
+    "status": "approved",
+    "clue": "Brooch or badge",
+    "hint": "People sometimes wear it on a lapel, and it often has a small metal clasp on the back.",
+    "model": "claude-haiku-5-5"
+  },
+  "PING": {
+    "status": "approved",
+    "clue": "Sharp echo sound",
+    "hint": "A microwave often makes this sound when it finishes heating your food.",
+    "model": "claude-haiku-5-5"
+  },
+  "PINT": {
+    "status": "approved",
+    "clue": "Half a quart",
+    "hint": "Two of these make a quart, and beer is often served in them.",
+    "model": "claude-haiku-5-5"
+  },
+  "PIXIE": {
+    "status": "approved",
+    "clue": "Mischievous fairy",
+    "hint": "Folklore says it is a tiny winged fairy that plays tricks on people.",
+    "model": "claude-haiku-5-5"
+  },
   "PLACE": {
     "status": "approved",
     "clue": "Area set aside",
     "hint": "A park or a school is an area kept for one particular purpose.",
+    "model": "claude-haiku-5-5"
+  },
+  "PLOT": {
+    "status": "approved",
+    "clue": "Story outline",
+    "hint": "Readers follow the storyline of a novel, play, or film as events unfold.",
     "model": "claude-haiku-5-5"
   },
   "PLUG": {
@@ -207,16 +2937,307 @@
     "hint": "Hats and helmets were often decorated with one of these, sometimes dyed in bright colors.",
     "model": "claude-haiku-5-5"
   },
+  "POCK": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "POD": {
+    "status": "approved",
+    "clue": "Seed vessel",
+    "hint": "Peas grow inside this green case, which splits open along a seam when the seeds are ripe.",
+    "model": "claude-haiku-5-5"
+  },
+  "POILU": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "POINTER": {
+    "status": "approved",
+    "clue": "Direction marker",
+    "hint": "Road signs often use this to show drivers which way to go.",
+    "model": "claude-haiku-5-5"
+  },
+  "POLECAT": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "POP": {
+    "status": "approved",
+    "clue": "Fizzy drink",
+    "hint": "People often sip it cold, and it bubbles when you open the bottle or can.",
+    "model": "claude-haiku-5-5"
+  },
+  "PORE": {
+    "status": "approved",
+    "clue": "Skin opening",
+    "hint": "Sweat escapes through tiny openings like this one in your skin.",
+    "model": "claude-haiku-5-5"
+  },
+  "POT": {
+    "status": "approved",
+    "clue": "Cooking vessel",
+    "hint": "Soups and stews are often simmered in this round, deep container with a lid.",
+    "model": "claude-haiku-5-5"
+  },
+  "POTHUNTER": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "POTPOURRI": {
+    "status": "approved",
+    "clue": "Scented petal jar",
+    "hint": "People set out this mix of dried petals and spices to make a room smell pleasant.",
+    "model": "claude-haiku-5-5"
+  },
+  "POULTRY": {
+    "status": "approved",
+    "clue": "Farmyard meat",
+    "hint": "Chicken and turkey are common examples of this meat, often eaten at family dinners.",
+    "model": "claude-haiku-5-5"
+  },
+  "POX": {
+    "status": "approved",
+    "clue": "Pustular rash",
+    "hint": "This illness covers the skin with itchy, fluid-filled spots that can later leave small scars.",
+    "model": "claude-haiku-5-5"
+  },
+  "PREFIGURE": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Picture in advance' matches WordNet sense 1 (imagine beforehand) and the hint about writers imagining an ending before drafting is a true, plausible example leading to PREFIGURE. (clue \"Picture in advance\")",
+    "model": "claude-haiku-5-5"
+  },
+  "PRIM": {
+    "status": "approved",
+    "clue": "Affectedly proper",
+    "hint": "Someone who sits very straight and never gets their clothes messy might be called this.",
+    "model": "claude-haiku-5-5"
+  },
   "PRINCIPLE": {
     "status": "approved",
     "clue": "Code of conduct",
     "hint": "Honesty is a value many families teach children to live by every day.",
     "model": "claude-haiku-5-5"
   },
+  "PRINTER": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Paper maker' is a loose, misleading fit since printers don't make paper, though the hint about a device turning documents into paper copies is accurate and leads to PRINTER. (clue \"Paper maker\")",
+    "model": "claude-haiku-5-5"
+  },
+  "PRO": {
+    "status": "approved",
+    "clue": "Paid athlete",
+    "hint": "This athlete earns a salary, unlike amateurs who play a sport just for fun.",
+    "model": "claude-haiku-5-5"
+  },
+  "PROMENADE": {
+    "status": "approved",
+    "clue": "Seaside walkway",
+    "hint": "Many seaside towns have a long paved path beside the beach where people stroll and watch the waves.",
+    "model": "claude-haiku-5-5"
+  },
+  "PROUD": {
+    "status": "approved",
+    "clue": "Self-satisfied",
+    "hint": "Parents often feel this when their child wins an award or finishes a hard task.",
+    "model": "claude-haiku-5-5"
+  },
+  "PRUNING": {
+    "status": "approved",
+    "clue": "Trimming shrubs",
+    "hint": "Gardeners use shears to cut back branches so a plant grows healthier and fuller.",
+    "model": "claude-haiku-5-5"
+  },
+  "PSI": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "PULP": {
+    "status": "approved",
+    "clue": "Soft soggy mass",
+    "hint": "Crushed tomatoes or mashed fruit often turn into this soft, wet mush.",
+    "model": "claude-haiku-5-5"
+  },
+  "PURGE": {
+    "status": "approved",
+    "clue": "Cleanse out",
+    "hint": "Water systems flush out waste, a bit like this removal of unwanted matter from a pipe or body.",
+    "model": "claude-haiku-5-5"
+  },
+  "PYX": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "RABIDLY": {
+    "status": "approved",
+    "clue": "Fanatically",
+    "hint": "Someone who argues about sports with total intensity might argue it this way, with no room for doubt.",
+    "model": "claude-haiku-5-5"
+  },
+  "RADIO": {
+    "status": "approved",
+    "clue": "Tuned-in gadget",
+    "hint": "Many people listen to music or news on this device in their car or kitchen.",
+    "model": "claude-haiku-5-5"
+  },
+  "RAG": {
+    "status": "approved",
+    "clue": "Dusting cloth",
+    "hint": "People often use an old scrap of cloth to wipe up spills or dust furniture around the house.",
+    "model": "claude-haiku-5-5"
+  },
+  "RAIL": {
+    "status": "approved",
+    "clue": "Train track",
+    "hint": "Trains roll along a pair of parallel steel bars laid on wooden or concrete sleepers.",
+    "model": "claude-haiku-5-5"
+  },
+  "RAM": {
+    "status": "approved",
+    "clue": "Curly-horned sheep",
+    "hint": "Males of this woolly farm animal grow big spiral horns and butt heads during mating season.",
+    "model": "claude-haiku-5-5"
+  },
+  "RANT": {
+    "status": "approved",
+    "clue": "Angry tirade",
+    "hint": "Someone shouting angrily about unfair parking tickets is giving it a loud, emotional lecture.",
+    "model": "claude-haiku-5-5"
+  },
+  "RAP": {
+    "status": "approved",
+    "clue": "Gentle blow",
+    "hint": "Knocking lightly on a door is a common everyday example of this.",
+    "model": "claude-haiku-5-5"
+  },
+  "RAPT": {
+    "status": "approved",
+    "clue": "Blissfully happy",
+    "hint": "Children often look this way while watching fireworks or opening presents.",
+    "model": "claude-haiku-5-5"
+  },
+  "RASP": {
+    "status": "approved",
+    "clue": "Coarse file",
+    "hint": "Woodworkers use this tool with rows of sharp bumps to smooth wood or shape it quickly.",
+    "model": "claude-haiku-5-5"
+  },
+  "RAT": {
+    "status": "approved",
+    "clue": "Sewer nibbler",
+    "hint": "This small rodent often lives near food waste and sewers in cities.",
+    "model": "claude-haiku-5-5"
+  },
+  "RATTLER": {
+    "status": "approved",
+    "clue": "Venomous pit viper",
+    "hint": "This snake shakes the horny segments on its tail to warn off predators.",
+    "model": "claude-haiku-5-5"
+  },
   "RAW": {
     "status": "approved",
     "clue": "Uncooked",
     "hint": "Sushi fish is often eaten without any heat, so it never gets cooked.",
+    "model": "claude-haiku-5-5"
+  },
+  "RAY": {
+    "status": "approved",
+    "clue": "Shaft of light",
+    "hint": "Sunlight through a gap in clouds can look like a glowing stripe of brightness.",
+    "model": "claude-haiku-5-5"
+  },
+  "READ": {
+    "status": "approved",
+    "clue": "Peruse or scan",
+    "hint": "Bookworms do this to books every night, turning pages and taking in the words.",
+    "model": "claude-haiku-5-5"
+  },
+  "READINESS": {
+    "status": "approved",
+    "clue": "Being prepared",
+    "hint": "Before a fire drill, everyone should be set and waiting for the alarm to sound.",
+    "model": "claude-haiku-5-5"
+  },
+  "REAL": {
+    "status": "approved",
+    "clue": "Actual or genuine",
+    "hint": "A diamond that is not fake is this, and jewelers can tell it apart from imitations.",
+    "model": "claude-haiku-5-5"
+  },
+  "REAM": {
+    "status": "approved",
+    "clue": "Bundle of paper",
+    "hint": "Office paper is often sold in packs of 500 sheets, and this bundle is a handy bulk buy.",
+    "model": "claude-haiku-5-5"
+  },
+  "REAP": {
+    "status": "approved",
+    "clue": "Gather crops",
+    "hint": "Farmers cut ripe wheat and bring it in from the fields once it is ready.",
+    "model": "claude-haiku-5-5"
+  },
+  "REEK": {
+    "status": "approved",
+    "clue": "Awful stench",
+    "hint": "Rotten eggs and old gym socks both give off this unpleasant smell.",
+    "model": "claude-haiku-5-5"
+  },
+  "REIN": {
+    "status": "approved",
+    "clue": "Horse strap",
+    "hint": "Riders pull these leather straps to steer a horse, with one on each side of its head.",
+    "model": "claude-haiku-5-5"
+  },
+  "RELEASE": {
+    "status": "approved",
+    "clue": "Set free",
+    "hint": "Prisoners often wait eagerly for this day when their sentence finally ends and they walk out.",
+    "model": "claude-haiku-5-5"
+  },
+  "RENDERING": {
+    "status": "approved",
+    "clue": "Artistic take",
+    "hint": "A pianist can change how a song feels through its performance of it.",
+    "model": "claude-haiku-5-5"
+  },
+  "RENEW": {
+    "status": "approved",
+    "clue": "Make like new",
+    "hint": "People often extend a driving licence or library book before its date runs out.",
+    "model": "claude-haiku-5-5"
+  },
+  "REP": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "REPOSE": {
+    "status": "approved",
+    "clue": "Restful pause",
+    "hint": "After a long shift, many people look forward to a quiet period of rest and ease.",
+    "model": "claude-haiku-5-5"
+  },
+  "REPRIMAND": {
+    "status": "approved",
+    "clue": "Formal rebuke",
+    "hint": "A teacher might scold a student for misbehaving, and it is usually delivered with clear disapproval.",
+    "model": "claude-haiku-5-5"
+  },
+  "REPULSE": {
+    "status": "approved",
+    "clue": "Turn someone off",
+    "hint": "A rotten smell can disgust people so much that they want to step away from it.",
+    "model": "claude-haiku-5-5"
+  },
+  "RESIDENCE": {
+    "status": "approved",
+    "clue": "Where you live",
+    "hint": "Many people spend most of their days at this place, sleeping, cooking and relaxing within its walls.",
     "model": "claude-haiku-5-5"
   },
   "RESORT": {
@@ -230,9 +3251,246 @@
     "reason": "judge: RESULT is a valid synonym for outcome, and 'End product' is a fair clue for it, but the hint about cake rising after mixing describes a process step rather than a result, so the clue and hint are not clearly tied to the same sense of the word. (clue \"End product\")",
     "model": "claude-haiku-5-5"
   },
+  "RETRIEVAL": {
+    "status": "approved",
+    "clue": "Getting back",
+    "hint": "A dog bringing a thrown ball back to its owner shows this in action.",
+    "model": "claude-haiku-5-5"
+  },
+  "RIAL": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "RIFLE": {
+    "status": "approved",
+    "clue": "Shoulder gun",
+    "hint": "Hunters often carry this long gun with a scope to take aim at distant targets.",
+    "model": "claude-haiku-5-5"
+  },
+  "RIG": {
+    "status": "approved",
+    "clue": "Gear for drilling",
+    "hint": "Oil workers use it to pull petroleum from deep underground.",
+    "model": "claude-haiku-5-5"
+  },
+  "RILL": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "RIM": {
+    "status": "approved",
+    "clue": "Wheel's outer edge",
+    "hint": "A tyre is fitted onto this metal ring at the outside of a wheel.",
+    "model": "claude-haiku-5-5"
+  },
+  "RING": {
+    "status": "approved",
+    "clue": "Wedding band",
+    "hint": "People often wear this on a finger to show they are married or engaged.",
+    "model": "claude-haiku-5-5"
+  },
+  "RIOT": {
+    "status": "approved",
+    "clue": "Mob uproar",
+    "hint": "Such events often start when angry crowds begin damaging property or fighting in the streets.",
+    "model": "claude-haiku-5-5"
+  },
+  "RIPE": {
+    "status": "approved",
+    "clue": "Ready to eat",
+    "hint": "Farmers pick fruit and let it sit on the counter until it turns soft and sweet.",
+    "model": "claude-haiku-5-5"
+  },
+  "RITE": {
+    "status": "approved",
+    "clue": "Sacred ceremony",
+    "hint": "Weddings and baptisms often include this, following a set order that never changes.",
+    "model": "claude-haiku-5-5"
+  },
+  "RIYAL": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
   "ROACH": {
     "status": "rejected",
     "reason": "judge: The clue 'Brushed-back hair' and hint 'a roll of hair swept back from the forehead' match WordNet sense 1 of ROACH, which is a valid, accurate meaning, though it is a less familiar sense than cockroach. (clue \"Brushed-back hair\")",
+    "model": "claude-haiku-5-5"
+  },
+  "ROAN": {
+    "status": "approved",
+    "clue": "Brown-white horse",
+    "hint": "Some horses look brown but are dotted all over with white or grey hairs.",
+    "model": "claude-haiku-5-5"
+  },
+  "ROB": {
+    "status": "approved",
+    "clue": "Steal from",
+    "hint": "Thieves may take valuables from a house when the owners are away.",
+    "model": "claude-haiku-5-5"
+  },
+  "ROE": {
+    "status": "approved",
+    "clue": "Fish eggs",
+    "hint": "Caviar is a luxury food made from the salted eggs of sturgeon, and this is the same kind of thing.",
+    "model": "claude-haiku-5-5"
+  },
+  "ROLL": {
+    "status": "approved",
+    "clue": "List of names",
+    "hint": "Teachers call the class register each morning to check who is present.",
+    "model": "claude-haiku-5-5"
+  },
+  "ROMANCE": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Love affair' matches WordNet sense 1 (a relationship between two lovers), and the hint about a passionate bond between lovers is true and leads to ROMANCE. (clue \"Love affair\")",
+    "model": "claude-haiku-5-5"
+  },
+  "ROMP": {
+    "status": "approved",
+    "clue": "Boisterous play",
+    "hint": "Kids often run, tumble and play about in the garden purely for fun.",
+    "model": "claude-haiku-5-5"
+  },
+  "ROOF": {
+    "status": "approved",
+    "clue": "Top of a house",
+    "hint": "Rain runs off this covering on a house, usually tiled, slated or metal.",
+    "model": "claude-haiku-5-5"
+  },
+  "ROOT": {
+    "status": "approved",
+    "clue": "Plant's anchor",
+    "hint": "It soaks up water and minerals and holds a plant firmly in the soil.",
+    "model": "claude-haiku-5-5"
+  },
+  "ROOTAGE": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "ROSE": {
+    "status": "approved",
+    "clue": "Thorny bloom",
+    "hint": "Gardeners prune it in spring, and its fragrant blooms often come in red, pink, or white.",
+    "model": "claude-haiku-5-5"
+  },
+  "ROT": {
+    "status": "approved",
+    "clue": "Decay",
+    "hint": "Forgotten food left out too long can turn mushy and smelly over time.",
+    "model": "claude-haiku-5-5"
+  },
+  "ROUNDUP": {
+    "status": "approved",
+    "clue": "Herding cattle",
+    "hint": "Cowboys use horses and dogs to gather cattle for this job on ranches.",
+    "model": "claude-haiku-5-5"
+  },
+  "ROUT": {
+    "status": "approved",
+    "clue": "Crushing defeat",
+    "hint": "A team losing a match by a huge margin suffers this, with the other side scoring many more points.",
+    "model": "claude-haiku-5-5"
+  },
+  "ROW": {
+    "status": "approved",
+    "clue": "Line of seats",
+    "hint": "Cinema seats are lined up in neat sideways lines so everyone can see the screen.",
+    "model": "claude-haiku-5-5"
+  },
+  "ROYAL": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Fit for a king' and the hint about kings, queens, palaces and crowns all accurately point to the meaning of ROYAL as relating to or befitting a monarch, though the hint is general rather than strictly defining the word. (clue \"Fit for a king\")",
+    "model": "claude-haiku-5-5"
+  },
+  "RUM": {
+    "status": "approved",
+    "clue": "Pirate's tipple",
+    "hint": "This spirit is often made from sugarcane byproducts and aged in wooden barrels for flavor.",
+    "model": "claude-haiku-5-5"
+  },
+  "RUN": {
+    "status": "approved",
+    "clue": "Foot race",
+    "hint": "Runners compete over set distances in this sporting event, often held on a track or through city streets.",
+    "model": "claude-haiku-5-5"
+  },
+  "RUST": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Iron's red coating' and the hint about a bike chain developing a flaky orange-brown layer both describe iron oxide rust, which matches WordNet definition 2 for RUST. (clue \"Iron's red coating\")",
+    "model": "claude-haiku-5-5"
+  },
+  "RUT": {
+    "status": "approved",
+    "clue": "Dull routine",
+    "hint": "Many people feel trapped when every day follows the same boring pattern.",
+    "model": "claude-haiku-5-5"
+  },
+  "RYE": {
+    "status": "approved",
+    "clue": "Cereal grass",
+    "hint": "This grain is the main ingredient in dark European breads like black bread.",
+    "model": "claude-haiku-5-5"
+  },
+  "SAC": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Pollen holder' and hint about flowers holding pollen in a small case match WordNet sense 2 (pollen sac), which is a correct botanical fact leading to SAC. (clue \"Pollen holder\")",
+    "model": "claude-haiku-5-5"
+  },
+  "SACRIFICE": {
+    "status": "approved",
+    "clue": "Giving up for love",
+    "hint": "Parents often go without things they want so their children can have more.",
+    "model": "claude-haiku-5-5"
+  },
+  "SAINT": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Canonized holy one' and the hint about churches honoring people after death with feast days both match WordNet definition 1 of SAINT, a canonized deceased person, and the facts are true. (clue \"Canonized holy one\")",
+    "model": "claude-haiku-5-5"
+  },
+  "SAMURAI": {
+    "status": "approved",
+    "clue": "Japanese warrior",
+    "hint": "It served a feudal lord in Japan and followed a strict code of honor.",
+    "model": "claude-haiku-5-5"
+  },
+  "SCANDAL": {
+    "status": "approved",
+    "clue": "Juicy gossip",
+    "hint": "Tabloid newspapers often thrive on it, reporting secrets about celebrities' private lives that people find shocking.",
+    "model": "claude-haiku-5-5"
+  },
+  "SCAR": {
+    "status": "approved",
+    "clue": "Healed skin mark",
+    "hint": "After a deep cut heals, it can leave a raised patch of skin behind.",
+    "model": "claude-haiku-5-5"
+  },
+  "SEASONING": {
+    "status": "approved",
+    "clue": "Flavour boost",
+    "hint": "Salt, pepper and herbs are common examples that add taste to cooking.",
+    "model": "claude-haiku-5-5"
+  },
+  "SEAT": {
+    "status": "approved",
+    "clue": "Chair or bench",
+    "hint": "You might find this in a car, on a bus, or around a dining table at home.",
+    "model": "claude-haiku-5-5"
+  },
+  "SECT": {
+    "status": "approved",
+    "clue": "Religious group",
+    "hint": "Within one faith, this small branch may hold its own distinct beliefs.",
+    "model": "claude-haiku-5-5"
+  },
+  "SENSITISE": {
+    "status": "approved",
+    "clue": "Heighten feelings",
+    "hint": "Repeated exposure to pollen can leave a person more reactive to it over time.",
     "model": "claude-haiku-5-5"
   },
   "SET": {
@@ -241,10 +3499,94 @@
     "hint": "Something fixed stays put and does not move, like a stone wall built to stand firm for many centuries.",
     "model": "claude-haiku-5-5"
   },
+  "SETA": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "SEW": {
+    "status": "approved",
+    "clue": "Stitch together",
+    "hint": "A needle and thread let you attach a button to a shirt.",
+    "model": "claude-haiku-5-5"
+  },
+  "SEX": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Male or female' and the hint about organisms divided into male and female groups accurately point to the biological sense of SEX, which is WordNet definition 2. (clue \"Male or female\")",
+    "model": "claude-haiku-5-5"
+  },
+  "SHADINESS": {
+    "status": "approved",
+    "clue": "Lack of sunlight",
+    "hint": "Trees offer it on hot summer afternoons, keeping picnickers cool and out of the sun.",
+    "model": "claude-haiku-5-5"
+  },
+  "SHAG": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "SHAMBLE": {
+    "status": "approved",
+    "clue": "Drag your feet",
+    "hint": "Zombies in films often move this way, dragging their feet across the floor.",
+    "model": "claude-haiku-5-5"
+  },
   "SHAVE": {
     "status": "approved",
     "clue": "Close trim",
     "hint": "Many people do this with a razor each morning to keep their face smooth.",
+    "model": "claude-haiku-5-5"
+  },
+  "SHIN": {
+    "status": "approved",
+    "clue": "Front of the leg",
+    "hint": "It is the bony front of your lower leg, often bumped on coffee tables and furniture.",
+    "model": "claude-haiku-5-5"
+  },
+  "SHOWWOMAN": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "SIC": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Written as is' and the hint about writers adding it after a quotation to flag an intentional error both match WordNet sense 1 of SIC (sic, meaning intentionally so written), which is a real, accurate usage. (clue \"Written as is\")",
+    "model": "claude-haiku-5-5"
+  },
+  "SIGH": {
+    "status": "approved",
+    "clue": "Weary exhale",
+    "hint": "People often let one out when they feel tired, bored, or relieved, and it can be heard clearly.",
+    "model": "claude-haiku-5-5"
+  },
+  "SIN": {
+    "status": "approved",
+    "clue": "Wrong against God",
+    "hint": "Lying or stealing is often called this in religious teaching, meaning a wrong against God's will.",
+    "model": "claude-haiku-5-5"
+  },
+  "SITUATE": {
+    "status": "approved",
+    "clue": "Pinpoint the spot",
+    "hint": "Surveyors use instruments to mark exactly where a building goes on a plot of land.",
+    "model": "claude-haiku-5-5"
+  },
+  "SIX": {
+    "status": "approved",
+    "clue": "Five plus one",
+    "hint": "Cats have nine lives, but a standard die has faces numbered one up to this count.",
+    "model": "claude-haiku-5-5"
+  },
+  "SKEDADDLE": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "SLEET": {
+    "status": "approved",
+    "clue": "Wintry mix of rain",
+    "hint": "Icy roads often get slippery when this falls as a mix of rain and snow.」",
     "model": "claude-haiku-5-5"
   },
   "SLING": {
@@ -259,10 +3601,199 @@
     "hint": "Farmers often serve this watery mix of leftovers and milk to pigs at feeding time.",
     "model": "claude-haiku-5-5"
   },
+  "SLOT": {
+    "status": "approved",
+    "clue": "Coin opening",
+    "hint": "You push a coin through this narrow opening to make a vending machine work.",
+    "model": "claude-haiku-5-5"
+  },
+  "SNAFFLE": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "SNAG": {
+    "status": "approved",
+    "clue": "Rip or tear",
+    "hint": "Pulling fabric too hard can leave this, a small hole where threads gave way.",
+    "model": "claude-haiku-5-5"
+  },
+  "SNAP": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Quick grab' and hint about a goalkeeper catching a shot with a swift hand movement match WordNet sense 1 (catching with the hands), which SNAP does carry as a synonym-like sense, though the common 'snap' meaning of a quick grab is less standard than the primary meanings. (clue \"Quick grab\")",
+    "model": "claude-haiku-5-5"
+  },
+  "SNARE": {
+    "status": "approved",
+    "clue": "Sly catch-out",
+    "hint": "Hunters once hid loops of wire or cord to catch small animals that stepped into them.",
+    "model": "claude-haiku-5-5"
+  },
+  "SNIP": {
+    "status": "approved",
+    "clue": "Cut with scissors",
+    "hint": "Tailors use small scissors to trim loose threads from a garment.",
+    "model": "claude-haiku-5-5"
+  },
+  "SNORE": {
+    "status": "approved",
+    "clue": "Night rumble",
+    "hint": "Many people make this sound more when they sleep on their backs or have a stuffy nose.",
+    "model": "claude-haiku-5-5"
+  },
+  "SNOT": {
+    "status": "approved",
+    "clue": "Runny nose fluid",
+    "hint": "Colds often make it flow from your nose, and tissues are made to catch it.",
+    "model": "claude-haiku-5-5"
+  },
+  "SO": {
+    "status": "approved",
+    "clue": "To a great extent",
+    "hint": "Adding it before an adjective makes the feeling stronger, like very or extremely.",
+    "model": "claude-haiku-5-5"
+  },
+  "SOB": {
+    "status": "approved",
+    "clue": "Tearful gasp",
+    "hint": "Someone makes this shaky, breathy noise when crying hard, often with a catch in the throat.",
+    "model": "claude-haiku-5-5"
+  },
+  "SOIL": {
+    "status": "approved",
+    "clue": "Garden earth",
+    "hint": "Farmers plough it so seeds can take root and plants can grow strong.",
+    "model": "claude-haiku-5-5"
+  },
+  "SOL": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "SOLE": {
+    "status": "approved",
+    "clue": "Shoe bottom",
+    "hint": "This tough layer on a shoe touches the ground when you walk.",
+    "model": "claude-haiku-5-5"
+  },
+  "SOM": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "SOMA": {
+    "status": "approved",
+    "clue": "Physical body",
+    "hint": "Scientists use this word for the physical body, as opposed to the mind.",
+    "model": "claude-haiku-5-5"
+  },
+  "SOME": {
+    "status": "approved",
+    "clue": "A certain amount",
+    "hint": "Use it before a noun when the exact amount is unknown or unimportant.",
+    "model": "claude-haiku-5-5"
+  },
+  "SOP": {
+    "status": "approved",
+    "clue": "Dunked bread",
+    "hint": "Bread dunked in soup or gravy is a classic example of it.",
+    "model": "claude-haiku-5-5"
+  },
+  "SORDID": {
+    "status": "approved",
+    "clue": "Morally rotten",
+    "hint": "Tabloids love reporting on this kind of behaviour, full of greed, cheating and betrayal.",
+    "model": "claude-haiku-5-5"
+  },
+  "SORUS": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "SOUL": {
+    "status": "approved",
+    "clue": "Immaterial essence",
+    "hint": "Many people believe the spirit lives on after the body dies, though nobody can see it.",
+    "model": "claude-haiku-5-5"
+  },
+  "SPA": {
+    "status": "approved",
+    "clue": "Health resort",
+    "hint": "Guests soak in hot tubs and get massages at it, often by the seaside.",
+    "model": "claude-haiku-5-5"
+  },
+  "SPAM": {
+    "status": "approved",
+    "clue": "Junk email",
+    "hint": "Your inbox often fills with it, like offers for things you never asked for.",
+    "model": "claude-haiku-5-5"
+  },
+  "SPASTIC": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "SPATULA": {
+    "status": "approved",
+    "clue": "Bendy mixing tool",
+    "hint": "Cooks use this thin, flexible tool to spread icing or mix batter in the kitchen.",
+    "model": "claude-haiku-5-5"
+  },
+  "SPINNABLE": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "SPIT": {
+    "status": "approved",
+    "clue": "Kebab skewer",
+    "hint": "Cooks thread meat onto it and turn it over a fire.",
+    "model": "claude-haiku-5-5"
+  },
+  "SPITE": {
+    "status": "approved",
+    "clue": "Ill will",
+    "hint": "Someone with this wants to hurt another person on purpose, even if it costs them something too.",
+    "model": "claude-haiku-5-5"
+  },
+  "SPRAT": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "SPREAD": {
+    "status": "approved",
+    "clue": "Fully extended",
+    "hint": "Wings of a bird are opened wide when it prepares to fly.",
+    "model": "claude-haiku-5-5"
+  },
+  "SPY": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Secret agent' and hint about spies gathering secret information for governments or rival businesses accurately describe the answer SPY, which matches WordNet's first definition. (clue \"Secret agent\")",
+    "model": "claude-haiku-5-5"
+  },
+  "STAG": {
+    "status": "approved",
+    "clue": "Male deer",
+    "hint": "It grows large branching antlers each year and roars loudly during the autumn breeding season.",
+    "model": "claude-haiku-5-5"
+  },
   "STANDARD": {
     "status": "approved",
     "clue": "Usual or accepted",
     "hint": "Most people use this everyday version, not a fancy or special one.",
+    "model": "claude-haiku-5-5"
+  },
+  "STEP": {
+    "status": "approved",
+    "clue": "Footfall",
+    "hint": "Walking is a series of these, each one a single movement of your leg and foot forward.",
+    "model": "claude-haiku-5-5"
+  },
+  "STEPS": {
+    "status": "approved",
+    "clue": "Flight of stairs",
+    "hint": "You climb these to reach a higher floor, one tread at a time, often in a building or outdoors on a hill.",
     "model": "claude-haiku-5-5"
   },
   "STIMULATE": {
@@ -271,10 +3802,21 @@
     "hint": "Coffee is a drink that can wake up your brain and make you feel more alert.",
     "model": "claude-haiku-5-5"
   },
+  "STINT": {
+    "status": "approved",
+    "clue": "Unbroken spell",
+    "hint": "A night shift or a long session at the desk counts as one of these.",
+    "model": "claude-haiku-5-5"
+  },
   "STRENGTH": {
     "status": "approved",
     "clue": "Brawn or power",
     "hint": "Lifting heavy weights builds this, and it is needed to carry heavy shopping bags.",
+    "model": "claude-haiku-5-5"
+  },
+  "STROMA": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
     "model": "claude-haiku-5-5"
   },
   "STRUGGLE": {
@@ -283,10 +3825,111 @@
     "hint": "Pushing a heavy sofa up the stairs alone is hard, and it tires you out.",
     "model": "claude-haiku-5-5"
   },
+  "STUPIDITY": {
+    "status": "approved",
+    "clue": "Lack of good sense",
+    "hint": "Repeating the same mistake after being warned shows this quality in a person.",
+    "model": "claude-haiku-5-5"
+  },
   "SUBSTANCE": {
     "status": "approved",
     "clue": "Physical matter",
     "hint": "Water, rock and wood are all examples of what things are made from.",
+    "model": "claude-haiku-5-5"
+  },
+  "SUPPORT": {
+    "status": "approved",
+    "clue": "Stand behind",
+    "hint": "A fan might cheer loudly and wear the team's colours to help it.",
+    "model": "claude-haiku-5-5"
+  },
+  "SWAG": {
+    "status": "approved",
+    "clue": "Ill-gotten gains",
+    "hint": "Thieves often stash it after a robbery, hoping to sell it later.",
+    "model": "claude-haiku-5-5"
+  },
+  "SWAP": {
+    "status": "approved",
+    "clue": "Exchange for",
+    "hint": "Kids often trade cards or snacks with friends at school.",
+    "model": "claude-haiku-5-5"
+  },
+  "TAB": {
+    "status": "approved",
+    "clue": "Restaurant bill",
+    "hint": "Diners often ask the waiter for it at the end of a meal, and friends sometimes split it.",
+    "model": "claude-haiku-5-5"
+  },
+  "TACO": {
+    "status": "approved",
+    "clue": "Filled tortilla",
+    "hint": "Bakers do not make it; cooks fill a soft tortilla with meat, beans or cheese, then fold it.",
+    "model": "claude-haiku-5-5"
+  },
+  "TAG": {
+    "status": "approved",
+    "clue": "Price label",
+    "hint": "Shops attach one to goods to show the price, and it often dangles from clothes.",
+    "model": "claude-haiku-5-5"
+  },
+  "TALENT": {
+    "status": "approved",
+    "clue": "Natural gift",
+    "hint": "Singers and athletes often show a natural ability that they were born with.",
+    "model": "claude-haiku-5-5"
+  },
+  "TAN": {
+    "status": "approved",
+    "clue": "Beach browning",
+    "hint": "Lying in the sun for too long can give you this, which is why people wear sunscreen.",
+    "model": "claude-haiku-5-5"
+  },
+  "TAPE": {
+    "status": "approved",
+    "clue": "Sticky strip",
+    "hint": "People use it to seal parcels, and it often comes in a roll with a sticky side.",
+    "model": "claude-haiku-5-5"
+  },
+  "TAR": {
+    "status": "approved",
+    "clue": "Black sticky stuff",
+    "hint": "Roads are often surfaced with a black, sticky layer of it mixed with gravel.",
+    "model": "claude-haiku-5-5"
+  },
+  "TARE": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "TARO": {
+    "status": "approved",
+    "clue": "Starchy root veg",
+    "hint": "This tuberous root is boiled, mashed or fried, and is a staple across Pacific islands and the tropics.",
+    "model": "claude-haiku-5-5"
+  },
+  "TAT": {
+    "status": "approved",
+    "clue": "Vulgar cheapness",
+    "hint": "Gaudy plastic decorations at a seaside shop are a classic example of this.",
+    "model": "claude-haiku-5-5"
+  },
+  "TAXI": {
+    "status": "approved",
+    "clue": "Car for hire",
+    "hint": "You often hail one from the curb, and the driver charges a fare based on distance.",
+    "model": "claude-haiku-5-5"
+  },
+  "TEA": {
+    "status": "approved",
+    "clue": "Cuppa from leaves",
+    "hint": "Many people start their morning with a hot cup of it, often with milk or lemon.",
+    "model": "claude-haiku-5-5"
+  },
+  "TEAL": {
+    "status": "approved",
+    "clue": "Blue-green shade",
+    "hint": "Many bathroom tiles and ocean-inspired paints use this colour, which sits between blue and green.",
     "model": "claude-haiku-5-5"
   },
   "TEAR": {
@@ -295,10 +3938,56 @@
     "hint": "It keeps eyes moist and washes away dust, even when you are not crying.",
     "model": "claude-haiku-5-5"
   },
+  "TEE": {
+    "status": "approved",
+    "clue": "Golf ball's peg",
+    "hint": "Golfers push this small peg into the grass so the ball sits up off the ground.",
+    "model": "claude-haiku-5-5"
+  },
+  "TEEN": {
+    "status": "rejected",
+    "reason": "judge: TEEN means a person aged 13 to 19, and the clue 'Adolescent youth' and hint about ages 13 to 19 accurately point to it. (clue \"Adolescent youth\")",
+    "model": "claude-haiku-5-5"
+  },
+  "TELL": {
+    "status": "approved",
+    "clue": "Reveal secrets",
+    "hint": "Friends often do it when they want to share something important with you.",
+    "model": "claude-haiku-5-5"
+  },
+  "TEMPERATE": {
+    "status": "approved",
+    "clue": "Mild, not extreme",
+    "hint": "Such a climate has mild summers and winters, with no harsh heat or deep cold.",
+    "model": "claude-haiku-5-5"
+  },
+  "TEN": {
+    "status": "approved",
+    "clue": "Nine plus one",
+    "hint": "Fingers on two hands make this many, which is why our counting system is based on it.",
+    "model": "claude-haiku-5-5"
+  },
+  "TENSENESS": {
+    "status": "rejected",
+    "reason": "judge: The answer TENSENESS is a real but uncommon word meaning tension or strain, and the clue 'Nervous strain' and hint about pre-exam or interview feelings do point to that meaning, though the word itself is rare. (clue \"Nervous strain\")",
+    "model": "claude-haiku-5-5"
+  },
   "TEST": {
     "status": "approved",
     "clue": "Exam",
     "hint": "Students sit this at school to show what they have learned.",
+    "model": "claude-haiku-5-5"
+  },
+  "THAW": {
+    "status": "approved",
+    "clue": "Ice melts away",
+    "hint": "Frozen rivers often break up and flow again in spring.",
+    "model": "claude-haiku-5-5"
+  },
+  "THIN": {
+    "status": "approved",
+    "clue": "Not plump",
+    "hint": "A slim person or a lean cut of meat has very little extra fat on it.",
     "model": "claude-haiku-5-5"
   },
   "THIRD": {
@@ -307,16 +3996,353 @@
     "hint": "A pizza cut into three equal slices gives each slice this size...",
     "model": "claude-haiku-5-5"
   },
+  "TIED": {
+    "status": "approved",
+    "clue": "Bound up tight",
+    "hint": "Cooks bind a roast with string so it holds its shape.",
+    "model": "claude-haiku-5-5"
+  },
+  "TIER": {
+    "status": "approved",
+    "clue": "Cake layer",
+    "hint": "Wedding cakes are often built with several of these stacked atop one another.",
+    "model": "claude-haiku-5-5"
+  },
+  "TIN": {
+    "status": "approved",
+    "clue": "Element number 50",
+    "hint": "Food cans are often coated with a thin layer of this silvery metal to prevent rust.",
+    "model": "claude-haiku-5-5"
+  },
+  "TING": {
+    "status": "approved",
+    "clue": "Small bell sound",
+    "hint": "A spoon tapped against a glass often makes this bright, high sound.",
+    "model": "claude-haiku-5-5"
+  },
+  "TIP": {
+    "status": "approved",
+    "clue": "Extra for waiter",
+    "hint": "Diners often leave a little extra money for a waiter after a good meal.",
+    "model": "claude-haiku-5-5"
+  },
+  "TIRE": {
+    "status": "approved",
+    "clue": "Wheel cover",
+    "hint": "A rubber ring fitted around a car wheel, filled with air to grip the road.",
+    "model": "claude-haiku-5-5"
+  },
+  "TITI": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "TOE": {
+    "status": "approved",
+    "clue": "Foot digit",
+    "hint": "You have five of them on each foot, and you wiggle them when you stretch out in bed.",
+    "model": "claude-haiku-5-5"
+  },
   "TOGETHER": {
     "status": "approved",
     "clue": "Side by side",
     "hint": "Two friends sitting side by side on a bench are near each other.",
     "model": "claude-haiku-5-5"
   },
+  "TOLL": {
+    "status": "approved",
+    "clue": "Road or bridge fee",
+    "hint": "Drivers often pay this at a booth before crossing certain bridges or motorways.",
+    "model": "claude-haiku-5-5"
+  },
+  "TOM": {
+    "status": "approved",
+    "clue": "Male cat",
+    "hint": "Unneutered male cats are often called this, and they roam far to find mates.",
+    "model": "claude-haiku-5-5"
+  },
+  "TON": {
+    "status": "approved",
+    "clue": "US weight unit",
+    "hint": "It equals 2000 pounds in the US, a heavy load measure for trucks and cargo.",
+    "model": "claude-haiku-5-5"
+  },
+  "TOOL": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Hammer, say' points to a hand implement, and the hint correctly describes carpentry tools like hammers and saws as tools for building, matching WordNet sense 1. (clue \"Hammer, say\")",
+    "model": "claude-haiku-5-5"
+  },
+  "TOP": {
+    "status": "approved",
+    "clue": "Upper part",
+    "hint": "The lid of a jar or the roof of a house are both found on its upper side.",
+    "model": "claude-haiku-5-5"
+  },
+  "TOPIC": {
+    "status": "approved",
+    "clue": "Subject of talk",
+    "hint": "Many people bring up the weather when they want to start small talk.",
+    "model": "claude-haiku-5-5"
+  },
+  "TOR": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "TOSS": {
+    "status": "approved",
+    "clue": "Flip a coin",
+    "hint": "Referees often do this with a coin to decide which team kicks off first.",
+    "model": "claude-haiku-5-5"
+  },
+  "TOT": {
+    "status": "approved",
+    "clue": "Young toddler",
+    "hint": "This little one has only recently learned to walk and still wobbles a lot.",
+    "model": "claude-haiku-5-5"
+  },
+  "TOW": {
+    "status": "approved",
+    "clue": "Haul along",
+    "hint": "A truck can pull a broken-down car to a garage using a hitch or rope.",
+    "model": "claude-haiku-5-5"
+  },
+  "TREAT": {
+    "status": "approved",
+    "clue": "Yummy goodie",
+    "hint": "Many people enjoy a small sweet like a cookie or candy after dinner.",
+    "model": "claude-haiku-5-5"
+  },
+  "TREND": {
+    "status": "approved",
+    "clue": "Changing tastes",
+    "hint": "Clothing styles and popular opinions often shift over time as people's tastes move on.",
+    "model": "claude-haiku-5-5"
+  },
+  "TRIO": {
+    "status": "approved",
+    "clue": "Three performers",
+    "hint": "Jazz groups often use this lineup, like a piano, bass and drums combo.",
+    "model": "claude-haiku-5-5"
+  },
+  "TROT": {
+    "status": "approved",
+    "clue": "Horse's jog",
+    "hint": "A horse moving at this pace lifts diagonally opposite legs together, bouncing along smoothly.",
+    "model": "claude-haiku-5-5"
+  },
+  "TRUE": {
+    "status": "approved",
+    "clue": "Not false",
+    "hint": "Saying water boils at 100 degrees Celsius at sea level is a correct statement of fact.",
+    "model": "claude-haiku-5-5"
+  },
+  "TUG": {
+    "status": "approved",
+    "clue": "Sudden pull",
+    "hint": "Dogs often give this on their leash when they spot a squirrel.",
+    "model": "claude-haiku-5-5"
+  },
+  "TUNA": {
+    "status": "approved",
+    "clue": "Sandwich fish",
+    "hint": "Many people fill sandwiches with this fish, often mixed with mayonnaise and sold in cans.",
+    "model": "claude-haiku-5-5"
+  },
+  "TWO": {
+    "status": "approved",
+    "clue": "One plus one",
+    "hint": "A pair of shoes, eyes or wheels adds up to this number.",
+    "model": "claude-haiku-5-5"
+  },
+  "UNDECIDED": {
+    "status": "approved",
+    "clue": "Unable to choose",
+    "hint": "Someone staring at a menu for ages, unsure which dessert to pick, is this.",
+    "model": "claude-haiku-5-5"
+  },
+  "UNDERTONE": {
+    "status": "approved",
+    "clue": "Hushed voice",
+    "hint": "Speakers use this soft level when sharing secrets or whispering near sleeping babies.",
+    "model": "claude-haiku-5-5"
+  },
+  "UNIT": {
+    "status": "approved",
+    "clue": "Standard measure",
+    "hint": "A metre, a gram and a second are each a standard measure of length, mass and time.",
+    "model": "claude-haiku-5-5"
+  },
+  "UNNATURAL": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Not typical' matches WordNet sense 2 of UNNATURAL (not normal, not typical), but the hint about three-legged cats describes abnormality in a way that only loosely supports 'unnatural' and does not clearly lead to that answer, so the clue set is not fully accurate. (clue \"Not typical\")",
+    "model": "claude-haiku-5-5"
+  },
+  "UP": {
+    "status": "approved",
+    "clue": "Towards the sky",
+    "hint": "Balloons rise, and a lift carries people in this direction, away from the ground.",
+    "model": "claude-haiku-5-5"
+  },
+  "URN": {
+    "status": "approved",
+    "clue": "Ancient vase",
+    "hint": "Ancient Greeks stored ashes or wine in this tall vase with a pedestal base.",
+    "model": "claude-haiku-5-5"
+  },
+  "USE": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Put to work' is a verb sense of USE (to employ), but the hint about turning on a kettle or light describes using an appliance, which is a loose fit; the clue and hint are only loosely aligned and the hint's 'this' refers to operating rather than the 'put to work' meaning. (clue \"Put to work\")",
+    "model": "claude-haiku-5-5"
+  },
+  "USEABLE": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Fit for use' matches WordNet sense 1 of USEABLE, and the hint accurately describes a usable tool as one ready to work with, though the answer is spelled USABLE in standard dictionaries while the puzzle uses USEABLE, which is a variant spelling. (clue \"Fit for use\")",
+    "model": "claude-haiku-5-5"
+  },
+  "USER": {
+    "status": "approved",
+    "clue": "Operator of apps",
+    "hint": "Someone who opens a phone app or runs a computer program is this kind of person.",
+    "model": "claude-haiku-5-5"
+  },
+  "VAN": {
+    "status": "approved",
+    "clue": "Leading troops",
+    "hint": "Front-line soldiers at the head of an army, the first to face the enemy, are often called this.",
+    "model": "claude-haiku-5-5"
+  },
+  "VILLA": {
+    "status": "approved",
+    "clue": "Suburban home",
+    "hint": "It is a detached or semidetached home in a leafy suburb, standing on its own plot.",
+    "model": "claude-haiku-5-5"
+  },
+  "VOICE": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Singing part' is loosely tied to voice, and the hint correctly describes voice as sound produced by vocal fold vibration, but 'Singing part' is vague and could mean a vocal part (e.g., soprano, alto) rather than the voice itself, so the clue is not clearly accurate or consistent. (clue \"Singing part\")",
+    "model": "claude-haiku-5-5"
+  },
+  "WAN": {
+    "status": "approved",
+    "clue": "Pale and tired",
+    "hint": "After a sleepless night, a person may look drained and pallid.",
+    "model": "claude-haiku-5-5"
+  },
+  "WEAK": {
+    "status": "approved",
+    "clue": "Lacking strength",
+    "hint": "Someone with this may struggle to lift heavy shopping bags or open a stubborn jar.",
+    "model": "claude-haiku-5-5"
+  },
+  "WEAN": {
+    "status": "approved",
+    "clue": "End nursing",
+    "hint": "Parents often start solid food and cut back on bottles as babies grow, a process it is gradual.",
+    "model": "claude-haiku-5-5"
+  },
+  "WEB": {
+    "status": "approved",
+    "clue": "Spider's trap",
+    "hint": "Spiders spin this sticky silk trap to catch insects that fly or crawl into it.",
+    "model": "claude-haiku-5-5"
+  },
+  "WEIR": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
+    "model": "claude-haiku-5-5"
+  },
+  "WET": {
+    "status": "approved",
+    "clue": "Soaked through",
+    "hint": "Your clothes feel this way after you walk through a heavy rainstorm without an umbrella.",
+    "model": "claude-haiku-5-5"
+  },
+  "WHITISH": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Faintly pale' and hint about skim milk and cotton clouds both describe a soft, slightly white shade, matching the WordNet senses for WHITISH; the hint's examples are accurate and the answer itself is not named. (clue \"Faintly pale\")",
+    "model": "claude-haiku-5-5"
+  },
+  "WHOLESALE": {
+    "status": "approved",
+    "clue": "Selling in bulk",
+    "hint": "Shops often buy stock this way, in large quantities from suppliers, before selling items individually to shoppers.",
+    "model": "claude-haiku-5-5"
+  },
   "WILD": {
     "status": "approved",
     "clue": "Untamed land",
     "hint": "Wolves and bears roam freely in places like forests and mountains, far from towns and farms.",
+    "model": "claude-haiku-5-5"
+  },
+  "WIN": {
+    "status": "rejected",
+    "reason": "judge: The clue 'Victory in a race' matches WordNet sense 1 of WIN, and the hint about teams celebrating a championship win is consistent with that meaning and leads to WIN. (clue \"Victory in a race\")",
+    "model": "claude-haiku-5-5"
+  },
+  "WIRE": {
+    "status": "approved",
+    "clue": "Carries current",
+    "hint": "Power lines carry electricity to homes along metal strands strung between tall poles.",
+    "model": "claude-haiku-5-5"
+  },
+  "WOE": {
+    "status": "approved",
+    "clue": "Deep sadness",
+    "hint": "Losing a favorite toy can bring a child a lot of this feeling.",
+    "model": "claude-haiku-5-5"
+  },
+  "WON": {
+    "status": "approved",
+    "clue": "Triumphed",
+    "hint": "A team that scores the most points at the final whistle has this result.",
+    "model": "claude-haiku-5-5"
+  },
+  "WORDS": {
+    "status": "approved",
+    "clue": "Spoken language",
+    "hint": "Speeches and conversations are made up of these, which listeners follow one after another.",
+    "model": "claude-haiku-5-5"
+  },
+  "WOUNDED": {
+    "status": "approved",
+    "clue": "Injured in combat",
+    "hint": "A soldier hit by gunfire in a battle may need medics to tend to a bleeding injury.",
+    "model": "claude-haiku-5-5"
+  },
+  "WRAP": {
+    "status": "approved",
+    "clue": "Rolled-up sandwich",
+    "hint": "Chicken, salad and sauce get rolled in a soft tortilla, then eaten by hand.",
+    "model": "claude-haiku-5-5"
+  },
+  "YAW": {
+    "status": "approved",
+    "clue": "Swerve off course",
+    "hint": "Sailors and pilots use it to describe a ship's nose swinging sideways off its path.",
+    "model": "claude-haiku-5-5"
+  },
+  "YEN": {
+    "status": "approved",
+    "clue": "Japanese money",
+    "hint": "Japan uses this currency, and one of these equals one hundred sen.",
+    "model": "claude-haiku-5-5"
+  },
+  "YET": {
+    "status": "approved",
+    "clue": "Up to now",
+    "hint": "You can say you have not finished your homework, but it is due tomorrow.",
+    "model": "claude-haiku-5-5"
+  },
+  "YEW": {
+    "status": "approved",
+    "clue": "Evergreen shrub",
+    "hint": "It has flat needle-like leaves and red berries, and stays green all winter.",
+    "model": "claude-haiku-5-5"
+  },
+  "YON": {
+    "status": "rejected",
+    "reason": "unfamiliar word",
     "model": "claude-haiku-5-5"
   }
 }

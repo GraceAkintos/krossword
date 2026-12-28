@@ -17,10 +17,11 @@ on the feature branch first.
 
 ## Content (recommended)
 
-- [ ] Approve the paid clue run (about $0.12, at most ~$0.25):
-      `cd generator && npm run clues -- --from-levels --words 800 --dry-run` to preview, then without
-      `--dry-run`. Then `npm run build-levels` and commit the new level files. Today only 22 of 2,677
-      level clues are reviewed AI clues; the rest are WordNet definitions, which makes levels harder.
+- [x] Paid clue run for the level answers (27 Dec 2026, $0.118). Reviewed clues went from 1% to 55% of
+      level clues.
+- [ ] Optional top-up (about $0.05): rebuilding the levels brought in 286 answers that were never clued,
+      some of them obscure (DIWAN, WAI). Run `npm run clues -- --from-levels --words 800`, then
+      `npm run build-levels` (~30 minutes on a laptop).
 - [ ] Play-test a few levels from each world on a real phone.
 
 ## Engineering

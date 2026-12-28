@@ -61,5 +61,5 @@ offline reload and opening a level offline.
 - `web`: `npm run build && npm run e2e` (Playwright): the first-session journey and locked/unknown
   routes at 375×667, 430×932, 412×915, 820×1180 and 1280×800, saving screenshots to
   `web/e2e-screenshots/` (not committed).
-- `generator`: `npm test` (40 tests) including difficulty scoring, word preference, picture ids and
+- `generator`: `npm test` (44 tests) including difficulty scoring, word preference, picture ids and
   level-answer clueing.

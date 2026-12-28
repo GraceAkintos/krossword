@@ -28,9 +28,13 @@ It runs on a laptop (not in the game); the puzzles it writes are reviewed, then 
    clues are easier), keeps the easiest 99 plus the original prototype puzzle as Canopy Gardens level 1,
    and writes them easiest-first into `web/src/game/puzzles/<world>.json` (20 per world, 1–5 stars).
 
-Current output: 100 levels, 2,677 clues for 710 different answers, 25 picture clues; 22 clues come from
-the reviewed bank and 2,655 are WordNet placeholders. Two-letter words repeat a lot (NO ×91, IN ×72),
-because the fill needs them.
+Words with a reviewed clue are tried before other words of the same familiarity, and a word of 3+
+letters is left out of new grids once it's in 8 (unless a grid can't be filled without it).
+
+Current output (27 Dec 2026, after clueing the level answers): 100 levels, 2,702 clues for 471 different
+answers, 29 picture clues; 1,483 clues (55%) come from the reviewed bank and 1,219 are WordNet
+placeholders. Two-letter words repeat a lot (UP ×91, IN ×88) because the fill needs them, and a few short
+words still appear in many levels (EGO in 36, PRO and TON in 26).
 
 ## Usage
 

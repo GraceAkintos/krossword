@@ -19,7 +19,8 @@ and free-tier terms change. **No new paid resources were created for this releas
 
 | Run | Command | Estimate |
 | --- | --- | --- |
-| Clue all 701 answers used in the 100 levels | `cd generator && npm run clues -- --from-levels --words 800` | Dry run estimates **about $0.12** on Claude Haiku 5.5 with batch pricing. With repair rounds and the judge, budget **up to about $0.25**. Earlier 50-word pilots cost $0.003–$0.010 each. |
+| Clue the answers used in the 100 levels (**done 27 Dec 2026**) | `cd generator && npm run clues -- --from-levels --words 800` | Actual: **$0.118** for 701 words (536 approved, 162 rejected, 3 still failing format checks), including repair rounds and the judge. |
+| Top-up for answers added when the levels were rebuilt (not run) | same command | 286 answers, estimated **about $0.05**. |
 | Rebuild levels after clueing | `npm run build-levels` | Free (local). |
 
 The game itself makes no API calls, so player numbers don't affect this cost.
