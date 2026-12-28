@@ -5,6 +5,8 @@
 // Usage:
 //   npm run clues -- --words 50 --dry-run   show what would be sent and a cost estimate; no API call
 //   npm run clues -- --words 50             run it (needs `ant auth login` or ANTHROPIC_API_KEY)
+//   npm run clues -- --from-levels --words 800 --dry-run
+//                                           clue the answers used in the shipped levels, earliest levels first
 // If the run is stopped while waiting, run the same command again: it picks up the saved batch.
 import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -14,6 +16,7 @@ import type * as z from 'zod/v4'
 import { loadClueBank, saveClueBank, type ClueBank } from './clue-bank.ts'
 import {
   CLUE_MODEL,
+  failedChecks,
   isApproved,
   judgeRequest,
   parseReply,
@@ -48,18 +51,40 @@ interface Usage {
   output: number
 }
 
-// Picks the next words to clue: allowed, not in the bank yet, better-known words first.
-// Abbreviations are set aside here without an API call.
+const LEVEL_FILES = ['canopy', 'coast', 'frost', 'bloom', 'ember'].map(
+  (world) => new URL(`../../web/src/game/puzzles/${world}.json`, import.meta.url),
+)
+
+// Every answer in the shipped level files, in the order players meet them
+export function levelAnswers(files: readonly URL[] = LEVEL_FILES): string[] {
+  const answers = new Set<string>()
+  for (const file of files) {
+    const { levels } = JSON.parse(readFileSync(file, 'utf8')) as {
+      levels: { clueCells: { clues: { answer: string }[] }[] }[]
+    }
+    for (const level of levels) {
+      for (const cell of level.clueCells) for (const clue of cell.clues) answers.add(clue.answer)
+    }
+  }
+  return [...answers]
+}
+
+// Picks the next words to clue: allowed, not in the bank yet, better-known words first, or, when
+// `only` is given, those words in that order. Abbreviations are set aside here without an API call.
 export function pickWords(
   entries: readonly WordEntry[],
   bank: ClueBank,
   count: number,
   seed: number,
+  only?: readonly string[],
 ): { words: string[]; abbreviations: string[] } {
   const byWord = new Map(entries.map((entry) => [entry.word, entry]))
   const words: string[] = []
   const abbreviations: string[] = []
-  for (const word of preferenceOrder(entries.filter(isAllowedWord), createRandom(seed))) {
+  const candidates = only
+    ? only.filter((word) => byWord.has(word) && isAllowedWord(byWord.get(word)!))
+    : preferenceOrder(entries.filter(isAllowedWord), createRandom(seed))
+  for (const word of candidates) {
     if (words.length >= count) break
     if (bank[word]) continue
     if (looksLikeAbbreviation(byWord.get(word)!)) abbreviations.push(word)
@@ -120,6 +145,7 @@ async function run(): Promise<void> {
       words: { type: 'string', default: '50' },
       seed: { type: 'string', default: '1' },
       'dry-run': { type: 'boolean', default: false },
+      'from-levels': { type: 'boolean', default: false },
     },
   })
   const entries: WordEntry[] = JSON.parse(
@@ -132,7 +158,8 @@ async function run(): Promise<void> {
     : null
 
   if (!state) {
-    const { words, abbreviations } = pickWords(entries, bank, Number(values.words), Number(values.seed))
+    const only = values['from-levels'] ? levelAnswers() : undefined
+    const { words, abbreviations } = pickWords(entries, bank, Number(values.words), Number(values.seed), only)
     console.log(`${words.length} words to clue, ${abbreviations.length} abbreviations skipped`)
 
     if (values['dry-run']) {
@@ -224,7 +251,7 @@ async function run(): Promise<void> {
       counts.approved++
       console.log(`  ✓ ${word}: ${reply.clue} | ${reply.hint}`)
     } else {
-      reject(word, `judge: ${verdict.reason} (clue "${reply.clue}")`)
+      reject(word, `judge (${failedChecks(verdict).join(', ')}): ${verdict.reason} (clue "${reply.clue}")`)
     }
   }
   saveClueBank(bank)

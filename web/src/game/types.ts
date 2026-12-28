@@ -7,6 +7,8 @@ export interface Clue {
   hint?: string
   answer: string
   direction: Direction
+  // Optional picture clue: the id of one of the game's built-in illustrations (see art/pictures.tsx)
+  picture?: string
 }
 
 export interface ClueCell {
@@ -21,4 +23,11 @@ export interface Puzzle {
   height: number
   clueCells: ClueCell[]
   decoys: string[]
+}
+// A puzzle as shipped in a world's level file
+export interface LevelPuzzle extends Puzzle {
+  // 1 (gentle) to 5 (tricky), from word familiarity and length
+  difficulty: number
+  // How many clues were written by the reviewed AI pipeline vs. dictionary placeholders
+  clueSource: { reviewed: number; placeholder: number }
 }

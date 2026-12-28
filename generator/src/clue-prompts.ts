@@ -38,6 +38,16 @@ export function isApproved(verdict: Verdict): boolean {
 }
 export type Verdict = z.infer<typeof Verdict>
 
+// Which checks a verdict failed, in words, so a rejection can be reviewed later
+export function failedChecks(verdict: Verdict): string[] {
+  const failed: string[] = []
+  if (!verdict.accurate) failed.push('not accurate')
+  if (verdict.names_answer) failed.push('names the answer')
+  if (!verdict.common_meaning) failed.push('uncommon meaning')
+  if (!verdict.consistent) failed.push('clue and hint disagree')
+  return failed
+}
+
 // The parse() helper isn't sent to the API, only the JSON schema
 function outputFormat(schema: z.ZodObject) {
   const { type, schema: jsonSchema } = zodOutputFormat(schema)

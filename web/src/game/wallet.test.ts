@@ -1,34 +1,28 @@
 import { describe, expect, it } from 'vitest'
-import { loadHints, saveHints, STARTING_HINTS } from './wallet'
-
-// A tiny in-memory stand-in for the browser's localStorage.
-function fakeStorage(): Storage {
-  const items = new Map<string, string>()
-  return {
-    getItem: (key: string) => items.get(key) ?? null,
-    setItem: (key: string, value: string) => void items.set(key, value),
-  } as Storage
-}
+import { createWalletStore, parseHints, STARTING_HINTS } from './wallet'
+import { memoryStorage } from '../test/memoryStorage'
 
 describe('hint wallet', () => {
-  it('starts new players with 3 hints', () => {
-    expect(loadHints(fakeStorage())).toBe(STARTING_HINTS)
-    expect(STARTING_HINTS).toBe(3)
+  it('starts with the starting hints', () => {
+    expect(createWalletStore(() => memoryStorage()).get()).toBe(STARTING_HINTS)
   })
 
-  it('keeps the count between visits, including zero', () => {
-    const storage = fakeStorage()
-    saveHints(0, storage)
-    expect(loadHints(storage)).toBe(0)
-    saveHints(5, storage)
-    expect(loadHints(storage)).toBe(5)
+  it('keeps a balance saved by the previous version', () => {
+    expect(createWalletStore(() => memoryStorage({ 'krossworld:hints': '7' })).get()).toBe(7)
   })
 
-  it('ignores corrupt values', () => {
-    const storage = fakeStorage()
-    storage.setItem('krossworld:hints', 'lots')
-    expect(loadHints(storage)).toBe(STARTING_HINTS)
-    storage.setItem('krossworld:hints', '-2')
-    expect(loadHints(storage)).toBe(STARTING_HINTS)
+  it('persists changes', () => {
+    const storage = memoryStorage()
+    createWalletStore(() => storage).update((n) => n - 1)
+    expect(createWalletStore(() => storage).get()).toBe(STARTING_HINTS - 1)
+  })
+
+  it('rejects invalid balances', () => {
+    expect(parseHints(-1)).toBeNull()
+    expect(parseHints(2.5)).toBeNull()
+    expect(parseHints('5')).toBeNull()
+    expect(parseHints(1000)).toBeNull()
+    expect(parseHints(0)).toBe(0)
+    expect(createWalletStore(() => memoryStorage({ 'krossworld:hints': 'garbage' })).get()).toBe(STARTING_HINTS)
   })
 })

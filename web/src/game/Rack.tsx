@@ -1,6 +1,5 @@
 import { useRef, useState, type PointerEvent } from 'react'
 import { JOKER, type Tile } from './engine'
-import './Rack.css'
 
 type CellPosition = [row: number, col: number]
 
@@ -91,7 +90,7 @@ export function Rack({ tiles, selectedTileId, onTileTap, onTileDrop, onDragOverC
   }
 
   return (
-    <div className="rack" aria-label="Your tiles">
+    <div className="rack" role="group" aria-label="Your tiles">
       {tiles.map((tile) => {
         const isJoker = tile.letter === JOKER
         const classes = [

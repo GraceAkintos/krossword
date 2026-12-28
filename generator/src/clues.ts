@@ -71,10 +71,23 @@ export const MAX_HINT_LENGTH = 120
 export function cleanText(text: string): string {
   let result = text.trim()
   for (;;) {
-    const next = result.replace(/(<\/?br\s*\/?>|\]\([^)]*\)|[\]{}>]+)\s*$/i, '').trim()
+    let next = result.replace(/(<\/?br\s*\/?>|\]\([^)]*\)|[\]{}>]+)\s*$/i, '').trim()
+    next = stripUnmatchedClose(next)
     if (next === result) return result
     result = next
   }
+}
+
+// A closing quote or bracket at the end with nothing to match it, e.g. 'called this.”'
+function stripUnmatchedClose(text: string): string {
+  const count = (char: string) => text.split(char).length - 1
+  const last = text.at(-1)
+  const unmatched =
+    (last === '”' && count('“') < count('”')) ||
+    (last === ')' && count('(') < count(')')) ||
+    (last === '"' && count('"') % 2 === 1) ||
+    (last === "'" && /[.!?]'$/.test(text) && count("'") % 2 === 1)
+  return unmatched ? text.slice(0, -1).trim() : text
 }
 
 // Code checks every AI-written clue must pass before it reaches the judge. Returns the problems found.

@@ -3,6 +3,7 @@ import { buildGrid } from '../../web/src/game/grid.ts'
 import type { Clue, Puzzle } from '../../web/src/game/types.ts'
 import { approvedClue, type ClueBank } from './clue-bank.ts'
 import { placeholderClue, placeholderHint } from './clues.ts'
+import { pictureFor } from './pictures.ts'
 import type { Pattern, Slot } from './pattern.ts'
 import type { Random } from './random.ts'
 import type { WordEntry } from './wordnet.ts'
@@ -33,7 +34,10 @@ export function buildPuzzle(
 
     const key = `${slot.clueRow},${slot.clueCol}`
     const clues = cluesBySquare.get(key) ?? []
-    clues.push({ text, hint, answer: answers[i], direction: slot.direction })
+    const clue: Clue = { text, hint, answer: answers[i], direction: slot.direction }
+    const picture = pictureFor(answers[i])
+    if (picture) clue.picture = picture
+    clues.push(clue)
     cluesBySquare.set(key, clues)
   })
 
