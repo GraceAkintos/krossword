@@ -16,6 +16,7 @@ import type * as z from 'zod/v4'
 import { loadClueBank, saveClueBank, type ClueBank } from './clue-bank.ts'
 import {
   CLUE_MODEL,
+  failedChecks,
   isApproved,
   judgeRequest,
   parseReply,
@@ -250,7 +251,7 @@ async function run(): Promise<void> {
       counts.approved++
       console.log(`  ✓ ${word}: ${reply.clue} | ${reply.hint}`)
     } else {
-      reject(word, `judge: ${verdict.reason} (clue "${reply.clue}")`)
+      reject(word, `judge (${failedChecks(verdict).join(', ')}): ${verdict.reason} (clue "${reply.clue}")`)
     }
   }
   saveClueBank(bank)

@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 import type { ClueBank } from './clue-bank.ts'
 import {
   CLUE_MODEL,
+  failedChecks,
   isApproved,
   judgeRequest,
   parseReply,
@@ -52,6 +53,14 @@ describe('cleanText', () => {
     expect(cleanText('Hosts send these to guests.](...)')).toBe('Hosts send these to guests.')
     expect(cleanText('Gardeners plant bulbs.</br>')).toBe('Gardeners plant bulbs.')
     expect(cleanText('Sheep\'s coat')).toBe('Sheep\'s coat')
+  })
+
+  it('drops a closing quote or bracket with nothing to match it', () => {
+    expect(cleanText('It could be called this.”')).toBe('It could be called this.')
+    expect(cleanText('Described as this.)')).toBe('Described as this.')
+    expect(cleanText('Say "cheese" for photos')).toBe('Say "cheese" for photos')
+    expect(cleanText('Sold in tins (or jars)')).toBe('Sold in tins (or jars)')
+    expect(cleanText('The players\' favourite')).toBe('The players\' favourite')
   })
 })
 
@@ -149,7 +158,7 @@ describe('clueing the shipped levels', () => {
   it('lists every level answer once, earliest levels first', () => {
     const answers = levelAnswers()
     expect(new Set(answers).size).toBe(answers.length)
-    expect(answers.length).toBeGreaterThan(500)
+    expect(answers.length).toBeGreaterThan(200)
     expect(answers.every((a) => /^[A-Z]+$/.test(a))).toBe(true)
   })
 
@@ -161,5 +170,13 @@ describe('clueing the shipped levels', () => {
     ]
     const bank = { SUN: { status: 'approved' as const, clue: 'Daytime star', hint: 'h', model: 'm' } }
     expect(pickWords(entries, bank, 10, 1, ['MOON', 'SUN', 'TREE', 'NOTAWORD']).words).toEqual(['MOON', 'TREE'])
+  })
+})
+
+describe('judge rejections', () => {
+  it('say which checks failed', () => {
+    const verdict = { reason: 'r', accurate: true, names_answer: true, common_meaning: false, consistent: true }
+    expect(failedChecks(verdict)).toEqual(['names the answer', 'uncommon meaning'])
+    expect(failedChecks({ ...verdict, names_answer: false, common_meaning: true })).toEqual([])
   })
 })

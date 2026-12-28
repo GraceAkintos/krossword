@@ -15,6 +15,9 @@ export const LEVELS_PER_WORLD = 20
 const FIRST_SEED = 1000
 // A word may appear in this many levels before the generator stops preferring it
 const MAX_REPEATS = 3
+// A word of 3+ letters is left out of new grids once it's in this many (two-letter words are
+// exempt: the fill needs them). If a grid can't be filled without them, they're allowed back.
+const HARD_CAP = 8
 const PUZZLES_DIR = new URL('../../web/src/game/puzzles/', import.meta.url)
 
 // The puzzle already in the game since before the adventure existed. It stays as the very first
@@ -33,6 +36,10 @@ export function difficultyScore(puzzle: Puzzle, byWord: ReadonlyMap<string, Word
   const length = answers.reduce((sum, a) => sum + a.length, 0) / answers.length / 9
   const reviewed = answers.filter((a) => approvedClue(bank, a)).length / answers.length
   return 0.55 * rarity + 0.35 * length + 0.1 * (1 - reviewed)
+}
+
+export function capReached(word: string, uses: ReadonlyMap<string, number>): boolean {
+  return word.length > 2 && (uses.get(word) ?? 0) >= HARD_CAP
 }
 
 export function toLevel(puzzle: Puzzle, rank: number, total: number, bank: ClueBank): LevelPuzzle {
@@ -60,7 +67,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (let i = 0; i < Number(values.candidates); i++) {
     const overused = new Set([...uses].filter(([, n]) => n >= MAX_REPEATS).map(([word]) => word))
     const boost = new Set([...PICTURE_WORDS].filter((word) => !overused.has(word)))
-    const result = generatePuzzle(entries, FIRST_SEED + i, bank, boost, overused)
+    const capped = entries.filter((entry) => !capReached(entry.word, uses))
+    const result =
+      generatePuzzle(capped, FIRST_SEED + i, bank, boost, overused) ??
+      generatePuzzle(entries, FIRST_SEED + i, bank, boost, overused)
     if (!result) {
       console.log(`Seed ${FIRST_SEED + i}: no puzzle`)
       continue

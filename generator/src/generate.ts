@@ -24,9 +24,16 @@ export function preferenceOrder(
   random: Random,
   boost: ReadonlySet<string> = new Set(),
   demote: ReadonlySet<string> = new Set(),
+  // Words with a reviewed clue: tried before other words of the same familiarity
+  reviewed: ReadonlySet<string> = new Set(),
 ): string[] {
+  const familiarity = (entry: WordEntry) => (entry.senses >= 6 ? 0 : entry.senses >= 3 ? 2 : 4)
   const tier = (entry: WordEntry) =>
-    demote.has(entry.word) ? 3 : boost.has(entry.word) ? -1 : entry.senses >= 6 ? 0 : entry.senses >= 3 ? 1 : 2
+    demote.has(entry.word)
+      ? 9
+      : boost.has(entry.word)
+        ? -1
+        : familiarity(entry) - (reviewed.has(entry.word) ? 1 : 0)
   return shuffled(entries, random)
     .sort((a, b) => tier(a) - tier(b))
     .map((entry) => entry.word)
@@ -48,7 +55,8 @@ export function generatePuzzle(
       (bank[entry.word]?.status === 'approved' || placeholderClue(entry) !== null),
   )
   const byWord = new Map(usable.map((entry) => [entry.word, entry]))
-  const index = buildIndex(preferenceOrder(usable, random, boost, demote))
+  const reviewed = new Set(usable.filter((entry) => bank[entry.word]?.status === 'approved').map((entry) => entry.word))
+  const index = buildIndex(preferenceOrder(usable, random, boost, demote, reviewed))
 
   for (let attempt = 1; attempt <= MAX_PATTERN_ATTEMPTS; attempt++) {
     const pattern = randomPattern(random, DEFAULT_PATTERN_OPTIONS)

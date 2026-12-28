@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import type { Puzzle } from '../../web/src/game/types.ts'
-import { difficultyScore, toLevel } from './build-levels.ts'
+import { capReached, difficultyScore, toLevel } from './build-levels.ts'
 import type { ClueBank } from './clue-bank.ts'
 import { preferenceOrder } from './generate.ts'
 import { PICTURE_WORDS, pictureFor } from './pictures.ts'
@@ -52,6 +52,15 @@ describe('difficulty', () => {
   })
 })
 
+describe('repeat cap', () => {
+  it('stops longer words after 8 levels but never two-letter words', () => {
+    const uses = new Map([['EGO', 8], ['TREE', 7], ['IN', 50]])
+    expect(capReached('EGO', uses)).toBe(true)
+    expect(capReached('TREE', uses)).toBe(false)
+    expect(capReached('IN', uses)).toBe(false)
+  })
+})
+
 describe('word preference', () => {
   it('puts boosted words first and demoted words last', () => {
     const entries = [entry('AAA', 10), entry('BBB', 1), entry('CCC', 4), entry('DDD', 10)]
@@ -59,6 +68,14 @@ describe('word preference', () => {
     expect(order[0]).toBe('BBB')
     expect(order.at(-1)).toBe('DDD')
     expect(order.indexOf('AAA')).toBeLessThan(order.indexOf('CCC'))
+  })
+
+  it('tries words with reviewed clues before equally familiar ones', () => {
+    const entries = [entry('AAA', 4), entry('BBB', 4), entry('CCC', 4), entry('DDD', 10)]
+    for (let seed = 1; seed <= 5; seed++) {
+      const order = preferenceOrder(entries, createRandom(seed), new Set(), new Set(), new Set(['CCC']))
+      expect(order.slice(0, 2)).toEqual(['DDD', 'CCC'])
+    }
   })
 })
 
